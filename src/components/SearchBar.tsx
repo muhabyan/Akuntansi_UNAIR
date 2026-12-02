@@ -112,6 +112,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
           type="text"
           role="searchbox"
           aria-label="Cari mata kuliah atau materi"
+          aria-keyshortcuts="/"
           aria-controls={showResults ? resultsId : undefined}
           value={query}
           onChange={(e) => {

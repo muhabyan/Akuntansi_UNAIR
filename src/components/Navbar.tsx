@@ -28,6 +28,7 @@ interface NavbarProps {
   isHome?: boolean;
   corporatePreview?: boolean;
   onHome: () => void;
+  onCatalog?: () => void;
   onSelectCourse: (course: Course, tab?: CourseTabId) => void;
   onSelectMaterial?: (course: Course, tm: number) => void;
   theme: 'light' | 'dark';
@@ -75,7 +76,7 @@ function NavBtn({
   );
 }
 
-export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, isHome = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
+export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, isHome = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<NavMenu>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -91,6 +92,7 @@ export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme
   const megaPanel = useRef<HTMLDivElement>(null);
   const compactSearchTrigger = useRef<HTMLButtonElement>(null);
   const compactSearchPanel = useRef<HTMLDivElement>(null);
+  const focusMobileSearch = useRef(false);
 
   // Sticky bars and # jumps stay clear of the header through --site-header-h (index.css). The header shrinks after
   // scrolling and is hidden in Zen mode, so its height is published live, except while the phone menu is open: that
@@ -118,6 +120,12 @@ export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme
   useLayoutEffect(() => {
     if (compactSearchOpen) compactSearchPanel.current?.querySelector('input')?.focus();
   }, [compactSearchOpen]);
+
+  useLayoutEffect(() => {
+    if (!mobileOpen || !focusMobileSearch.current) return;
+    focusMobileSearch.current = false;
+    navRef.current?.querySelector<HTMLInputElement>('#tour-search-mobile input')?.focus();
+  }, [mobileOpen]);
 
   useEffect(() => {
     const desktop = matchMedia('(min-width: 64rem)');
@@ -179,7 +187,28 @@ export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (event.key === '/' && !event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey &&
+          !event.shiftKey && !event.repeat && !target?.closest('input, textarea, select, [contenteditable], [role="dialog"]') &&
+          !document.body.classList.contains('zen-mode-active') && !navRef.current?.closest('[inert]') &&
+          !document.querySelector('[aria-modal="true"]')) {
+        const inputs = navRef.current?.querySelectorAll<HTMLInputElement>('input[role="searchbox"]') ?? [];
+        const visible = Array.from(inputs).find(input => input.getClientRects().length > 0);
+        event.preventDefault();
+        if (visible) {
+          visible.focus();
+        } else if (window.matchMedia('(min-width: 64rem)').matches) {
+          setCompactSearchOpen(true);
+        } else {
+          focusMobileSearch.current = true;
+          setMobileOpen(true);
+        }
+        setActiveMenu(null);
+        setNotificationsOpen(false);
+        return;
+      }
       if (event.key === 'Escape') {
+        focusMobileSearch.current = false;
         setActiveMenu(null);
         setMobileOpen(false);
         setCompactSearchOpen(false);
@@ -211,6 +240,10 @@ export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme
   const handleHome = () => {
     closeMenus();
     onHome();
+  };
+  const handleCatalog = () => {
+    closeMenus();
+    (onCatalog ?? onHome)();
   };
 
   const handleSelect = (course: Course, tab: CourseTabId = 'tm1-7') => {
@@ -265,7 +298,7 @@ export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme
 
           <div className="corporate-island-content flex min-w-0 flex-1 items-center justify-end gap-2 lg:gap-3">
             <div className="corporate-island-links hidden shrink-0 items-center gap-0.5 lg:flex">
-              {isHome ? <a href={corporatePreview ? "#course-catalog" : "#katalog-semester"} className="global-nav-link" onClick={closeMenus}>Katalog</a> : <NavBtn label="Beranda" onClick={handleHome} />}
+              {isHome ? <a href={corporatePreview ? "#course-catalog" : "#katalog-semester"} className="global-nav-link" onClick={closeMenus}>Katalog</a> : <NavBtn label="Katalog" onClick={handleCatalog} />}
 
               <div className="relative" id="tour-materi">
                 <NavBtn
@@ -397,7 +430,7 @@ export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme
             )}
             {isHome ? <a className="archive-mobile-link" href={corporatePreview ? "#course-catalog" : "#katalog-semester"} onClick={closeMenus}>
               Pilih semester {corporatePreview && <ArrowDownRight size={18} aria-hidden="true" />}
-            </a> : <NavBtn label="Beranda" onClick={handleHome} compact />}
+            </a> : <NavBtn label="Katalog semester" onClick={handleCatalog} compact />}
             {isHome && !corporatePreview && <a className="archive-mobile-link" href="#ruang-belajar" onClick={closeMenus}>Ruang belajar <ArrowUpRight size={17} /></a>}
             <NavBtn id="navbar-mobile-materi" label="Materi & Soal" isActive={activeMenu === 'materi'} controls={megaPanelId} onClick={event => toggleMenu('materi', event.currentTarget)} compact />
             <NavBtn id="navbar-mobile-quiz" label="Kuis" isActive={activeMenu === 'quiz'} controls={megaPanelId} onClick={event => toggleMenu('quiz', event.currentTarget)} compact />

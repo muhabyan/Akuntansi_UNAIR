@@ -3,7 +3,7 @@
 // View berat di-lazy-load agar bundle awal ringan (code-splitting).
 // =============================================================
 import { lazy, Suspense, useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
-import { ArrowLeft, ArrowUp, ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, ArrowUp, ArrowUpRight, ChevronRight, Moon, Sun } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HomeView from './components/HomeView';
 import SemesterView from './components/SemesterView';
@@ -19,6 +19,7 @@ import './styles/home-identity.css';
 import './styles/home-reels.css';
 import './styles/home-navigation.css';
 import './styles/akuntansihub-v6.css';
+import './styles/study-workspace.css';
 import { useHomeAddress } from './hooks/useHomeAddress';
 import AccountPage from './components/AuthModal';
 import PomodoroTimer from './components/PomodoroTimer';
@@ -498,7 +499,8 @@ export default function App() {
       setSelectedReportId(null);
       const restoreHomePreview = import.meta.env.DEV && window.location.pathname === '/' &&
         new URLSearchParams(window.location.search).get('arah') === 'corporate';
-      if (!restoreHomePreview) {
+      const restoreHomeAnchor = window.location.pathname === '/' && Boolean(window.location.hash);
+      if (!restoreHomePreview && (!restoreHomeAnchor || returning)) {
         const scroll = returning ? Number(event.state?.accountReturnScroll) || 0 : 0;
         requestAnimationFrame(() => {
           window.scrollTo({ top: scroll, behavior: 'instant' });
@@ -522,12 +524,12 @@ export default function App() {
     });
   };
 
-  const goHome = () => {
-    if (window.location.pathname === '/login' && !window.history.state?.accountEntry) {
+  const openHome = (catalog: boolean) => {
+    if (!catalog && window.location.pathname === '/login' && !window.history.state?.accountEntry) {
       window.history.replaceState(null, '', '/');
       pageShell.current?.classList.add('account-return');
     } else {
-      pushUrl(editionRequested ? '/?arah=corporate' : '/');
+      pushUrl(catalog ? '/#katalog-semester' : editionRequested ? '/?arah=corporate' : '/');
     }
     setActiveView('home');
     setSelectedCourse(null);
@@ -536,6 +538,8 @@ export default function App() {
     setSelectedReportId(null);
     window.scrollTo(0, 0);
   };
+  const goHome = () => openHome(false);
+  const goToCatalog = () => openHome(true);
 
   const openGuide = () => {
     pushUrl('/guide');
@@ -652,6 +656,9 @@ export default function App() {
   }, [handleOpenCourseDirectly]);
 
   const activeSemester = SEMESTERS.find((s) => s.id === activeView);
+  const courseSemesterId = selectedCourse && ALL_COURSES.find(entry => entry.course.code === selectedCourse.code)?.semesterId;
+  const courseSemester = SEMESTERS.find(semester => semester.id === courseSemesterId);
+  const studyRoute = !routeNotFound && (selectedCourse ? 'course' : activeSemester && 'semester');
   const isHomeLanding = activeView === 'home' && selectedCourse === null && !routeNotFound;
   const isCorporatePreview = import.meta.env.DEV && isHomeLanding && new URLSearchParams(window.location.search).get('arah') === 'corporate';
   const isStudioCourse = selectedCourse !== null && isStudioCourseContext(window.location.search);
@@ -709,6 +716,7 @@ export default function App() {
         isHome={isHomeLanding}
         corporatePreview={isCorporatePreview}
         onHome={goHome}
+        onCatalog={goToCatalog}
         onSelectCourse={openCourse}
         onSelectMaterial={(course, tm) => handleOpenCourseDirectly(course.code, `tm-${tm}`)}
         theme={theme}
@@ -721,6 +729,7 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
+        data-study-workspace={studyRoute || undefined}
         data-catalog-arrival={catalogArrival === window.location.pathname || undefined}
         onAnimationEnd={event => {
           if (event.target === event.currentTarget && event.animationName === 'catalog-page-arrival') {
@@ -729,6 +738,21 @@ export default function App() {
         }}
         className={`${isHomeLanding || isGuideView || activeView === 'login' ? 'pt-0' : activeSemester && selectedCourse === null && !routeNotFound ? 'pt-24 md:pt-[var(--page-top)]' : 'pt-[10.25rem] md:pt-[var(--page-top)]'} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-20`}
       >
+        {studyRoute && !isStudioCourse && (
+          <nav className="study-path" aria-label="Lokasi di katalog">
+            <button type="button" onClick={goToCatalog}>Katalog</button>
+            <ChevronRight size={14} aria-hidden="true" />
+            {selectedCourse ? (
+              <>
+                {courseSemester && <>
+                  <button type="button" onClick={() => openSemester(courseSemester.id)}>{courseSemester.title}</button>
+                  <ChevronRight size={14} aria-hidden="true" />
+                </>}
+                <span aria-current="page" title={selectedCourse.name}>{selectedCourse.code}</span>
+              </>
+            ) : <span aria-current="page">{activeSemester?.title}</span>}
+          </nav>
+        )}
         <ErrorBoundary onReset={goHome}>
           <Suspense fallback={<ViewLoader />}>
             {activeView === 'login' ? (

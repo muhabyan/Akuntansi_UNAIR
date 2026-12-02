@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowLeft, BookOpen, Check, Clock, Maximize, Minimize, Target } from 'lucide-react';
 import type { Reading } from '../../types';
@@ -31,6 +31,44 @@ function getReadingContext(reading: Reading, postUtsLabel: string, reviewKind?: 
   };
 }
 
+function ReadingProgress() {
+  const marker = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLProgressElement>(null);
+  useEffect(() => {
+    const control = bar.current;
+    const article = marker.current?.closest('article');
+    if (!control || !article) return;
+    let frame = 0;
+    const render = () => {
+      frame = 0;
+      const rect = article.getBoundingClientRect();
+      const room = Math.max(1, rect.height - window.innerHeight * .64);
+      control.value = Math.max(0, Math.min(100, (window.innerHeight * .36 - rect.top) / room * 100));
+    };
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    observer?.observe(article);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    render();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return <>
+    <span ref={marker} hidden />
+    {typeof document !== 'undefined' && createPortal(
+      <progress ref={bar} className="study-reading-position" max={100} value={0} aria-label="Posisi dalam bacaan" />,
+      document.body,
+    )}
+  </>;
+}
+
 /**
  * Pintu masuk of a layered reading: title, source line, learning objectives, reading time and "Mulai dari Fondasi",
  * packed so that on a 390 px phone the first screen still reaches the start of Fondasi.
@@ -52,8 +90,8 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
     </a>
   );
   return (
-    <header className="reading-header mb-3 border-b border-gray-200 pb-3 dark:border-gray-800 md:mb-8 md:pb-8">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <header className="reading-header study-reading-cover mb-3 border-b border-gray-200 pb-3 dark:border-gray-800 md:mb-8 md:pb-8">
+      <div className="study-reading-meta flex flex-wrap items-center gap-x-3 gap-y-1">
         <button type="button" onClick={onBack} className="-ml-2 inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-gray-100 hover:text-blue-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-blue-300" aria-label={`Kembali ke daftar materi ${courseName}`}>
           <ArrowLeft size={17} className="shrink-0" /> <span className="truncate">Daftar materi</span>
         </button>
@@ -78,7 +116,7 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
       )}
 
       {reading.objectives.length > 0 ? (
-        <div className="mt-3 max-w-[70ch] border-t border-gray-200 pt-2 dark:border-gray-800">
+        <div className="study-reading-objectives mt-3 max-w-[70ch] border-t border-gray-200 pt-2 dark:border-gray-800">
           <div className="flex items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 text-sm font-bold text-gray-700 dark:text-gray-300">
               <Target size={17} className="text-blue-500" /> Tujuan pembelajaran
@@ -139,10 +177,11 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
 
   return (
     <>
+      <ReadingProgress />
       {layered && <LayeredEntry courseName={courseName} reading={reading} onBack={onBack} badge={context.badge} phase={context.phase} />}
       {layered && <BackToTopButton />}
-      {!layered && <header className="reading-header mb-6 border-b border-gray-200 pb-6 dark:border-gray-800 md:mb-8 md:pb-8">
-        <div className="mb-5 flex items-center justify-between gap-3">
+      {!layered && <header className="reading-header study-reading-cover mb-6 border-b border-gray-200 pb-6 dark:border-gray-800 md:mb-8 md:pb-8">
+        <div className="study-reading-meta mb-5 flex items-center justify-between gap-3">
           <button type="button" onClick={onBack} className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-gray-100 hover:text-blue-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-blue-300" aria-label={`Kembali ke daftar materi ${courseName}`}>
             <ArrowLeft size={17} className="shrink-0" /> <span className="truncate">Daftar materi</span>
           </button>
@@ -161,7 +200,7 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-          <span className="rounded-md bg-blue-50 px-2 py-1 font-bold text-blue-700 dark:bg-blue-950/45 dark:text-blue-300">{context.badge}</span>
+          <span className="rounded-md bg-blue-50 px-2 py-1 font-bold text-blue-700 dark:bg-blue-950/45 dark:text-blue-300">{context.badge}</span>
         </div>
         {reading.ref && <div className="mt-1 max-w-[70ch]"><SourceLine text={`Sumber: ${reading.ref}`} /></div>}
 
@@ -173,7 +212,7 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
         </div>
 
         {reading.objectives.length > 0 && (
-          <details className="mt-5 max-w-[70ch] border-t border-gray-200 pt-3 dark:border-gray-800">
+          <details className="study-reading-objectives mt-5 max-w-[70ch] border-t border-gray-200 pt-3 dark:border-gray-800">
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-bold text-gray-700 dark:text-gray-300">
               <Target size={17} className="text-blue-500" /> Tujuan pembelajaran
               <span className="text-xs font-semibold text-gray-400">({reading.objectives.length})</span>

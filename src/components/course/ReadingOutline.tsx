@@ -127,20 +127,40 @@ export function useReadingOutlineActive(items: ReadingOutlineItem[], enabled = t
 
   useEffect(() => {
     setActiveId(items[0]?.id);
-    if (!enabled || typeof IntersectionObserver === 'undefined') return;
+    if (!enabled || !items.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      const visibleHeading = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (visibleHeading?.target.id) setActiveId(visibleHeading.target.id);
-    }, { rootMargin: '-96px 0px -65% 0px', threshold: [0, 1] });
-
-    items.forEach((item) => {
-      const heading = document.getElementById(item.id);
-      if (heading) observer.observe(heading);
-    });
-    return () => observer.disconnect();
+    const headings = items.map(item => document.getElementById(item.id)).filter((el): el is HTMLElement => el !== null);
+    if (!headings.length) return;
+    const article = headings[0].closest('article');
+    const toolbar = article?.querySelector<HTMLElement>('.reading-toolbar');
+    let frame = 0;
+    const findCurrent = () => {
+      frame = 0;
+      const header = getComputedStyle(document.documentElement).getPropertyValue('--site-header-h');
+      const top = Math.max(parseFloat(header) || 0, toolbar?.getBoundingClientRect().bottom ?? 0, 92);
+      let low = 0;
+      let high = headings.length - 1;
+      while (low < high) {
+        const middle = Math.ceil((low + high) / 2);
+        if (headings[middle].getBoundingClientRect().top <= top + 48) low = middle;
+        else high = middle - 1;
+      }
+      setActiveId(headings[low].id);
+    };
+    const update = () => {
+      if (!frame) frame = requestAnimationFrame(findCurrent);
+    };
+    const resize = article && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    if (article) resize?.observe(article);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    findCurrent();
+    return () => {
+      cancelAnimationFrame(frame);
+      resize?.disconnect();
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, [enabled, items]);
 
   return activeId;

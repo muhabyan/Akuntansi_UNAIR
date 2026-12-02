@@ -96,15 +96,15 @@ export default function CourseDetailView({ course, onBack, activeTab, setActiveT
 
   return (
     <div className="-mt-12 mx-auto max-w-5xl px-4 md:mt-0 md:px-8">
-      <button type="button" onClick={onBack} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gray-500 md:-mt-3 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
+      <button type="button" onClick={onBack} className="study-course-back mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gray-500 md:-mt-3 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
         <ArrowLeft size={16} /> Kembali
       </button>
 
-      <header className="relative mb-4 overflow-hidden rounded-2xl border border-blue-100 bg-white/90 shadow-sm shadow-blue-950/5 dark:border-blue-900/45 dark:bg-gray-900/90">
+      <header className="study-course-cover relative mb-4 overflow-hidden rounded-2xl border border-blue-100 bg-white/90 shadow-sm shadow-blue-950/5 dark:border-blue-900/45 dark:bg-gray-900/90">
         <div className="absolute inset-y-0 left-0 w-1 bg-accent" />
         {showInfo ? (
           <div className="grid gap-5 px-5 py-5 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center md:px-6">
-            <div className="flex min-w-0 gap-4">
+            <div className="study-course-cover-title flex min-w-0 gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white dark:bg-accent dark:text-gray-950">
                 <CourseIcon iconKey={course.iconKey} size={21} />
               </div>

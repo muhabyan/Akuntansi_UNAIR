@@ -47,17 +47,17 @@ export default function CourseSidebar({
       <button
         type="button"
         onClick={onBack}
-        className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gray-500 md:-mt-3 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
+        className="study-course-back mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gray-500 md:-mt-3 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
       >
         <ArrowLeft size={16} /> Kembali
       </button>
 
-      <header className="relative mb-4 overflow-hidden rounded-2xl border border-blue-100 bg-white/90 shadow-sm shadow-blue-950/5 dark:border-blue-900/45 dark:bg-gray-900/90">
+      <header className="study-course-cover relative mb-4 overflow-hidden rounded-2xl border border-blue-100 bg-white/90 shadow-sm shadow-blue-950/5 dark:border-blue-900/45 dark:bg-gray-900/90">
         <div className="absolute inset-y-0 left-0 w-1 bg-accent" />
 
         {showInfo ? (
           <div className="grid gap-5 px-5 py-5 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center md:px-6">
-            <div className="flex min-w-0 gap-4">
+            <div className="study-course-cover-title flex min-w-0 gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white dark:bg-accent dark:text-gray-950">
                 <CourseIcon iconKey={course.iconKey} size={21} />
               </div>
@@ -79,7 +79,7 @@ export default function CourseSidebar({
               </div>
             </div>
 
-            <div className="border-t border-gray-100 pt-4 dark:border-gray-800 md:border-l md:border-t-0 md:py-1 md:pl-6">
+            <div className="study-course-progress border-t border-gray-100 pt-4 dark:border-gray-800 md:border-l md:border-t-0 md:py-1 md:pl-6">
               <div className="mb-2 flex items-end justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-gray-400">Progress materi</p>
@@ -113,7 +113,7 @@ export default function CourseSidebar({
           </div>
         )}
 
-        <div className="border-t border-gray-100 px-4 py-3 dark:border-gray-800 md:px-5">
+        <div className="study-course-search border-t border-gray-100 px-4 py-3 dark:border-gray-800 md:px-5">
           <label className="relative block">
             <span className="sr-only">Cari materi dalam mata kuliah</span>
             <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />

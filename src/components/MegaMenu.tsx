@@ -80,6 +80,7 @@ function SemesterColumn({
               key={semester.id}
               type="button"
               disabled={semester.locked}
+              aria-pressed={isActive}
               onMouseEnter={() => !semester.locked && setSemesterId(semester.id)}
               onFocus={() => !semester.locked && setSemesterId(semester.id)}
               onClick={() => !semester.locked && setSemesterId(semester.id)}
@@ -105,8 +106,25 @@ export function MegaMenu({ onSelect }: CourseMenuProps) {
   const { semesterId, setSemesterId, courses, setCourseCode, selectedCourse } = useCourseMenuSelection();
 
   return (
-    <div className={`${PANEL_BASE} max-w-5xl`}>
-      <div className={THREE_COLUMN_GRID}>
+    <div className={`${PANEL_BASE} study-mega-menu max-w-5xl`}>
+      <div className={`study-mega-grid ${THREE_COLUMN_GRID}`}>
+        <div className="study-mega-selects">
+          <label>
+            Semester
+            <select value={semesterId} onChange={event => setSemesterId(event.target.value)}>
+              {SEMESTERS.map(semester => (
+                <option key={semester.id} value={semester.id} disabled={semester.locked}>{semester.title}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Mata kuliah
+            <select value={selectedCourse?.code ?? ''} onChange={event => setCourseCode(event.target.value)} disabled={!courses.length}>
+              {!courses.length && <option value="">Belum tersedia</option>}
+              {courses.map(course => <option key={course.code} value={course.code}>{course.name}</option>)}
+            </select>
+          </label>
+        </div>
         <SemesterColumn semesterId={semesterId} setSemesterId={setSemesterId} />
 
         <section className="flex min-h-0 flex-col rounded-2xl glass-menu-section p-2">
@@ -121,6 +139,7 @@ export function MegaMenu({ onSelect }: CourseMenuProps) {
                 <button
                   key={course.code}
                   type="button"
+                  aria-pressed={isActive}
                   onMouseEnter={() => setCourseCode(course.code)}
                   onFocus={() => setCourseCode(course.code)}
                   onClick={() => setCourseCode(course.code)}
