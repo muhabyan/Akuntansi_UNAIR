@@ -6,22 +6,30 @@
 // - adds responsive mobile access;
 // - keeps subtle scroll progress without blocking pointer events.
 // =============================================================
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Menu, UserCircle2, X, Download } from 'lucide-react';
-import { LogoMark, Wordmark } from './brand/AkuntansiHubLogo';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEventHandler } from 'react';
+import { Menu, UserCircle2, X, Download, ArrowDownRight, ArrowLeft, Search, ChevronDown, ArrowUpRight } from 'lucide-react';
+
+import { HomeWordmark, StudioWordmark } from './brand/HomeWordmarks';
 import { MegaMenu, QuizMegaMenu, LaporanMegaMenu } from './MegaMenu';
 import SearchBar from './SearchBar';
 import ThemeSwitch from './ThemeSwitch';
 import type { Course, CourseTabId } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import ProfileModal from './ProfileModal';
-import NotificationBell from './NotificationBell';
+import CorporateNotifications from './CorporateNotifications';
+import { studyTools } from './StudyUtilityDock';
+import '../styles/home-corporate-nav.css';
+import '../styles/navbar-search.css';
 
-type NavMenu = 'materi' | 'quiz' | 'laporan' | null;
+type NavMenu = 'materi' | 'quiz' | 'laporan' | 'tools' | null;
+const menuLabels = { materi: 'Materi & Soal', quiz: 'Kuis', laporan: 'Laporan', tools: 'Alat belajar' };
 
 interface NavbarProps {
+  isHome?: boolean;
+  corporatePreview?: boolean;
   onHome: () => void;
   onSelectCourse: (course: Course, tab?: CourseTabId) => void;
+  onSelectMaterial?: (course: Course, tm: number) => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onSelectReport: (reportId: string) => void;
@@ -34,11 +42,15 @@ function NavBtn({
   onClick,
   isActive = false,
   compact = false,
+  controls,
+  id,
 }: {
   label: string;
-  onClick: () => void;
+  onClick: MouseEventHandler<HTMLButtonElement>;
   isActive?: boolean;
   compact?: boolean;
+  controls?: string;
+  id?: string;
 }) {
   const buttonClass = compact
     ? `flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${
@@ -51,36 +63,77 @@ function NavBtn({
   return (
     <button
       type="button"
+      id={id}
       onClick={onClick}
-      aria-expanded={isActive || undefined}
+      aria-expanded={controls ? isActive : isActive || undefined}
+      aria-controls={isActive ? controls : undefined}
       className={buttonClass}
     >
-      {label}
+      <span className="ah-nav-label">{label}</span>
+      {controls && <ChevronDown className="ah-nav-chevron" size={13} aria-hidden="true" />}
     </button>
   );
 }
 
-export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, onSelectReport, onSelectGuide, isQuietThemeControl = false }: NavbarProps) {
+export default function Navbar({ onHome, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, isHome = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<NavMenu>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [compactSearchOpen, setCompactSearchOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const { user, loading, signIn } = useAuth();
   const navRef = useRef<HTMLElement>(null);
+  const islandRow = useRef<HTMLDivElement>(null);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
+  const menuTrigger = useRef<HTMLButtonElement | null>(null);
+  const megaPanel = useRef<HTMLDivElement>(null);
+  const compactSearchTrigger = useRef<HTMLButtonElement>(null);
+  const compactSearchPanel = useRef<HTMLDivElement>(null);
 
   // Sticky bars and # jumps stay clear of the header through --site-header-h (index.css). The header shrinks after
   // scrolling and is hidden in Zen mode, so its height is published live, except while the phone menu is open: that
   // menu only covers the page.
   useLayoutEffect(() => {
     const nav = navRef.current;
-    if (!nav || mobileOpen || typeof ResizeObserver === 'undefined') return;
-    const publish = () => document.documentElement.style.setProperty('--site-header-h', `${nav.getBoundingClientRect().height}px`);
+    if (!nav || (mobileOpen && !corporatePreview) || typeof ResizeObserver === 'undefined') return;
+    const publish = () => {
+      const measured = corporatePreview && islandRow.current
+        ? islandRow.current.getBoundingClientRect().bottom
+        : nav.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--site-header-h', `${measured}px`);
+    };
     const observer = new ResizeObserver(publish);
     observer.observe(nav, { box: 'border-box' });
+    if (corporatePreview && islandRow.current) observer.observe(islandRow.current, { box: 'border-box' });
     publish();
     return () => observer.disconnect();
-  }, [mobileOpen]);
+  }, [corporatePreview, mobileOpen]);
+
+  useLayoutEffect(() => {
+    if ((corporatePreview && activeMenu) || activeMenu === 'tools') megaPanel.current?.focus({ preventScroll: true });
+  }, [activeMenu, corporatePreview]);
+
+  useLayoutEffect(() => {
+    if (compactSearchOpen) compactSearchPanel.current?.querySelector('input')?.focus();
+  }, [compactSearchOpen]);
+
+  useEffect(() => {
+    const desktop = matchMedia('(min-width: 64rem)');
+    const wide = matchMedia('(min-width: 80rem)');
+    const closeMenusOnResize = () => {
+      setMobileOpen(false);
+      setActiveMenu(null);
+      setCompactSearchOpen(false);
+    };
+    desktop.addEventListener('change', closeMenusOnResize);
+    wide.addEventListener('change', closeMenusOnResize);
+    return () => {
+      desktop.removeEventListener('change', closeMenusOnResize);
+      wide.removeEventListener('change', closeMenusOnResize);
+    };
+  }, []);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -115,6 +168,9 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
       if (!(e.target as HTMLElement).closest('.nav-menu-container')) {
         setActiveMenu(null);
         setMobileOpen(false);
+        setCompactSearchOpen(false);
+      } else if (!(e.target as HTMLElement).closest('#tour-search')) {
+        setCompactSearchOpen(false);
       }
     };
     document.addEventListener('mousedown', onClick);
@@ -126,16 +182,31 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
       if (event.key === 'Escape') {
         setActiveMenu(null);
         setMobileOpen(false);
+        setCompactSearchOpen(false);
+        if (compactSearchOpen) compactSearchTrigger.current?.focus();
+        else if (mobileOpen) mobileTrigger.current?.focus();
+        else if (activeMenu) menuTrigger.current?.focus();
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [activeMenu, compactSearchOpen, mobileOpen]);
 
   const closeMenus = () => {
     setActiveMenu(null);
     setMobileOpen(false);
+    setNotificationsOpen(false);
+    setCompactSearchOpen(false);
   };
+
+  const showNotifications = useCallback((open: boolean) => {
+    setNotificationsOpen(open);
+    if (open) {
+      setMobileOpen(false);
+      setActiveMenu(null);
+      setCompactSearchOpen(false);
+    }
+  }, []);
 
   const handleHome = () => {
     closeMenus();
@@ -147,41 +218,61 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
     closeMenus();
   };
 
-  const toggleMenu = (menu: Exclude<NavMenu, null>) => {
+  const handleSelectMaterial = (course: Course, tm: number) => {
+    closeMenus();
+    onSelectMaterial?.(course, tm);
+  };
+  const searchProps = { onSelectCourse: handleSelect, onSelectMaterial: onSelectMaterial ? handleSelectMaterial : undefined };
+
+  const toggleMenu = (menu: Exclude<NavMenu, null>, trigger: HTMLButtonElement) => {
+    setNotificationsOpen(false);
+    setCompactSearchOpen(false);
+    menuTrigger.current = trigger;
     setActiveMenu(activeMenu === menu ? null : menu);
   };
+
+  const backToMobileMenu = () => {
+    const previousTrigger = `#navbar-mobile-${activeMenu}`;
+    setActiveMenu(null);
+    requestAnimationFrame(() => navRef.current?.querySelector<HTMLButtonElement>(previousTrigger)?.focus({ preventScroll: true }));
+  };
+
+  const islandPanel = notificationsOpen ? 'notifications' : activeMenu ? 'mega' : mobileOpen ? 'mobile' : compactSearchOpen ? 'search' : undefined;
+  const megaPanelId = mobileOpen && (corporatePreview || activeMenu === 'tools') ? 'navbar-mobile-panel' : 'navbar-quick-panel';
 
   return (
     <nav
       ref={navRef}
+      data-scrolled={isHome && isScrolled || undefined}
+      data-nav-island={corporatePreview || undefined}
+      data-island-panel={corporatePreview ? islandPanel : undefined}
+      aria-label="Navigasi utama"
+      data-study-nav={!corporatePreview || undefined}
+      data-study-open={activeMenu || mobileOpen || undefined}
       className={`fixed top-0 z-[90] w-full border-b border-line bg-surface pt-[env(safe-area-inset-top)] transition-all duration-300 ${
         isScrolled ? 'shadow-sm py-2' : 'py-2 md:py-3'
       }`}
     >
+      {!corporatePreview && activeMenu && <div className="ah-menu-shade" aria-hidden="true" onClick={closeMenus} />}
       <div className="nav-menu-container mx-auto w-full max-w-[90rem] px-3 sm:px-5 lg:px-6 xl:px-8">
-        <div className="flex items-center justify-between gap-3">
-          <button onClick={handleHome} className="group flex min-h-11 min-w-0 shrink cursor-pointer items-center gap-1.5 text-left md:shrink-0 md:gap-3" type="button">
-            <LogoMark className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 md:h-10 md:w-10" />
-            <div className="min-w-0">
-              <h1 className="truncate">
-                <span aria-hidden="true"><Wordmark className="text-[15px] sm:text-lg md:text-xl" /></span>
-                <span className="sr-only">AkuntansiHub</span>
-              </h1>
-              <p className="mt-0.5 hidden text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 sm:block">
-                FEB UNAIR
-              </p>
-            </div>
-          </button>
+        <div ref={islandRow} className="corporate-island-row flex items-center justify-between gap-3">
+          <div className="ah-nav-identity">
+            <button onClick={handleHome} className="corporate-island-brand group flex min-h-11 min-w-0 shrink cursor-pointer items-center gap-1.5 text-left md:shrink-0 md:gap-3" type="button">
+              {corporatePreview ? <span className="archive-wordmark">AkuntansiHub</span> : <HomeWordmark />}
+            </button>
+            {!corporatePreview && <div className="ah-nav-studio"><StudioWordmark /></div>}
+          </div>
 
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2 lg:gap-3">
-            <div className="hidden shrink-0 items-center gap-0.5 lg:flex">
-              <NavBtn label="Home" onClick={handleHome} />
+          <div className="corporate-island-content flex min-w-0 flex-1 items-center justify-end gap-2 lg:gap-3">
+            <div className="corporate-island-links hidden shrink-0 items-center gap-0.5 lg:flex">
+              {isHome ? <a href={corporatePreview ? "#course-catalog" : "#katalog-semester"} className="global-nav-link" onClick={closeMenus}>Katalog</a> : <NavBtn label="Beranda" onClick={handleHome} />}
 
               <div className="relative" id="tour-materi">
                 <NavBtn
                   label="Materi & Soal"
                   isActive={activeMenu === 'materi'}
-                  onClick={() => toggleMenu('materi')}
+                  controls={megaPanelId}
+                  onClick={event => toggleMenu('materi', event.currentTarget)}
                 />
               </div>
 
@@ -189,7 +280,8 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
                 <NavBtn
                   label="Kuis"
                   isActive={activeMenu === 'quiz'}
-                  onClick={() => toggleMenu('quiz')}
+                  controls={megaPanelId}
+                  onClick={event => toggleMenu('quiz', event.currentTarget)}
                 />
               </div>
 
@@ -197,9 +289,12 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
                 <NavBtn
                   label="Laporan"
                   isActive={activeMenu === 'laporan'}
-                  onClick={() => toggleMenu('laporan')}
+                  controls={megaPanelId}
+                  onClick={event => toggleMenu('laporan', event.currentTarget)}
                 />
               </div>
+
+
 
               {onSelectGuide && (
                 <div className="relative">
@@ -211,12 +306,36 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
               )}
             </div>
 
-            <div className="hidden min-w-0 w-[clamp(14rem,20vw,19rem)] shrink xl:block" id="tour-search">
-              <SearchBar onSelectCourse={(c, tab) => handleSelect(c, tab ?? 'tm1-7')} />
+            <div className="navbar-search-desktop relative hidden min-w-0 w-[clamp(14rem,20vw,19rem)] shrink xl:block" id="tour-search">
+              <div className="hidden xl:block"><SearchBar {...searchProps} /></div>
+              {isHome && (
+                <>
+                  <button
+                    ref={compactSearchTrigger}
+                    type="button"
+                    className="navbar-compact-search-trigger hidden h-11 w-11 items-center justify-center rounded-full hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:inline-flex xl:hidden"
+                    aria-label="Cari mata kuliah atau materi"
+                    aria-expanded={compactSearchOpen}
+                    aria-controls={compactSearchOpen ? 'navbar-compact-search' : undefined}
+                    onClick={() => {
+                      setActiveMenu(null);
+                      setNotificationsOpen(false);
+                      setCompactSearchOpen(value => !value);
+                    }}
+                  >
+                    <Search size={18} aria-hidden="true" />
+                  </button>
+                  {compactSearchOpen && (
+                    <div ref={compactSearchPanel} id="navbar-compact-search" className="navbar-compact-search-panel absolute right-0 top-full z-50 mt-2 w-[22rem] rounded-xl border border-line bg-surface p-2 shadow-md xl:hidden">
+                      <SearchBar {...searchProps} />
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2" id="tour-theme-wrapper">
-              <div className="hidden items-center md:flex">
+            <div className="corporate-island-controls flex shrink-0 items-center gap-1.5 sm:gap-2" id="tour-theme-wrapper">
+              <div className="corporate-island-account hidden items-center md:flex">
                 {!loading && (
                   user ? (
                     <button onClick={() => setProfileModalOpen(true)} className="text-sm font-semibold text-gray-800 dark:text-white flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition shadow-sm" title="Profil & Nickname">
@@ -224,7 +343,7 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
                       <span className="truncate max-w-[100px]">{user.user_metadata?.nickname || user.email?.split('@')[0]}</span>
                     </button>
                   ) : (
-                    <button onClick={signIn} className="text-sm font-semibold text-white bg-[#182632] hover:bg-[#263b4d] dark:bg-accent dark:text-gray-950 dark:hover:bg-blue-300 px-4 py-1.5 rounded-full transition shadow-sm">
+                    <button onClick={() => { closeMenus(); signIn(); }} className="ah-nav-account text-sm font-semibold text-white bg-[#182632] hover:bg-[#263b4d] dark:bg-accent dark:text-gray-950 dark:hover:bg-blue-300 px-4 py-1.5 rounded-full transition shadow-sm">
                       Masuk
                     </button>
                   )
@@ -240,42 +359,53 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
                   <span>Install</span>
                 </button>
               )}
-              <NotificationBell />
+              <CorporateNotifications open={notificationsOpen} onOpenChange={showNotifications} />
               <ThemeSwitch theme={theme} onToggleTheme={onToggleTheme} variant={isQuietThemeControl ? 'quiet' : 'legacy'} />
               <button
+                ref={mobileTrigger}
                 type="button"
                 className="stage9-mobile-toggle lg:hidden"
                 onClick={() => {
                   setMobileOpen((value) => !value);
                   setActiveMenu(null);
+                  setNotificationsOpen(false);
+                  setCompactSearchOpen(false);
                 }}
                 aria-label={mobileOpen ? 'Tutup navigasi' : 'Buka navigasi'}
                 aria-expanded={mobileOpen}
+                aria-controls="navbar-mobile-panel"
               >
-                {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+                {corporatePreview ? (
+                  <span className="corporate-menu-icon" aria-hidden="true"><i /><i /><i /></span>
+                ) : mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
               </button>
             </div>
           </div>
         </div>
 
-        <div className="mt-2 hidden lg:block xl:hidden">
-          <SearchBar onSelectCourse={(c, tab) => handleSelect(c, tab ?? 'tm1-7')} />
-        </div>
+        {!isHome && <div className="mt-2 hidden lg:block xl:hidden">
+          <SearchBar {...searchProps} />
+        </div>}
 
-        {mobileOpen && (
-          <div className="stage9-mobile-panel lg:hidden">
+        {mobileOpen && (!activeMenu || (!corporatePreview && activeMenu !== 'tools')) && (
+          <section className="stage9-mobile-panel ah-nav-index lg:hidden" id="navbar-mobile-panel" aria-label="Menu utama">
             <div className="mb-2" id="tour-search-mobile">
-              <SearchBar onSelectCourse={(c, tab) => handleSelect(c, tab ?? 'tm1-7')} />
+              <SearchBar {...searchProps} />
             </div>
             {deferredPrompt && (
               <NavBtn label="Install Aplikasi (Offline)" onClick={handleInstallClick} compact />
             )}
-            <NavBtn label="Home" onClick={handleHome} compact />
-            <NavBtn label="Materi & Soal" isActive={activeMenu === 'materi'} onClick={() => toggleMenu('materi')} compact />
-            <NavBtn label="Kuis" isActive={activeMenu === 'quiz'} onClick={() => toggleMenu('quiz')} compact />
-            <NavBtn label="Laporan" isActive={activeMenu === 'laporan'} onClick={() => toggleMenu('laporan')} compact />
+            {isHome ? <a className="archive-mobile-link" href={corporatePreview ? "#course-catalog" : "#katalog-semester"} onClick={closeMenus}>
+              Pilih semester {corporatePreview && <ArrowDownRight size={18} aria-hidden="true" />}
+            </a> : <NavBtn label="Beranda" onClick={handleHome} compact />}
+            {isHome && !corporatePreview && <a className="archive-mobile-link" href="#ruang-belajar" onClick={closeMenus}>Ruang belajar <ArrowUpRight size={17} /></a>}
+            <NavBtn id="navbar-mobile-materi" label="Materi & Soal" isActive={activeMenu === 'materi'} controls={megaPanelId} onClick={event => toggleMenu('materi', event.currentTarget)} compact />
+            <NavBtn id="navbar-mobile-quiz" label="Kuis" isActive={activeMenu === 'quiz'} controls={megaPanelId} onClick={event => toggleMenu('quiz', event.currentTarget)} compact />
+            <NavBtn id="navbar-mobile-laporan" label="Laporan" isActive={activeMenu === 'laporan'} controls={megaPanelId} onClick={event => toggleMenu('laporan', event.currentTarget)} compact />
+            <NavBtn id="navbar-mobile-tools" label="Alat belajar" controls={megaPanelId} onClick={event => toggleMenu('tools', event.currentTarget)} compact />
+            {onSelectGuide && <NavBtn label="Panduan belajar" onClick={() => { closeMenus(); onSelectGuide(); }} compact />}
             
-            <div className="mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
+            <div className="corporate-menu-account mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
               {!loading && (
                 user ? (
                   <button onClick={() => { setProfileModalOpen(true); setMobileOpen(false); }} className="w-full text-left text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-2 py-2 px-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg">
@@ -289,18 +419,49 @@ export default function Navbar({ onHome, onSelectCourse, theme, onToggleTheme, o
                 )
               )}
             </div>
-          </div>
+          </section>
         )}
 
-        {activeMenu === 'materi' && <MegaMenu onSelect={handleSelect} />}
-        {activeMenu === 'quiz' && <QuizMegaMenu onSelect={handleSelect} />}
-        {activeMenu === 'laporan' && (
-          <LaporanMegaMenu
-            onSelectReport={(reportId) => {
-              onSelectReport(reportId);
-              closeMenus();
-            }}
-          />
+        {activeMenu && (
+          <div ref={megaPanel} className={corporatePreview ? 'corporate-island-mega' : activeMenu === 'tools' ? 'navbar-tools-legacy rounded-xl border border-line bg-surface p-2 shadow-md' : undefined}
+            id={megaPanelId}
+              data-study-menu={!corporatePreview ? activeMenu : undefined}
+            role="region"
+            aria-label={menuLabels[activeMenu]}
+            tabIndex={corporatePreview || activeMenu === 'tools' ? -1 : undefined}
+          >
+            {mobileOpen && (corporatePreview || activeMenu === 'tools') && (
+              <button type="button" className="corporate-island-back flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-elevated" onClick={backToMobileMenu}>
+                <ArrowLeft size={17} aria-hidden="true" /> Menu utama
+              </button>
+            )}
+            {activeMenu === 'materi' && <MegaMenu onSelect={handleSelect} />}
+            {activeMenu === 'quiz' && <QuizMegaMenu onSelect={handleSelect} />}
+            {activeMenu === 'tools' && (
+              <ul className="grid gap-1 lg:grid-cols-2">
+                {studyTools.map(({ event, icon: Icon, label }) => (
+                  <li key={event}>
+                    <button
+                      type="button"
+                      className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+                      onClick={() => {
+                        closeMenus();
+                        window.dispatchEvent(new Event(event));
+                      }}
+                    >
+                      <Icon size={17} aria-hidden="true" /> {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {activeMenu === 'laporan' && (
+              <LaporanMegaMenu onSelectReport={(reportId) => {
+                onSelectReport(reportId);
+                closeMenus();
+              }} />
+            )}
+          </div>
         )}
       </div>
       

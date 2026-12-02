@@ -10,7 +10,9 @@ type ProgressMap = Record<string, boolean>;
 function loadProgress(): ProgressMap {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as ProgressMap) : {};
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    return Object.fromEntries(Object.entries(parsed).filter(([, done]) => done === true));
   } catch {
     return {};
   }
@@ -32,7 +34,8 @@ export function useStudyProgress() {
       try {
         const { data, error } = await supabase
           .from('user_progress')
-          .select('course_code, chapter_id');
+          .select('course_code, chapter_id')
+          .eq('user_id', user.id);
           
         if (!error && data && isMounted) {
           const dbProgress: ProgressMap = {};

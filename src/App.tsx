@@ -2,15 +2,25 @@
 // src/App.tsx — Root: routing (home / semester / detail MK / baca)
 // View berat di-lazy-load agar bundle awal ringan (code-splitting).
 // =============================================================
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
+import { ArrowLeft, ArrowUp, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import Navbar from './components/Navbar';
 import HomeView from './components/HomeView';
 import SemesterView from './components/SemesterView';
 import { SEMESTERS, ALL_COURSES } from './data/courseData';
 import { canonicalCourseCode, canonicalCoursePath } from './lib/legacyCourseCodes';
+import { readingMeeting, readingPath } from './lib/readingLocation';
+import { isStudioCourseContext, keepStudioCourseContext } from './components/studio/studio-course-link';
+import './components/studio/studio-course.css';
 import type { Course, CourseTabId, ViewId } from './types';
-import IntroSplash from './components/IntroSplash';
-import AuthModal from './components/AuthModal';
+import HomeEntrance, { shouldShowEntrance } from './components/HomeEntrance';
+import HomeFooter from './components/HomeFooter';
+import './styles/home-identity.css';
+import './styles/home-reels.css';
+import './styles/home-navigation.css';
+import './styles/akuntansihub-v6.css';
+import { useHomeAddress } from './hooks/useHomeAddress';
+import AccountPage from './components/AuthModal';
 import PomodoroTimer from './components/PomodoroTimer';
 import OnboardingTour from './components/OnboardingTour';
 import AITutorFloating from './components/AITutorFloating';
@@ -67,7 +77,8 @@ function resolveCourseFromPath(pathname: string): CourseRouteResolution {
   }
 }
 
-function getRouteState(pathname: string): { course: Course | null; notFound: boolean; isGuide?: boolean; semesterId?: string } {
+function getRouteState(pathname: string): { course: Course | null; notFound: boolean; isLogin?: boolean; isGuide?: boolean; semesterId?: string } {
+  if (/^\/login\/?$/.test(pathname)) return { course: null, notFound: false, isLogin: true };
   if (pathname === '/guide') return { course: null, notFound: false, isGuide: true };
   if (pathname === '/' || pathname === '') return { course: null, notFound: false };
   if (pathname.startsWith('/semester/')) {
@@ -82,7 +93,9 @@ function getRouteState(pathname: string): { course: Course | null; notFound: boo
 }
 
 function pushUrl(path: string, state: Record<string, unknown> | null = null) {
-  if (window.location.pathname !== path) {
+  const { pathname, search, hash } = window.location;
+  const current = path === '/' ? pathname : pathname + search + hash;
+  if (current !== path) {
     window.history.pushState(state, '', path);
   }
 }
@@ -98,7 +111,19 @@ function replaceLegacyCourseUrl() {
 function getInitialTheme(): 'light' | 'dark' {
   const saved = localStorage.getItem('theme') as 'light' | 'dark' | null;
   if (saved === 'light' || saved === 'dark') return saved;
+  if (window.location.pathname === '/') return 'light';
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getInitialEdition() {
+  if (!import.meta.env.DEV) return false;
+  const variant = new URLSearchParams(window.location.search).get('arah');
+  try {
+    if (variant) sessionStorage.setItem('akuntansihub:preview-layout', variant);
+    return (variant ?? sessionStorage.getItem('akuntansihub:preview-layout')) === 'corporate';
+  } catch {
+    return variant === 'corporate';
+  }
 }
 
 function ViewLoader() {
@@ -130,13 +155,22 @@ function NotFoundView({ onHome }: { onHome: () => void }) {
 }
 
 export default function App() {
+  const [entrancePending, setEntrancePending] = useState(shouldShowEntrance);
+  const pageShell = useRef<HTMLDivElement>(null);
+  const enterHome = useCallback(() => {
+    setEntrancePending(false);
+    requestAnimationFrame(() => document.getElementById('archive-title')?.focus({ preventScroll: true }));
+  }, []);
   const [initialRoute] = useState(() => getRouteState(window.location.pathname));
-  const [activeView, setActiveView] = useState<ViewId>(initialRoute.isGuide ? 'guide' : (initialRoute.semesterId ?? window.history.state?.fromSemester ?? 'home') as ViewId);
+  const [editionRequested] = useState(getInitialEdition);
+  const [activeView, setActiveView] = useState<ViewId>(initialRoute.isLogin ? 'login' : initialRoute.isGuide ? 'guide' : (initialRoute.semesterId ?? window.history.state?.fromSemester ?? 'home') as ViewId);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(initialRoute.course);
+  const [catalogArrival, setCatalogArrival] = useState<string | null>(null);
   const [routeNotFound, setRouteNotFound] = useState(initialRoute.notFound);
-  const [activeTab, setActiveTab] = useState<CourseTabId>('tm1-7');
+  const [activeTab, setActiveTab] = useState<CourseTabId>(() =>
+    (readingMeeting(window.location.search) ?? 0) > 7 ? 'tm8-14' : 'tm1-7');
   const [activeQuizSetId, setActiveQuizSetId] = useState<string | null>(null);
-  const [readingTm, setReadingTm] = useState<number | null>(null);
+  const [readingTm, setReadingTm] = useState(() => initialRoute.course ? readingMeeting(window.location.search) : null);
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
 
@@ -436,13 +470,19 @@ export default function App() {
 
   useEffect(() => {
     replaceLegacyCourseUrl(); // the page was opened on a legacy URL
+    let previousPath = window.location.pathname;
     const handlePopState = (event: PopStateEvent) => {
+      const returning = previousPath === '/login' && window.location.pathname !== '/login';
+      previousPath = window.location.pathname;
+      pageShell.current?.classList.toggle('account-return', returning);
       replaceLegacyCourseUrl(); // Back or Forward reached a legacy URL
       const routeState = getRouteState(window.location.pathname);
       setSelectedCourse(routeState.course);
       setRouteNotFound(routeState.notFound);
       
-      if (routeState.isGuide) {
+      if (routeState.isLogin) {
+        setActiveView('login');
+      } else if (routeState.isGuide) {
         setActiveView('guide');
       } else if (routeState.semesterId) {
         setActiveView(routeState.semesterId as ViewId);
@@ -452,10 +492,22 @@ export default function App() {
         setActiveView('home');
       }
       
-      setActiveTab('tm1-7');
-      setReadingTm(null);
+      const meeting = routeState.course ? readingMeeting(window.location.search) : null;
+      setActiveTab((meeting ?? 0) > 7 ? 'tm8-14' : 'tm1-7');
+      setReadingTm(meeting);
       setSelectedReportId(null);
-      window.scrollTo(0, 0);
+      const restoreHomePreview = import.meta.env.DEV && window.location.pathname === '/' &&
+        new URLSearchParams(window.location.search).get('arah') === 'corporate';
+      if (!restoreHomePreview) {
+        const scroll = returning ? Number(event.state?.accountReturnScroll) || 0 : 0;
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: scroll, behavior: 'instant' });
+          if (routeState.isLogin || returning) {
+            const focus = document.querySelector<HTMLElement>(routeState.isLogin ? '#account-title' : '#main-content');
+            focus?.focus({ preventScroll: true });
+          }
+        });
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -471,7 +523,12 @@ export default function App() {
   };
 
   const goHome = () => {
-    pushUrl('/');
+    if (window.location.pathname === '/login' && !window.history.state?.accountEntry) {
+      window.history.replaceState(null, '', '/');
+      pageShell.current?.classList.add('account-return');
+    } else {
+      pushUrl(editionRequested ? '/?arah=corporate' : '/');
+    }
     setActiveView('home');
     setSelectedCourse(null);
     setRouteNotFound(false);
@@ -492,31 +549,28 @@ export default function App() {
 
   const openCourse = (course: Course, tab: CourseTabId = 'tm1-7') => {
     const fromSemester = SEMESTERS.some((semester) => semester.id === activeView) ? activeView : null;
-    pushUrl(`/course/${course.code}`, fromSemester ? { fromSemester } : null);
+    const fromCorporate = isCorporatePreview && new URLSearchParams(window.location.search).has('semester');
+    pushUrl(`/course/${course.code}`, fromSemester ? { fromSemester } : fromCorporate ? { fromCorporate } : null);
+    if (!fromSemester) setActiveView('home');
     setSelectedCourse(course);
     setRouteNotFound(false);
     setActiveTab(tab);
     setReadingTm(null);
     setSelectedReportId(null);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const handleOpenCourseDirectly = (courseCode: string, activityId: string) => {
+  const handleOpenCourseDirectly = useCallback((courseCode: string, activityId: string) => {
     const currentCode = canonicalCourseCode(courseCode);
     const courseObj = ALL_COURSES.find(c => c.course.code === currentCode || c.course.newCode === currentCode)?.course;
     if (courseObj) {
-      pushUrl(`/course/${courseObj.code}`);
-      setSelectedCourse(courseObj);
-      setRouteNotFound(false);
-      
       let targetTab: CourseTabId = 'tm1-7';
       let targetTm: number | null = null;
       let targetQuizSetId: string | null = null;
 
       if (activityId.startsWith('tm-')) {
-        const tm = parseInt(activityId.split('-')[1], 10);
-        targetTab = tm <= 7 ? 'tm1-7' : 'tm8-14';
-        targetTm = tm;
+        targetTm = readingMeeting(`tm=${encodeURIComponent(activityId.slice(3))}`);
+        if (targetTm !== null && targetTm > 7) targetTab = 'tm8-14';
       } else if (activityId.includes('quiz') || activityId.includes('kuis')) {
         targetTab = 'quiz';
         if (activityId.includes('uts')) targetQuizSetId = 'uts';
@@ -527,13 +581,17 @@ export default function App() {
         targetTab = 'flashcard';
       }
 
+      pushUrl(targetTm === null ? `/course/${courseObj.code}` : readingPath(courseObj.code, targetTm));
+      if (!SEMESTERS.some(semester => semester.id === activeView)) setActiveView('home');
+      setSelectedCourse(courseObj);
+      setRouteNotFound(false);
       setActiveTab(targetTab);
       setReadingTm(targetTm);
       setActiveQuizSetId(targetQuizSetId);
       setSelectedReportId(null);
       window.scrollTo(0, 0);
     }
-  };
+  }, [activeView]);
 
   const openSemester = (semesterId: string) => {
     pushUrl(`/semester/${semesterId}`);
@@ -542,7 +600,7 @@ export default function App() {
     setRouteNotFound(false);
     setReadingTm(null);
     setSelectedReportId(null);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const openReport = (reportId: string) => {
@@ -556,6 +614,14 @@ export default function App() {
   };
 
   const closeCourse = () => {
+    if (isStudioCourseContext(window.location.search)) {
+      window.location.assign('/?arah=studio#materi');
+      return;
+    }
+    if (import.meta.env.DEV && window.history.state?.fromCorporate) {
+      window.history.back();
+      return;
+    }
     const currentSemester = Object.values(SEMESTERS).find(s => s.id === activeView);
     if (currentSemester) {
       if (window.history.state?.fromSemester === currentSemester.id) {
@@ -583,20 +649,40 @@ export default function App() {
     };
     window.addEventListener('ai-navigate', handleAiNavigate);
     return () => window.removeEventListener('ai-navigate', handleAiNavigate);
-  }, []);
+  }, [handleOpenCourseDirectly]);
 
   const activeSemester = SEMESTERS.find((s) => s.id === activeView);
   const isHomeLanding = activeView === 'home' && selectedCourse === null && !routeNotFound;
+  const isCorporatePreview = import.meta.env.DEV && isHomeLanding && new URLSearchParams(window.location.search).get('arah') === 'corporate';
+  const isStudioCourse = selectedCourse !== null && isStudioCourseContext(window.location.search);
   const isGuideView = activeView === 'guide';
+  const showEntrance = entrancePending && isHomeLanding && !isCorporatePreview;
+
+  useHomeAddress(isHomeLanding && !showEntrance && !isCorporatePreview);
+
+  useLayoutEffect(() => {
+    if (pageShell.current) pageShell.current.inert = showEntrance;
+  }, [showEntrance]);
+
+  const openLegacyReading = (tm: number) => {
+    if (!selectedCourse) return;
+    pushUrl(keepStudioCourseContext(readingPath(selectedCourse.code, tm)), window.history.state);
+    setReadingTm(tm);
+  };
+
+  const closeLegacyReading = () => {
+    window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
+    setReadingTm(null);
+  };
 
   return (
     <NotificationProvider>
       <UpdateNotifier />
       <ScheduleNotifier />
-      <div className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
-        <OnboardingTour />
-      <IntroSplash />
-      <AuthModal />
+      {showEntrance && <HomeEntrance onEnter={enterHome} />}
+      <div ref={pageShell} data-account={activeView === 'login' || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
+        <OnboardingTour manual />
+
       <PomodoroTimer />
       <AITutorFloating />
       <LiveChatFloating />
@@ -607,24 +693,47 @@ export default function App() {
       <a className="ux-v2-skip-link" href="#main-content">
         Lewati ke konten utama
       </a>
-      <Navbar
+      {isStudioCourse ? <header className="aps-reader-top">
+        <div className="aps-reader-top-inner">
+          <a className="aps-reader-lockup" href="/?arah=studio">
+            <span aria-hidden="true">A/H</span><strong>AkuntansiHub</strong>
+          </a>
+          <nav className="aps-reader-links" aria-label="Navigasi materi kuliah">
+            <a href="/?arah=studio#materi" aria-label="Kembali ke katalog"><ArrowLeft size={17} aria-hidden="true" /> Katalog</a>
+            <button type="button" aria-label={theme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'} onClick={toggleTheme}>
+              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            </button>
+          </nav>
+        </div>
+      </header> : <Navbar
+        isHome={isHomeLanding}
+        corporatePreview={isCorporatePreview}
         onHome={goHome}
         onSelectCourse={openCourse}
+        onSelectMaterial={(course, tm) => handleOpenCourseDirectly(course.code, `tm-${tm}`)}
         theme={theme}
         onToggleTheme={toggleTheme}
         onSelectReport={openReport}
         onSelectGuide={openGuide}
         isQuietThemeControl={true}
-      />
+      />}
 
       <main
         id="main-content"
         tabIndex={-1}
-        className={`${isHomeLanding || isGuideView ? 'pt-0' : activeSemester && selectedCourse === null && !routeNotFound ? 'pt-24 md:pt-[var(--page-top)]' : 'pt-[10.25rem] md:pt-[var(--page-top)]'} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-20`}
+        data-catalog-arrival={catalogArrival === window.location.pathname || undefined}
+        onAnimationEnd={event => {
+          if (event.target === event.currentTarget && event.animationName === 'catalog-page-arrival') {
+            setCatalogArrival(null);
+          }
+        }}
+        className={`${isHomeLanding || isGuideView || activeView === 'login' ? 'pt-0' : activeSemester && selectedCourse === null && !routeNotFound ? 'pt-24 md:pt-[var(--page-top)]' : 'pt-[10.25rem] md:pt-[var(--page-top)]'} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-20`}
       >
         <ErrorBoundary onReset={goHome}>
           <Suspense fallback={<ViewLoader />}>
-            {activeView === 'guide' ? (
+            {activeView === 'login' ? (
+              <AccountPage onReturn={() => window.history.state?.accountEntry ? window.history.back() : goHome()} />
+            ) : activeView === 'guide' ? (
               <GuideView onHome={goHome} />
             ) : activeView === 'akbi-management-report' ? (
               <AkbiManagementReportsView reportId={selectedReportId} onBack={goHome} />
@@ -638,8 +747,8 @@ export default function App() {
               <ReadingView
                 course={selectedCourse}
                 tm={readingTm}
-                onBack={() => setReadingTm(null)}
-                onSelectTm={setReadingTm}
+                onBack={closeLegacyReading}
+                onSelectTm={openLegacyReading}
               />
             ) : selectedCourse ? (
               <CourseDetailView
@@ -647,11 +756,22 @@ export default function App() {
                 onBack={closeCourse}
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
-                onOpenReading={(tm) => setReadingTm(tm)}
+                onOpenReading={openLegacyReading}
                 activeQuizSetId={activeQuizSetId}
               />
             ) : activeView === 'home' || !activeSemester ? (
-              <HomeView onSelectSemester={openSemester} onOpenCourseDirectly={handleOpenCourseDirectly} onOpenGuide={openGuide} />
+              <HomeView
+                corporatePreview={isCorporatePreview}
+                onCourse={course => {
+                  setCatalogArrival(`/course/${course.code}`);
+                  openCourse(course);
+                }}
+                onSelectSemester={semesterId => {
+                  setCatalogArrival(`/semester/${semesterId}`);
+                  openSemester(semesterId);
+                }}
+                onOpenCourseDirectly={handleOpenCourseDirectly}
+              />
             ) : (
               <SemesterView semester={activeSemester} onBack={goHome} onCourseClick={openCourse} />
             )}
@@ -659,11 +779,30 @@ export default function App() {
         </ErrorBoundary>
       </main>
 
-      <footer className="app-footer border-t border-line bg-surface px-4 py-9 text-center text-xs md:text-sm text-muted">
+      {isCorporatePreview ? <footer className="corporate-footer">
+        <div className="archive-footer-inner">
+          <div className="corporate-footer-top">
+            <p>Arsip belajar pribadi<br />S1 Akuntansi FEB Universitas Airlangga</p>
+            <nav aria-label="Tautan footer">
+              <a href="#course-catalog">Katalog mata kuliah <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href="#continue-learning">Lanjutkan belajar <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <button type="button" onClick={openGuide}>Panduan belajar <ArrowUpRight size={16} aria-hidden="true" /></button>
+              <button type="button" onClick={() => window.dispatchEvent(new Event('open-study-tour'))}>Tur situs <ArrowUpRight size={16} aria-hidden="true" /></button>
+            </nav>
+          </div>
+          <div className="corporate-footer-brand">
+            <a className="archive-wordmark" href="#home-top">AkuntansiHub</a>
+          </div>
+          <div className="corporate-footer-bottom">
+            <small>© {new Date().getFullYear()} Muhammad Abyan Hafizh</small>
+            <a href="#home-top">Kembali ke atas <ArrowUp size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </footer> : isHomeLanding ? <HomeFooter onOpenGuide={openGuide} /> : <footer className="app-footer border-t border-line bg-surface px-4 py-9 text-center text-xs md:text-sm text-muted">
         <p>© {new Date().getFullYear()} E-Learning S1 Akuntansi FEB Universitas Airlangga. Arsip pribadi.</p>
         <p className="mt-1">Developed by <span className="font-semibold text-blue-500 dark:text-blue-400">Muhammad Abyan Hafizh</span></p>
         <p className="mt-3 font-bold tracking-widest text-blue-600/80 dark:text-blue-400/80 uppercase text-[10px] md:text-xs">Excellence with Morality</p>
-      </footer>
+      </footer>}
       <PWAPrompt />
     </div>
     </NotificationProvider>

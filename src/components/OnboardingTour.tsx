@@ -1,15 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
-export default function OnboardingTour() {
+export default function OnboardingTour({ manual = false }: { manual?: boolean }) {
+  const manualOnArrival = useRef(manual);
   useEffect(() => {
     // Mengecek apakah user sudah pernah menyelesaikan tour
     const hasSeenTour = localStorage.getItem('aks1_has_seen_tour');
     
-    if (!hasSeenTour) {
-      // Delay sedikit agar UI ter-render sepenuhnya sebelum tour dimulai
-      const timer = setTimeout(() => {
+    const startTour = () => {
+        const onHome = Boolean(document.querySelector('[data-home]'));
+        const narrow = window.matchMedia('(max-width: 1023px)').matches;
         const tour = driver({
           showProgress: true,
           nextBtnText: 'Selanjutnya ➔',
@@ -27,7 +28,7 @@ export default function OnboardingTour() {
               }
             },
             {
-              element: '#tour-search',
+              element: narrow ? '.stage9-mobile-toggle' : onHome || window.matchMedia('(min-width: 1280px)').matches ? '#tour-search' : '.nav-menu-container .mt-2 .mobile-search-shell',
               popover: {
                 title: 'Pencarian Cepat 🔍',
                 description: 'Cari mata kuliah yang Anda butuhkan (contoh: PJK201 atau Perpajakan) dan langsung lompat ke materinya.',
@@ -36,7 +37,7 @@ export default function OnboardingTour() {
               }
             },
             {
-              element: '#tour-materi',
+              element: narrow ? '.stage9-mobile-toggle' : '#tour-materi',
               popover: {
                 title: 'Materi & Soal 📚',
                 description: 'Akses semua ringkasan materi, flashcard interaktif, dan bank soal latihan per mata kuliah di menu ini.',
@@ -45,7 +46,7 @@ export default function OnboardingTour() {
               }
             },
             {
-              element: '.mobile-utility-launcher--pomodoro',
+              element: '.study-utility-dock',
               popover: {
                 title: 'Pomodoro Timer ⏱️',
                 description: 'Gunakan fitur ini untuk menjaga fokus belajar Anda (25 menit fokus, 5 menit istirahat). Timer akan tetap berjalan meski Anda berpindah halaman.',
@@ -71,10 +72,13 @@ export default function OnboardingTour() {
         });
 
         tour.drive();
-      }, 1000);
-
-      return () => clearTimeout(timer);
-    }
+    };
+    const timer = !manualOnArrival.current && !hasSeenTour ? window.setTimeout(startTour, 1000) : undefined;
+    window.addEventListener('open-study-tour', startTour);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('open-study-tour', startTour);
+    };
   }, []);
 
   return null; // Komponen ini hanya trigger logika tour, tidak merender UI React

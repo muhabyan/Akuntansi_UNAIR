@@ -1,249 +1,202 @@
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { Calendar, Check, X } from 'lucide-react';
 import { ALL_COURSES } from '../data/courseData';
-import { X, Calendar, Clock, Plus, BrainCircuit, Target, CheckCircle2 } from 'lucide-react';
-import type { Course } from '../types';
+import { courseHasDraftReadings, publishedMeetingCount } from '../data/courses/readingPublication';
+import { localScheduleDate, MAX_ACTIVE_SCHEDULES, scheduleTimestamp } from '../hooks/useStudySchedule';
+
+interface SchedulePrefill {
+  date?: string;
+  time?: string;
+  courseCode?: string;
+  activityId?: string;
+}
 
 interface ScheduleAddModalProps {
+  initial?: SchedulePrefill;
+  editing?: boolean;
   onClose: () => void;
-  onSave: (date: string, time: string, courseCode: string, activities: string[]) => void;
+  onSave: (date: string, time: string, courseCode: string, activities: string[]) => Promise<boolean>;
   currentActiveCount?: number;
 }
 
-export default function ScheduleAddModal({ onClose, onSave, currentActiveCount = 0 }: ScheduleAddModalProps) {
-  const [date, setDate] = useState('');
-  const [time, setTime] = useState('');
-  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
-  const [selectedActivities, setSelectedActivities] = useState<string[]>([]);
-  
-  const today = new Date().toISOString().split('T')[0];
+const activities = [
+  { id: 'bank-soal', label: 'Bank soal' },
+  { id: 'quiz-uts', label: 'Kuis pra-UTS' },
+  { id: 'quiz-uas', label: 'Kuis pra-UAS' },
+];
+const availableCourses = ALL_COURSES.filter(({ course }) => !courseHasDraftReadings(course.code));
 
-  const handleCourseChange = (code: string) => {
-    const course = ALL_COURSES.find(c => c.course.code === code)?.course || null;
-    setSelectedCourse(course);
-    setSelectedActivities([]);
-  };
+const fieldClass = 'min-h-11 w-full min-w-0 rounded-lg border border-line bg-surface px-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
 
-  const remainingSlot = Math.max(0, 8 - currentActiveCount);
+function previousTargetLabel(id: string) {
+  if (id.startsWith('tm-')) return `Tatap muka ${id.slice(3)}`;
+  if (id === 'quiz') return 'Kuis interaktif';
+  return id;
+}
 
-  const toggleActivity = (activityId: string) => {
-    setSelectedActivities(prev => {
-      if (prev.includes(activityId)) {
-        return prev.filter(id => id !== activityId);
-      }
-      if (prev.length >= remainingSlot) {
-        if (remainingSlot === 0) {
-          alert('Kamu sudah mencapai batas maksimal 8 jadwal aktif secara keseluruhan. Tuntaskan atau hapus jadwal yang ada terlebih dahulu!');
-        } else {
-          alert(`Maksimal 8 jadwal aktif secara keseluruhan! Kamu sudah punya ${currentActiveCount} jadwal aktif, jadi hanya bisa menambah ${remainingSlot} lagi.`);
-        }
-        return prev;
-      }
-      return [...prev, activityId];
-    });
-  };
+export default function ScheduleAddModal({
+  initial, editing = false, onClose, onSave, currentActiveCount = 0,
+}: ScheduleAddModalProps) {
+  const [date, setDate] = useState(initial?.date ?? '');
+  const [time, setTime] = useState(initial?.time?.slice(0, 5) ?? '');
+  const canPrefill = editing || !courseHasDraftReadings(initial?.courseCode ?? '');
+  const [courseCode, setCourseCode] = useState(canPrefill ? initial?.courseCode ?? '' : '');
+  const [selected, setSelected] = useState(canPrefill && initial?.activityId ? [initial.activityId] : []);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const busy = useRef(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const fieldId = useId();
+  const capacity = editing ? 1 : Math.max(0, MAX_ACTIVE_SCHEDULES - currentActiveCount);
+  const today = localScheduleDate();
+  const selectedCourse = availableCourses.find(({ course }) => course.code === courseCode)?.course;
+  const existingCode = editing && initial?.courseCode && !availableCourses.some(({ course }) => course.code === initial.courseCode)
+    ? initial.courseCode : null;
+  const existingCourse = existingCode && ALL_COURSES.find(({ course }) => course.code === existingCode)?.course;
+  const meetings = selectedCourse && publishedMeetingCount(selectedCourse)
+    ? [...(selectedCourse.materiTM1_7 ?? []), ...(selectedCourse.materiTM8_14 ?? [])]
+    : [];
+  const options = meetings.map(material => ({ id: `tm-${material.tm}`, label: `TM ${material.tm} · ${material.title}` }));
+  if (selectedCourse) options.push(...activities);
+  if (selectedCourse?.flashcardCount || selectedCourse?.flashcards?.length) {
+    options.push({ id: 'flashcard', label: 'Flashcard' });
+  }
+  if (initial?.activityId && initial.courseCode === courseCode && !options.some(item => item.id === initial.activityId)) {
+    options.unshift({ id: initial.activityId, label: previousTargetLabel(initial.activityId) });
+  }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!date || !time || !selectedCourse || selectedActivities.length === 0) return;
-    onSave(date, time, selectedCourse.code, selectedActivities);
-  };
+  useEffect(() => {
+    const surface = dialog.current;
+    const trigger = document.activeElement;
+    if (!surface) return;
+    surface.showModal();
+    return () => {
+      surface.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+    };
+  }, []);
+
+  function selectCourse(code: string) {
+    setCourseCode(code);
+    setSelected([]);
+  }
+
+  function toggleTarget(id: string) {
+    if (selected.includes(id)) setSelected(selected.filter(activity => activity !== id));
+    else if (editing) setSelected([id]);
+    else if (selected.length < capacity) setSelected([...selected, id]);
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current || !date || !time || !courseCode || selected.length === 0 || selected.length > capacity) return;
+    const keepsTime = editing && date === initial?.date && time === initial?.time?.slice(0, 5);
+    const timestamp = scheduleTimestamp({ date, time });
+    if (!Number.isFinite(timestamp) || (!keepsTime && timestamp <= Date.now())) {
+      setError('Pilih tanggal dan jam yang belum lewat.');
+      return;
+    }
+
+    busy.current = true;
+    setSaving(true);
+    setError(null);
+    try {
+      if (await onSave(date, time, courseCode, selected)) onClose();
+      else setError('Jadwal belum bisa disimpan. Coba lagi.');
+    } catch {
+      setError('Jadwal belum bisa disimpan. Coba lagi.');
+    } finally {
+      busy.current = false;
+      setSaving(false);
+    }
+  }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/65 p-4">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-xl border border-line bg-surface shadow-md animate-in fade-in duration-200">
-        
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-blue-500" />
-            Buat Jadwal Belajar
-          </h2>
-          <button 
-            onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <dialog
+      ref={dialog}
+      aria-labelledby={`${fieldId}-title`}
+      className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-lg overflow-auto rounded-xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-slate-950/60"
+      onCancel={event => {
+        event.preventDefault();
+        if (!busy.current) onClose();
+      }}
+    >
+      <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+        <h2 id={`${fieldId}-title`} className="flex items-center gap-2 text-xl font-bold">
+          <Calendar size={19} aria-hidden="true" />
+          {editing ? 'Ubah jadwal belajar' : 'Tambah jadwal belajar'}
+        </h2>
+        <button type="button" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-elevated disabled:opacity-40"
+          aria-label="Tutup jadwal" onClick={onClose} disabled={saving}>
+          <X size={19} aria-hidden="true" />
+        </button>
+      </div>
+
+      {capacity === 0 ? (
+        <div className="space-y-4 p-5">
+          <p className="leading-relaxed text-muted">Kamu sudah mencapai batas {MAX_ACTIVE_SCHEDULES} jadwal aktif. Selesaikan atau hapus satu jadwal untuk menambah yang baru.</p>
+          <button type="button" onClick={onClose} className="min-h-11 font-semibold underline underline-offset-4">Kembali ke jadwal</button>
         </div>
-
-        {/* Body */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto">
-          {remainingSlot === 0 ? (
-            <div className="text-center py-8">
-              <div className="w-16 h-16 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Target className="w-8 h-8" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Batas Maksimal Tercapai</h3>
-              <p className="text-slate-600 dark:text-slate-400 mb-6">
-                Kamu memiliki 8 jadwal belajar aktif saat ini. Untuk menjaga fokus, selesaikan atau hapus beberapa jadwal sebelum membuat yang baru.
-              </p>
-              <button 
-                onClick={onClose}
-                className="btn-primary px-6 py-2"
-              >
-                Tutup & Tuntaskan Jadwal
-              </button>
-            </div>
-          ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
-            
-            {/* Waktu */}
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Tanggal</label>
-                <input
-                  type="date"
-                  min={today}
-                  required
-                  value={date}
-                  onChange={e => setDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Jam</label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <input
-                    type="time"
-                    required
-                    value={time}
-                    onChange={e => setTime(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-                  />
-                </div>
-              </div>
+      ) : (
+        <form onSubmit={submit} className="space-y-4 p-5" aria-busy={saving}>
+          <fieldset disabled={saving} className="min-w-0 space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
+                Tanggal
+                <input type="date" required className={fieldClass}
+                  min={editing && date === initial?.date ? undefined : today}
+                  value={date} onChange={event => setDate(event.target.value)} />
+              </label>
+              <label className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
+                Jam lokal
+                <input type="time" required className={fieldClass} value={time} onChange={event => setTime(event.target.value)} />
+              </label>
             </div>
 
-            {/* Mata Kuliah */}
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mata Kuliah</label>
-              <select
-                required
-                value={selectedCourse?.code || ''}
-                onChange={e => handleCourseChange(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-              >
-                <option value="" disabled>-- Pilih Mata Kuliah --</option>
-                {ALL_COURSES.map(({ course }) => (
-                  <option key={course.code} value={course.code}>
-                    {course.code} - {course.name}
-                  </option>
+            <label className="flex flex-col gap-1.5 text-sm font-semibold">
+              Mata kuliah
+              <select required className={fieldClass} value={courseCode} onChange={event => selectCourse(event.target.value)}>
+                <option value="" disabled>Pilih mata kuliah</option>
+                {existingCode && <option value={existingCode}>{existingCourse ? `${existingCode} · ${existingCourse.name}` : existingCode}</option>}
+                {availableCourses.map(({ course }) => (
+                  <option key={course.code} value={course.code}>{course.code} · {course.name}</option>
                 ))}
               </select>
-            </div>
+            </label>
 
-            {/* Materi / Topik */}
-            {selectedCourse && (
-              <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    Target Materi (Sisa Kuota: {remainingSlot - selectedActivities.length})
-                  </label>
-                  <span className="text-xs font-medium bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 px-2 py-0.5 rounded-full">
-                    {selectedActivities.length}/{remainingSlot} Terpilih
-                  </span>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1 pr-2 custom-scrollbar">
-                  {/* Generate TMs */}
-                  {[...(selectedCourse.materiTM1_7 || []), ...(selectedCourse.materiTM8_14 || [])].map((materi) => {
-                    const actId = `tm-${materi.tm}`;
-                    const isSelected = selectedActivities.includes(actId);
+            {options.length > 0 && (
+              <fieldset className="min-w-0">
+                <legend className="mb-2 text-sm font-semibold">
+                  Target belajar {!editing && <span className="font-normal text-muted">· {selected.length}/{capacity} dipilih</span>}
+                </legend>
+                <div className="grid max-h-48 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
+                  {options.map(option => {
+                    const active = selected.includes(option.id);
                     return (
-                      <button
-                        key={actId}
-                        type="button"
-                        onClick={() => toggleActivity(actId)}
-                        className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
-                          isSelected 
-                            ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10 dark:border-blue-500/50 shadow-sm' 
-                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-300 dark:hover:border-blue-600/50 hover:bg-slate-50 dark:hover:bg-slate-800/80'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between w-full mb-1">
-                          <span className={`text-xs font-bold uppercase ${isSelected ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}`}>
-                            TM {materi.tm}
-                          </span>
-                          {isSelected && <CheckCircle2 className="w-4 h-4 text-blue-500" />}
-                        </div>
-                        <span className={`text-sm line-clamp-2 ${isSelected ? 'text-slate-900 dark:text-slate-100 font-medium' : 'text-slate-600 dark:text-slate-400'}`}>
-                          {materi.title}
-                        </span>
+                      <button type="button" key={option.id} aria-pressed={active}
+                        disabled={!editing && !active && selected.length >= capacity}
+                        className={`flex min-h-11 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm disabled:opacity-50 ${active ? 'border-blue-600 bg-blue-50 font-semibold dark:bg-blue-900/30' : 'border-line hover:bg-elevated'}`}
+                        onClick={() => toggleTarget(option.id)}>
+                        <span>{option.label}</span>{active && <Check size={15} className="shrink-0" aria-hidden="true" />}
                       </button>
                     );
                   })}
-                  
-                  {/* Features */}
-                  <button
-                    type="button"
-                    onClick={() => toggleActivity('bank-soal')}
-                    className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
-                      selectedActivities.includes('bank-soal') ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'
-                    }`}
-                  >
-                    <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Fitur Tambahan</span>
-                    <span className="text-sm font-medium flex items-center gap-1"><BrainCircuit className="w-4 h-4 text-purple-500"/> Bank Soal</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleActivity('quiz-uts')}
-                    className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
-                      selectedActivities.includes('quiz-uts') ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'
-                    }`}
-                  >
-                    <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Evaluasi</span>
-                    <span className="text-sm font-medium flex items-center gap-1"><Target className="w-4 h-4 text-orange-500"/> Kuis Pra-UTS</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleActivity('quiz-uas')}
-                    className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
-                      selectedActivities.includes('quiz-uas') ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'
-                    }`}
-                  >
-                    <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Evaluasi</span>
-                    <span className="text-sm font-medium flex items-center gap-1"><Target className="w-4 h-4 text-rose-500"/> Kuis Pra-UAS</span>
-                  </button>
-                  {(selectedCourse.flashcards && selectedCourse.flashcards.length > 0) || selectedCourse.flashcardCount ? (
-                    <button
-                      type="button"
-                      onClick={() => toggleActivity('flashcard')}
-                      className={`flex flex-col items-start p-3 rounded-lg border text-left transition-all ${
-                        selectedActivities.includes('flashcard') ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'
-                      }`}
-                    >
-                      <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Review</span>
-                      <span className="text-sm font-medium flex items-center gap-1"><BrainCircuit className="w-4 h-4 text-amber-500"/> Flashcards</span>
-                    </button>
-                  ) : null}
                 </div>
-              </div>
+              </fieldset>
             )}
+          </fieldset>
 
-            {/* Footer */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={!date || !time || !selectedCourse || selectedActivities.length === 0}
-                className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:cursor-not-allowed text-white text-sm font-bold rounded-xl transition-all shadow-sm flex items-center gap-2"
-              >
-                <Plus className="w-4 h-4" /> Simpan Jadwal
-              </button>
-            </div>
-          </form>
-          )}
-        </div>
-      </div>
-    </div>
+          {error && <p role="alert" className="text-sm font-semibold text-rose-700 dark:text-rose-300">{error}</p>}
+          <div className="flex items-center justify-end gap-3 border-t border-line pt-3">
+            <button type="button" onClick={onClose} disabled={saving}
+              className="min-h-11 rounded-lg px-3 text-sm font-semibold text-muted hover:bg-elevated">Batal</button>
+            <button type="submit" disabled={saving || !date || !time || !courseCode || selected.length === 0 || selected.length > capacity}
+              className="min-h-11 rounded-lg bg-blue-700 px-4 text-sm font-bold text-white hover:bg-blue-800 disabled:opacity-50">
+              {saving ? 'Menyimpan…' : 'Simpan jadwal'}
+            </button>
+          </div>
+        </form>
+      )}
+    </dialog>
   );
 }

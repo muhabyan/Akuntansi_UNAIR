@@ -32,6 +32,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
   const [screenshot, setScreenshot] = useState<string | null>(null);
   const [screenshotName, setScreenshotName] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deliveryMessage, setDeliveryMessage] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
@@ -138,8 +139,12 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      setErrorMessage('Ukuran file maksimal 5MB.');
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setErrorMessage('Pilih gambar PNG, JPEG atau WebP.');
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setErrorMessage('Ukuran file maksimal 3 MB.');
       return;
     }
 
@@ -198,6 +203,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
         throw new Error(data.error || 'Terjadi kesalahan saat mengirim laporan.');
       }
 
+      setDeliveryMessage(data.message || 'Laporan sudah diterima.');
       setSubmitSuccess(true);
       setDescription('');
       handleRemoveImage();
@@ -271,7 +277,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                   Laporan Berhasil Terkirim!
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-400 mb-5 max-w-[260px] leading-relaxed">
-                  Terima kasih banyak atas feedback-mu! Permintaanmu sudah masuk ke Telegram admin dan akan segera diperbarui.
+                  {deliveryMessage}
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -372,7 +378,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                       TM Ke-
                     </label>
                     <input
-                      id="feedback-tm"
+                      id="feedback-tm" maxLength={32}
                       type="text"
                       placeholder="Mis: 2"
                       value={tmInput}
@@ -441,7 +447,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                       {description.length}/10 min
                     </span>
                   </div>
-                  <textarea
+                  <textarea maxLength={3000}
                     id="feedback-desc"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}

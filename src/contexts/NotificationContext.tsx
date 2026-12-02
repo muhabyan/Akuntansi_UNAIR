@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useAuth } from './AuthContext';
 
 export type NotificationType = 'chat' | 'schedule' | 'system';
 
@@ -22,119 +23,97 @@ interface NotificationContextType {
 }
 
 const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
+const notificationStorage = 'app_notifications';
+const demoIds = new Set(['notif-1', 'notif-2', 'notif-3']);
 
-const INITIAL_NOTIFICATIONS: AppNotification[] = [
-  {
-    id: 'notif-1',
-    type: 'system',
-    title: 'Materi Diperbarui',
-    message: 'Materi Perpajakan TM 8-14 telah diperbarui menyesuaikan UU HPP dan PMK terbaru.',
-    timestamp: new Date(Date.now() - 1000 * 60 * 30), // 30 mins ago
-    isRead: false,
-    link: '/course/PJK201',
-  },
-  {
-    id: 'notif-2',
-    type: 'schedule',
-    title: 'Pengingat Kuis AKM 1',
-    message: 'Kuis Pra-UTS AKM 1 akan segera ditutup besok malam. Segera kerjakan!',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2), // 2 hours ago
-    isRead: false,
-    link: '/course/AKM201',
-  },
-  {
-    id: 'notif-3',
-    type: 'chat',
-    title: 'AI Tutor',
-    message: 'Hai! Ada materi Pengantar Bisnis yang ingin dibahas hari ini?',
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24), // 1 day ago
-    isRead: true,
-  },
-];
+function safeLink(link?: string) {
+  if (typeof link !== 'string' || !link) return undefined;
+  try {
+    const destination = new URL(link, window.location.href);
+    return /^https?:$/.test(destination.protocol) && destination.origin === window.location.origin ? link : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
-export function NotificationProvider({ children }: { children: React.ReactNode }) {
-  const [notifications, setNotifications] = useState<AppNotification[]>([]);
-  const [mounted, setMounted] = useState(false);
+function readNotifications(key: string | null): AppNotification[] {
+  if (!key) return [];
+  try {
+    const saved = localStorage.getItem(key);
+    const fromLegacy = !saved && key === `${notificationStorage}:guest`;
+    const rows: unknown = JSON.parse(saved ?? (fromLegacy ? localStorage.getItem(notificationStorage) ?? '[]' : '[]'));
+    if (!Array.isArray(rows)) return [];
+    return rows.flatMap((row) => {
+      if (!row || typeof row.id !== 'string' || demoIds.has(row.id) || typeof row.title !== 'string' ||
+        typeof row.message !== 'string' || (row.type !== 'system' && row.type !== 'chat' && row.type !== 'schedule') ||
+        (fromLegacy && row.type !== 'system')) return [];
+      const timestamp = new Date(row.timestamp);
+      if (!Number.isFinite(timestamp.getTime())) return [];
+      return [{ ...row, link: safeLink(row.link), timestamp, isRead: Boolean(row.isRead) }];
+    }).slice(0, 100);
+  } catch {
+    return [];
+  }
+}
 
-  useEffect(() => {
-    // Di aplikasi nyata, ini bisa dari localStorage atau backend
-    const saved = localStorage.getItem('app_notifications');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved).map((n: any) => ({
-          ...n,
-          timestamp: new Date(n.timestamp),
-        }));
-        setNotifications(parsed);
-      } catch {
-        setNotifications(INITIAL_NOTIFICATIONS);
-      }
-    } else {
-      setNotifications(INITIAL_NOTIFICATIONS);
-    }
-    setMounted(true);
-  }, []);
+export function NotificationProvider({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth();
+  const key = loading ? null : `${notificationStorage}:${user?.id ?? 'guest'}`;
+  const [snapshot, setSnapshot] = useState(() => ({ key, items: readNotifications(key) }));
+  const current = useRef(snapshot);
+  const notifications = snapshot.key === key ? snapshot.items : [];
 
   useEffect(() => {
-    if (mounted) {
-      localStorage.setItem('app_notifications', JSON.stringify(notifications));
-    }
-  }, [notifications, mounted]);
-
-  // Request native notification permission on mount
-  useEffect(() => {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
-  }, []);
-
-  const unreadCount = notifications.filter(n => !n.isRead).length;
-
-  const addNotification = (notif: Omit<AppNotification, 'id' | 'timestamp' | 'isRead'>) => {
-    const newNotif: AppNotification = {
-      ...notif,
-      id: `notif-${Date.now()}`,
-      timestamp: new Date(),
-      isRead: false,
+    const refresh = () => {
+      const next = { key, items: readNotifications(key) };
+      current.current = next;
+      setSnapshot(next);
     };
-    setNotifications(prev => [newNotif, ...prev]);
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === key || event.key === null) refresh();
+    };
+    refresh();
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [key]);
 
-    // Show native OS notification if allowed and page is hidden or not focused
-    if ('Notification' in window && Notification.permission === 'granted') {
-      if (document.hidden || notif.type === 'schedule') {
-        new Notification(notif.title, {
-          body: notif.message,
-          icon: '/vite.svg', // can be replaced with app icon
-        });
+  const update = useCallback((change: (previous: AppNotification[]) => AppNotification[]) => {
+    if (!key) return;
+    const previous = current.current.key === key ? current.current.items : readNotifications(key);
+    const next = { key, items: change(previous).slice(0, 100) };
+    current.current = next;
+    try { localStorage.setItem(key, JSON.stringify(next.items)); } catch { /* Keep the inbox usable in this tab. */ }
+    setSnapshot(next);
+  }, [key]);
+
+  const addNotification = useCallback((item: Omit<AppNotification, 'id' | 'timestamp' | 'isRead'>) => {
+    if (!key) return;
+    update(previous => [{
+      ...item,
+      id: window.crypto.randomUUID?.() ?? `notif-${Date.now()}-${previous.length}`,
+      timestamp: new Date(), isRead: false, link: safeLink(item.link),
+    }, ...previous]);
+
+    if (item.type === 'schedule' && 'Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification(item.title, { body: item.message });
+      } catch {
+        void navigator.serviceWorker?.getRegistration().then(registration =>
+          registration?.showNotification(item.title, { body: item.message }),
+        ).catch(() => {});
       }
     }
-  };
-
-  const markAsRead = (id: string) => {
-    setNotifications(prev =>
-      prev.map(n => (n.id === id ? { ...n, isRead: true } : n))
-    );
-  };
-
-  const markAllAsRead = () => {
-    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
-  };
-
-  const clearAll = () => {
-    setNotifications([]);
-  };
+  }, [key, update]);
 
   return (
-    <NotificationContext.Provider
-      value={{
-        notifications,
-        unreadCount,
-        addNotification,
-        markAsRead,
-        markAllAsRead,
-        clearAll,
-      }}
-    >
+    <NotificationContext.Provider value={{
+      notifications,
+      unreadCount: notifications.filter(item => !item.isRead).length,
+      addNotification,
+      markAsRead: id => update(previous => previous.map(item => item.id === id ? { ...item, isRead: true } : item)),
+      markAllAsRead: () => update(previous => previous.map(item => ({ ...item, isRead: true }))),
+      clearAll: () => update(() => []),
+    }}>
       {children}
     </NotificationContext.Provider>
   );
@@ -142,8 +121,6 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
 export function useNotification() {
   const context = useContext(NotificationContext);
-  if (context === undefined) {
-    throw new Error('useNotification must be used within a NotificationProvider');
-  }
+  if (!context) throw new Error('useNotification must be used within a NotificationProvider');
   return context;
 }

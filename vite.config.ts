@@ -81,7 +81,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['brand/akuntansihub-icon.svg', 'brand/kanit-medium.woff2', 'brand/inter.woff2'],
       workbox: {
         cleanupOutdatedCaches: true,
         clientsClaim: true,
@@ -91,18 +91,18 @@ export default defineConfig({
         name: 'AkuntansiHub | S1 Akuntansi FEB UNAIR',
         short_name: 'AkuntansiHub',
         description: 'Interactive E-Learning Platform untuk Akuntansi FEB UNAIR',
-        theme_color: '#182632',
+        theme_color: '#1c392f',
         background_color: '#F7F5F0',
         display: 'standalone',
         icons: [
           {
-            src: 'pwa-192x192.png',
+            src: 'brand/akuntansihub-icon-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'brand/akuntansihub-icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'

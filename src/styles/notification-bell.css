@@ -1,0 +1,15 @@
+.notification-header h2 { margin: 0 0 3px; font-size: 1.15rem; font-weight: 700; }
+.notification-close, .notification-actions button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 6px;
+  font-size: .77rem;
+  font-weight: 650;
+}
+.notification-close { justify-content: center; min-width: 44px; }
+.notification-actions button:disabled { opacity: .58; }
+.notification-item > svg { flex: none; margin-top: 2px; }
+.notification-message { display: grid; gap: 4px; }
+.notification-message > span { line-height: 1.45; }

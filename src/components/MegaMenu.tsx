@@ -6,8 +6,9 @@
 // - navigasi tetap contained dengan scroll internal konsisten.
 // =============================================================
 import { useEffect, useMemo, useState } from 'react';
-import { Lock, ChevronRight, Layers, Target, Award, FileQuestion, PlayCircle } from 'lucide-react';
+import { Lock, ChevronRight, Layers, Target, Award, FileQuestion, ArrowUpRight } from 'lucide-react';
 import { SEMESTERS, LAPORAN_DATA } from '../data/courseData';
+import { courseHasDraftReadings } from '../data/courses/readingPublication';
 import { AKBI_MANAGEMENT_REPORT_MENU } from '../data/akbi/akbiManagementReports';
 import { AKM1_FINANCIAL_REPORT_MENU } from '../data/akm1/akm1FinancialReports';
 import { CourseIcon } from '../lib/icons';
@@ -59,18 +60,16 @@ function useCourseMenuSelection() {
 function SemesterColumn({
   semesterId,
   setSemesterId,
-  compactCopy = false,
 }: {
   semesterId: string;
   setSemesterId: (value: string) => void;
-  compactCopy?: boolean;
 }) {
   return (
     <section className="flex min-h-0 flex-col rounded-2xl glass-menu-section p-2">
       <header className="px-3 pb-2 pt-2">
         <p className="eyebrow">Navigasi</p>
         <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-500">
-          {compactCopy ? 'Pilih semester untuk mengakses kuis.' : 'Pilih semester, mata kuliah, lalu modul.'}
+          Pilih semester, mata kuliah, lalu modul.
         </p>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto py-1 akbi-table-scroll">
@@ -149,7 +148,10 @@ export function MegaMenu({ onSelect }: CourseMenuProps) {
             <p className="mt-1 truncate text-xs font-semibold text-slate-500 dark:text-slate-400">{selectedCourse?.name ?? 'Pilih mata kuliah'}</p>
           </header>
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto py-2 akbi-table-scroll">
-            {selectedCourse && LEARNING_MODULES.map((item) => (
+            {selectedCourse && courseHasDraftReadings(selectedCourse.code) && (
+              <p className="px-3 py-2 text-sm text-secondary">Materi sedang disiapkan.</p>
+            )}
+            {selectedCourse && !courseHasDraftReadings(selectedCourse.code) && LEARNING_MODULES.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -170,54 +172,51 @@ export function MegaMenu({ onSelect }: CourseMenuProps) {
   );
 }
 
-function quizDescription(courseCode: string) {
-  if (courseCode === 'AKK201') return 'Kuis UTS TM 1–7 dan Kuis UAS TM 8–14 berbasis praktik.';
-  if (courseCode === 'AKM201') return 'Kuis interaktif latihan Akuntansi Biaya.';
-  return 'Buka paket kuis interaktif mata kuliah ini.';
-}
-
 export function QuizMegaMenu({ onSelect }: CourseMenuProps) {
-  const [semesterId, setSemesterId] = useState(firstOpenSemester.id);
-  const courses = useMemo(() => coursesForSemester(semesterId), [semesterId]);
+  const [semesterId, setSemesterId] = useState('');
+  const [registry, setRegistry] = useState<typeof import('../data/quizzes') | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    import('../data/quizzes').then(data => { if (active) setRegistry(data); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, []);
+
+  const collections = useMemo(() => SEMESTERS.filter(semester => !semester.locked).map(semester => ({
+    semester,
+    courses: coursesForSemester(semester.id).flatMap(course => {
+      const sets = registry?.getQuizSets(course.code).filter(set => set.items.length) ?? [];
+      return sets.length && !courseHasDraftReadings(course.code) ? [{ course, sets }] : [];
+    }),
+  })).filter(collection => collection.courses.length), [registry]);
+  const visible = semesterId ? collections.filter(({ semester }) => semester.id === semesterId) : collections;
 
   return (
-    <div className={`${PANEL_BASE} max-w-4xl`}>
-      <div className={TWO_COLUMN_GRID}>
-        <SemesterColumn semesterId={semesterId} setSemesterId={setSemesterId} compactCopy />
-
-        <section className="flex min-h-0 flex-col rounded-2xl glass-menu-section p-2">
-          <header className="glass-menu-divider px-3 pb-3 pt-2">
-            <p className="eyebrow">Kuis Interaktif</p>
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-500">Pilih mata kuliah. Menu ini langsung menuju ruang kuis.</p>
-          </header>
-          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2 akbi-table-scroll">
-            {courses.map((course) => (
-              <button
-                key={course.code}
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onSelect(course, 'quiz');
-                }}
-                className="glass-menu-item glass-menu-action group flex w-full items-center gap-3 rounded-xl border border-transparent bg-slate-50 dark:bg-white/[0.025] p-3 text-left text-slate-700 dark:text-slate-300 hover:border-gold-500/30 dark:hover:border-gold/30 hover:text-gold-700 dark:hover:text-gold"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-50 dark:bg-gold/10 text-gold-700 dark:text-gold">
-                  <CourseIcon iconKey={course.iconKey} size={18} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                    {course.name}
-                    <span className="rounded-md bg-navy-500/10 dark:bg-white/[0.05] px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-500">{course.code}</span>
-                  </span>
-                  <span className="mt-1 block text-xs leading-5 text-slate-600 dark:text-slate-500">{quizDescription(course.code)}</span>
-                </span>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-gold-500/20 dark:border-gold/20 bg-gold-50 dark:bg-gold/10 text-gold-700 dark:text-gold transition-transform group-hover:translate-x-0.5">
-                  {course.code === 'AKK201' ? <Target size={16} /> : <PlayCircle size={16} />}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
+    <div className={`${PANEL_BASE} ah-quiz-index max-w-4xl`}>
+      <header>
+        <h2>Kuis per mata kuliah</h2>
+        <div className="quiz-semesters" aria-label="Filter paket kuis">
+          <button type="button" aria-pressed={!semesterId} onClick={() => setSemesterId('')}>Semua</button>
+          {collections.map(({ semester }) => <button key={semester.id} type="button"
+            aria-pressed={semesterId === semester.id} onClick={() => setSemesterId(semester.id)}>{semester.title}</button>)}
+        </div>
+      </header>
+      {visible.length === 0 && <p role="status" className="quiz-menu-status">
+        {failed ? 'Paket kuis gagal dimuat. Tutup lalu buka kembali menu.' : registry ? 'Belum ada paket kuis.' : 'Memuat paket kuis.'}
+      </p>}
+      <div className="quiz-index-scroll">
+        {visible.map(({ semester, courses }) => <section key={semester.id} className="quiz-semester">
+          <h3>{semester.title}</h3>
+          {courses.map(({ course, sets }) => <button key={course.code} type="button" className="quiz-course"
+            onClick={() => onSelect(course, 'quiz')}>
+            <CourseIcon iconKey={course.iconKey} size={18} />
+            <span><strong>{course.name}</strong>
+              <small>{sets.length} paket · {sets.reduce((total, set) => total + set.items.length, 0)} soal dalam paket</small>
+            </span>
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </button>)}
+        </section>)}
       </div>
     </div>
   );

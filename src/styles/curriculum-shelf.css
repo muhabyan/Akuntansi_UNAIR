@@ -1,0 +1,307 @@
+.curriculum-shelf {
+  --shelf-gap: 5px;
+  --shelf-gutter: clamp(10px, 4.2cqi, 20px);
+  --shelf-spacing: calc(var(--shelf-gutter) * 2 + var(--shelf-gap) * 7);
+  --shelf-spine-angle: 79deg;
+  --shelf-slot: clamp(82px, calc((100cqi - var(--shelf-spacing)) / 8), 128px);
+  --shelf-open-slot: clamp(165px, 23cqi, 237px);
+  --shelf-opening: 1;
+  --shelf-cover: clamp(155px, 19cqi, 221px);
+  --shelf-depth: clamp(50px, 5.6cqi, 70px);
+  --shelf-height: clamp(190px, 25cqi, 300px);
+  --shelf-edge: color-mix(in srgb, var(--edition-ink, #1d2828) 24%, transparent);
+  --shelf-shadow: var(--edition-shadow, #34261b4d);
+  container-type: inline-size;
+  font-family: var(--edition-font, sans-serif);
+}
+
+.curriculum-shelf-viewport {
+  position: relative;
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: var(--shelf-gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--shelf-edge) transparent;
+  user-select: none;
+}
+
+.curriculum-shelf-viewport[data-dragging] { scroll-snap-type: none; }
+.curriculum-shelf-viewport[data-dragging] :is(button, button:disabled) { cursor: grabbing; }
+
+.curriculum-shelf-rail {
+  --shelf-rest-slot: var(--shelf-slot);
+  --shelf-active-slot: calc(var(--shelf-slot) + (var(--shelf-open-slot) - var(--shelf-slot)) * var(--shelf-opening));
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--shelf-gap);
+  width: max-content;
+  min-width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 18px var(--shelf-gutter) 23px;
+}
+
+.curriculum-shelf-rail::before {
+  content: '';
+  position: absolute;
+  inset: auto 2% 2px;
+  height: 42px;
+  background: radial-gradient(ellipse 53% 20px at 50% 56%, var(--shelf-shadow), transparent 100%);
+  pointer-events: none;
+}
+
+.curriculum-shelf-volume {
+  --book: #4b6154;
+  --book-text: #fcf5df;
+  --book-stroke: #d0caaa;
+  --binding: var(--shelf-depth);
+  --trim: 0px;
+  flex: 0 0 var(--shelf-rest-slot);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.curriculum-shelf-volume[data-volume='1'] {
+  --book: #456659;
+  --book-stroke: #dce3c4;
+  --cover-pattern:
+    linear-gradient(var(--book-stroke), var(--book-stroke)) 53% 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 11px, var(--book-stroke) 11px 12px),
+    repeating-linear-gradient(90deg, transparent 0 17px, var(--book-stroke) 17px 18px);
+}
+
+.curriculum-shelf-volume[data-volume='2'] {
+  --book: #945237;
+  --book-text: #fff8e5;
+  --book-stroke: #f4d8a0;
+  --binding: calc(var(--shelf-depth) + 4px);
+  --trim: 7px;
+  --cover-pattern:
+    repeating-linear-gradient(90deg, var(--book-stroke) 0 30px, transparent 30px 35px) 0 16% / 100% 19% no-repeat,
+    repeating-linear-gradient(90deg, var(--book-stroke) 0 19px, transparent 19px 24px) 0 48% / 78% 19% no-repeat,
+    repeating-linear-gradient(90deg, var(--book-stroke) 0 32px, transparent 32px 38px) 0 80% / 62% 19% no-repeat;
+}
+
+.curriculum-shelf-volume[data-volume='3'] {
+  --book: #344668;
+  --book-stroke: #d5dfef;
+  --trim: 13px;
+  --cover-pattern:
+    repeating-linear-gradient(0deg, transparent 0 7px, var(--book-stroke) 7px 8px) left / 44% 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 15px, var(--book-stroke) 15px 16px) right / 47% 100% no-repeat,
+    linear-gradient(var(--book-stroke), var(--book-stroke)) center / 1px 100% no-repeat;
+}
+
+.curriculum-shelf-volume[data-volume='4'] {
+  --book: #ae9a67;
+  --book-text: #252724;
+  --book-stroke: #363620;
+  --trim: 4px;
+  --cover-pattern:
+    repeating-radial-gradient(circle at 22% 88%, transparent 0 11px, var(--book-stroke) 12px 13px),
+    linear-gradient(0deg, var(--book-stroke), var(--book-stroke)) 0 72% / 100% 1px no-repeat;
+}
+
+.curriculum-shelf-volume[data-volume='5'] {
+  --book: #645366;
+  --book-stroke: #ebcfd5;
+  --binding: calc(var(--shelf-depth) + 5px);
+  --trim: 10px;
+  --cover-pattern:
+    linear-gradient(135deg, transparent 46%, var(--book-stroke) 47% 49%, transparent 50%) 0 0 / 29px 29px,
+    linear-gradient(45deg, transparent 46%, var(--book-stroke) 47% 49%, transparent 50%) 0 0 / 29px 29px;
+}
+
+.curriculum-shelf-volume[data-volume='6'] {
+  --book: #535b57;
+  --book-stroke: #d8d9c7;
+  --trim: 18px;
+  --cover-pattern:
+    repeating-linear-gradient(90deg, transparent 0 12px, var(--book-stroke) 12px 13px),
+    repeating-linear-gradient(0deg, transparent 0 19px, var(--book-stroke) 19px 20px);
+}
+
+.curriculum-shelf-volume[data-volume='7'] {
+  --book: #68654e;
+  --book-stroke: #e1dcba;
+  --binding: calc(var(--shelf-depth) - 2px);
+  --trim: 9px;
+  --cover-pattern: repeating-radial-gradient(ellipse at 86% 114%, transparent 0 10px, var(--book-stroke) 11px 12px);
+}
+
+.curriculum-shelf-volume[data-volume='8'] {
+  --book: #544e57;
+  --book-stroke: #e7dbe7;
+  --trim: 15px;
+  --cover-pattern: repeating-linear-gradient(0deg, transparent 0 8px, var(--book-stroke) 8px 9px);
+}
+
+.curriculum-shelf-volume[data-selected] { flex-basis: var(--shelf-active-slot); }
+
+@container (min-width: 900px) {
+  .curriculum-shelf-rail:has([data-selected]) {
+    --shelf-rest-slot: clamp(72px, calc((100cqi - var(--shelf-active-slot) - var(--shelf-spacing)) / 7), 128px);
+  }
+}
+
+.curriculum-shelf-book {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--shelf-height);
+  border: 0;
+  border-radius: 2px;
+  padding: 0;
+  perspective: 900px;
+  perspective-origin: 50% 46%;
+}
+
+.curriculum-shelf-book::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -10px;
+  height: 20px;
+  background: radial-gradient(ellipse, var(--shelf-shadow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.curriculum-shelf-book:focus-visible {
+  outline: 2px solid var(--edition-accent, #3a6053);
+  outline-offset: 3px;
+}
+
+.curriculum-shelf-book:disabled { cursor: default; }
+
+.curriculum-shelf-object {
+  position: absolute;
+  inset: var(--trim) auto 0 50%;
+  display: block;
+  width: var(--shelf-cover);
+  color: var(--book-text);
+  transform: translateX(-50%) rotateY(var(--shelf-spine-angle));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.curriculum-shelf-book :is(.curriculum-shelf-cover, .curriculum-shelf-spine, .curriculum-shelf-edge, .curriculum-shelf-head, .curriculum-shelf-back) {
+  position: absolute;
+  display: block;
+  backface-visibility: hidden;
+}
+
+.curriculum-shelf-book :is(.curriculum-shelf-cover, .curriculum-shelf-spine, .curriculum-shelf-back) {
+  --cloth: repeating-linear-gradient(0deg, #0000000b 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, #ffffff09 0 1px, transparent 1px 4px);
+  background-color: var(--book);
+  box-shadow: inset 0 0 0 1px #ffffff1f, inset 0 -8px 12px -10px #000000a3;
+}
+
+.curriculum-shelf-book .curriculum-shelf-cover {
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(12px, 1fr) auto;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 1px 4px 4px 1px;
+  padding: clamp(12px, 1.45cqi, 18px) clamp(12px, 1.52cqi, 20px);
+  text-align: left;
+  background-image:
+    linear-gradient(90deg, #00000055, #00000017 4%, #ffffff12 5%, transparent 14%, transparent 96%, #ffffff24),
+    linear-gradient(155deg, #ffffff12, transparent 42%, #0000000b),
+    var(--cloth);
+  transform: translateZ(calc(var(--binding) / 2));
+}
+
+.curriculum-shelf-cover-number {
+  font-size: clamp(26px, 3.8cqi, 49px);
+  font-weight: 650;
+  letter-spacing: -.07em;
+  line-height: .9;
+  font-variant-numeric: tabular-nums;
+}
+
+.curriculum-shelf-cover-title {
+  max-width: 12ch;
+  font: 600 clamp(18px, 2.58cqi, 31px)/.94 var(--edition-serif, Baskervville, Georgia, serif);
+}
+
+.curriculum-shelf-print {
+  display: block;
+  align-self: end;
+  height: 80%;
+  margin-top: 3px;
+  opacity: .51;
+  border-block: 1px solid var(--book-stroke);
+  background: var(--cover-pattern);
+}
+
+.curriculum-shelf-cover-status { font-size: .74rem; font-weight: 620; font-variant-numeric: tabular-nums; }
+
+.curriculum-shelf-book .curriculum-shelf-spine {
+  inset: 0 auto 0 0;
+  display: grid;
+  grid-template-rows: auto 1fr 13px;
+  justify-items: center;
+  gap: 11px;
+  width: var(--binding);
+  border-radius: 2px;
+  padding-block: 14px 10px;
+  background-image:
+    linear-gradient(90deg, #00000064, #ffffff18 12%, #ffffff07 30%, transparent 57%, #00000019 82%, #00000061),
+    linear-gradient(var(--book-stroke), var(--book-stroke)) 50% 43px / 52% 1px no-repeat,
+    var(--cloth);
+  transform: translateX(-50%) rotateY(-90deg);
+}
+
+.curriculum-shelf-spine-number { font-size: clamp(16px, 2.05cqi, 25px); font-weight: 650; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.curriculum-shelf-spine-title { align-self: center; font-size: clamp(11px, 1.34cqi, 15px); font-weight: 560; line-height: 1; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
+.curriculum-shelf-lock { grid-row: 3; }
+
+.curriculum-shelf-edge {
+  inset: 3px 3px 3px auto;
+  width: calc(var(--binding) - 4px);
+  background:
+    linear-gradient(90deg, #483f3160, transparent 15% 86%, #63564064),
+    repeating-linear-gradient(90deg, #eee7d7 0 1px, #c6baa2 2px, #e6decd 3px 4px);
+  box-shadow: inset 0 4px 8px #665c454a;
+  transform: translateX(50%) rotateY(90deg);
+}
+
+.curriculum-shelf-head {
+  inset: 3px 3px auto 2px;
+  height: calc(var(--binding) - 4px);
+  background:
+    linear-gradient(90deg, #473c316e, transparent 17% 91%, #665c444b),
+    repeating-linear-gradient(0deg, #d7ceb9 0 1px, #eee6d1 2px 4px);
+  box-shadow: inset 0 2px 8px #392f2768;
+  transform: translateY(-50%) rotateX(90deg);
+}
+
+.curriculum-shelf-back {
+  inset: 0;
+  background-image: linear-gradient(90deg, #00000035, transparent 12%), var(--cloth);
+  transform: rotateY(180deg) translateZ(calc(var(--binding) / 2));
+}
+
+.curriculum-shelf-volume[data-selected] .curriculum-shelf-object {
+  transform:
+    translateX(-50%)
+    translateY(calc(-3px * var(--shelf-opening)))
+    translateZ(calc(12px * var(--shelf-opening)))
+    rotateY(calc(var(--shelf-spine-angle) + (-11deg - var(--shelf-spine-angle)) * var(--shelf-opening)))
+    rotateX(calc(-4deg * var(--shelf-opening)));
+}
+.curriculum-shelf-volume[data-selected] .curriculum-shelf-book::before { inset-inline: calc(7% * var(--shelf-opening)); }
+
+@media (hover: hover) and (pointer: fine) {
+  .curriculum-shelf-volume:not([data-selected], [data-locked]) .curriculum-shelf-book:hover .curriculum-shelf-object {
+    transform: translateX(-50%) translateY(-5px) rotateY(calc(var(--shelf-spine-angle) - 6deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curriculum-shelf-volume { transition: flex-basis 310ms cubic-bezier(.22, .75, .22, 1); }
+  .curriculum-shelf-object { transition: transform 310ms cubic-bezier(.22, .75, .22, 1); }
+}

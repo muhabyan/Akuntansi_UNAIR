@@ -7,8 +7,6 @@ interface AuthContextType {
   loading: boolean;
   signIn: () => void;
   signOut: () => Promise<void>;
-  showAuthModal: boolean;
-  setShowAuthModal: (show: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -16,8 +14,6 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
   signIn: () => {},
   signOut: async () => {},
-  showAuthModal: false,
-  setShowAuthModal: () => {},
 });
 
 export const useAuth = () => useContext(AuthContext);
@@ -25,7 +21,7 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showAuthModal, setShowAuthModal] = useState(false);
+
 
   useEffect(() => {
     // Check active sessions and sets the user
@@ -44,7 +40,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const signIn = () => {
-    setShowAuthModal(true);
+    if (window.location.pathname === '/login') return;
+    window.dispatchEvent(new Event('akuntansihub:close-utility'));
+    window.history.replaceState({ ...window.history.state, accountReturnScroll: window.scrollY }, '');
+    window.history.pushState({ accountEntry: true }, '', '/login');
+    window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
   };
 
   const signOut = async () => {
@@ -54,7 +54,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut, showAuthModal, setShowAuthModal }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

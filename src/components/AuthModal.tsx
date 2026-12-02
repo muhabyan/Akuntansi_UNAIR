@@ -1,40 +1,16 @@
 import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
-import { useAuth } from '../contexts/AuthContext';
-import { X, Mail, Lock, AlertCircle, CheckCircle2 } from 'lucide-react';
 
-export default function AuthModal() {
-  const { showAuthModal, setShowAuthModal } = useAuth();
+import { ArrowLeft, AlertCircle, CheckCircle2, ArrowRight, Eye, EyeOff, CalendarDays, BookOpen } from 'lucide-react';
+
+export default function AccountPage({ onReturn }: { onReturn: () => void }) {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-
-  React.useEffect(() => {
-    if (showAuthModal) {
-      setEmail('');
-      setPassword('');
-      setError(null);
-      setSuccess(null);
-      setIsLogin(true);
-    }
-  }, [showAuthModal]);
-
-  React.useEffect(() => {
-    if (!showAuthModal) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      setShowAuthModal(false);
-    };
-    document.addEventListener('keydown', closeOnEscape, true);
-    return () => document.removeEventListener('keydown', closeOnEscape, true);
-  }, [showAuthModal, setShowAuthModal]);
-
-  if (!showAuthModal) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,68 +19,55 @@ export default function AuthModal() {
     setSuccess(null);
 
     try {
+      if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
+        setError('Layanan akun belum terhubung di pratinjau lokal ini.');
+        return;
+      }
       if (isLogin) {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        setShowAuthModal(false);
-        window.history.pushState(null, '', '/');
-        window.dispatchEvent(new Event('popstate'));
-        setTimeout(() => {
-          document.getElementById('course-catalog')?.scrollIntoView({ behavior: 'smooth' });
-        }, 300);
+        if (window.location.pathname === '/login') onReturn();
       } else {
         const { error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         setSuccess('Pendaftaran berhasil! Silakan cek email Anda untuk verifikasi.');
-        // After successful signup (if no email confirmation is strictly blocking login)
-        // Note: Supabase auto login on signup depends on settings. We can still try to redirect.
-        window.history.pushState(null, '', '/');
-        window.dispatchEvent(new Event('popstate'));
-        setTimeout(() => {
-          document.getElementById('course-catalog')?.scrollIntoView({ behavior: 'smooth' });
-        }, 300);
       }
-    } catch (err: any) {
-      setError(err.message || 'Terjadi kesalahan. Silakan coba lagi.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Gagal terhubung. Coba lagi.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div data-auth-modal role="dialog" aria-modal="true" aria-label="Akun AkuntansiHub" className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-950/65 p-4">
-      <div className="relative w-full max-w-md overflow-hidden rounded-xl border border-line bg-surface shadow-md animate-in fade-in duration-200">
-        
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">
-            {isLogin ? 'Masuk ke Akun' : 'Daftar Akun Baru'}
-          </h2>
-          <button 
-            onClick={() => setShowAuthModal(false)}
-            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <section className="account-page" aria-labelledby="account-title">
+      <div className="account-layout">
+        <div className="account-intro">
+          <button type="button" className="account-back" onClick={onReturn}><ArrowLeft size={17} /> Kembali</button>
+          <h1 id="account-title" tabIndex={-1}>{isLogin ? 'Masuk' : 'Daftar'}</h1>
+          <p>Kembali ke materi yang terakhir kamu baca dan lihat jadwal belajarmu.</p>
+          <div className="account-paper" aria-hidden="true">
+            <div><BookOpen size={19} /><span>Riwayat bacaan</span></div>
+            <div><CalendarDays size={19} /><span>Jadwal belajar</span></div>
+            <span className="account-fold" />
+          </div>
         </div>
-
-        {/* Body */}
-        <div className="p-6">
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
-            {isLogin 
-              ? 'Masuk untuk menyimpan riwayat belajar dan mengakses fitur progres.' 
-              : 'Daftar sekarang untuk melacak progres belajar Anda secara permanen.'}
-          </p>
-
+        <div className="account-form">
+          <div className="account-mode" role="group" aria-label="Jenis akses akun">
+            {['Masuk', 'Daftar'].map((mode, index) => <button key={mode} type="button" disabled={loading}
+              aria-pressed={isLogin === (index === 0)} onClick={() => {
+                setIsLogin(index === 0); setError(null); setSuccess(null); setPassword(''); setShowPassword(false);
+              }}>{mode}</button>)}
+          </div>
           {error && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm flex items-start gap-2 border border-red-100 dark:border-red-900/30">
+            <div role="alert" className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm flex items-start gap-2 border border-red-100 dark:border-red-900/30">
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <p>{error}</p>
             </div>
           )}
 
           {success && (
-            <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm flex items-start gap-2 border border-emerald-100 dark:border-emerald-900/30">
+            <div role="status" className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 rounded-lg text-sm flex items-start gap-2 border border-emerald-100 dark:border-emerald-900/30">
               <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" />
               <p>{success}</p>
             </div>
@@ -112,41 +75,41 @@ export default function AuthModal() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="akuntansihub-account-email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Email
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="h-5 w-5" />
-                </div>
                 <input
                   type="email"
+                  id="akuntansihub-account-email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                  className="block w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
                   placeholder="anda@email.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Password
+              <label htmlFor="akuntansihub-account-password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Kata sandi
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="h-5 w-5" />
-                </div>
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
+                  id="akuntansihub-account-password"
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
                   required
-                  minLength={6}
+                  minLength={isLogin ? undefined : 6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                  placeholder="Minimal 6 karakter"
+                  className="block w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                  placeholder={isLogin ? 'Kata sandi akunmu' : 'Minimal 6 karakter'}
                 />
+                <button type="button" className="account-password-toggle" aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                  onClick={() => setShowPassword(visible => !visible)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
               </div>
             </div>
 
@@ -158,28 +121,13 @@ export default function AuthModal() {
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : (
-                isLogin ? 'Masuk' : 'Daftar'
+                <>{isLogin ? 'Masuk' : 'Buat akun'} <ArrowRight size={17} aria-hidden="true" /></>
               )}
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
-            {isLogin ? "Belum punya akun? " : "Sudah punya akun? "}
-            <button 
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setError(null);
-                setSuccess(null);
-                setEmail('');
-                setPassword('');
-              }}
-              className="text-blue-600 dark:text-blue-400 font-medium hover:underline"
-            >
-              {isLogin ? 'Daftar Sekarang' : 'Masuk di sini'}
-            </button>
-          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

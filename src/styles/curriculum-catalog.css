@@ -1,0 +1,293 @@
+.curriculum-catalog-heading {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-block-end: clamp(8px, 1.3vw, 20px);
+  color: var(--edition-ink);
+  font-family: var(--edition-font);
+}
+
+.curriculum-catalog-heading h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.5rem, 3vi, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.026em;
+}
+
+.curriculum-catalog-switch {
+  position: relative;
+  flex: none;
+}
+
+.curriculum-catalog-switch summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--edition-accent);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.curriculum-catalog-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.curriculum-catalog-switch summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.curriculum-catalog-switch[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.curriculum-semester-list {
+  position: absolute;
+  inset-block-start: calc(100% + 5px);
+  inset-inline-end: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: min(29rem, calc(100vw - 40px));
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--edition-hairline);
+  border-radius: 8px;
+  color: var(--edition-ink);
+  background: var(--edition-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .14);
+}
+
+.curriculum-catalog-switch:not([open]) .curriculum-semester-list {
+  display: none;
+}
+
+.curriculum-semester-list button {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  min-height: 68px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: inherit;
+  text-align: start;
+  line-height: 1.15;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.curriculum-semester-list button:disabled {
+  color: var(--edition-muted);
+}
+
+.curriculum-semester-list button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--edition-accent) 10%, var(--edition-surface));
+}
+
+.curriculum-semester-list button[aria-expanded="true"] {
+  color: var(--edition-paper);
+  background: var(--edition-accent);
+}
+
+.curriculum-semester-list button[aria-expanded="true"]:hover {
+  background: var(--edition-accent);
+}
+
+.curriculum-semester-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.curriculum-semester-number svg {
+  flex-shrink: 0;
+}
+
+.curriculum-course-panel {
+  scroll-margin-top: calc(var(--home-nav-height, 4rem) + 12px);
+  padding-block: clamp(12px, 3vw, 40px) clamp(40px, 7vw, 80px);
+  color: var(--edition-ink);
+  background: var(--edition-paper);
+  font-family: var(--edition-font);
+}
+
+.curriculum-course-panel[hidden] {
+  display: none;
+}
+
+.curriculum-course-panel:focus {
+  outline: none;
+}
+
+.curriculum-course-panel:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.curriculum-course-panel-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, .8fr) minmax(0, 2.2fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.curriculum-course-panel .curriculum-course-summary h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.026em;
+}
+
+.curriculum-course-summary p {
+  margin: 6px 0 10px;
+  color: var(--edition-muted);
+  font-size: .875rem;
+  line-height: 1.43;
+}
+
+.curriculum-open-semester {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--edition-accent);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.curriculum-open-semester:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.curriculum-course-group + .curriculum-course-group {
+  margin-block-start: 24px;
+}
+
+.curriculum-course-group h4 {
+  margin: 0;
+  padding-block: 8px;
+  color: var(--edition-muted);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.43;
+}
+
+.curriculum-course-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curriculum-course-row {
+  display: grid;
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr) auto 1.0625rem;
+  grid-template-areas: "code name facts arrow";
+  align-items: center;
+  gap: 4px 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 8px;
+  border-radius: 4px;
+  color: var(--edition-ink);
+  text-align: start;
+}
+
+.curriculum-course-row:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--edition-accent) 8%, var(--edition-paper));
+}
+
+.curriculum-course-name {
+  grid-area: name;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+
+.curriculum-course-code,
+.curriculum-course-facts {
+  color: var(--edition-muted);
+  font-size: .875rem;
+  line-height: 1.43;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.curriculum-course-code {
+  grid-area: code;
+}
+
+.curriculum-course-facts {
+  grid-area: facts;
+}
+
+.curriculum-course-row svg {
+  grid-area: arrow;
+  color: var(--edition-accent);
+}
+
+.curriculum-catalog-heading :focus-visible,
+.curriculum-course-panel :is(a, button):focus-visible {
+  outline: 2px solid var(--edition-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .curriculum-catalog-heading {
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+
+  .curriculum-catalog-switch {
+    position: static;
+  }
+
+  .curriculum-catalog-switch summary {
+    min-height: 44px;
+    padding-inline: 0;
+    font-size: .875rem;
+  }
+
+  .curriculum-semester-list {
+    width: min(100%, 29rem);
+  }
+
+  .curriculum-course-panel-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .curriculum-course-summary p {
+    margin-block-end: 0;
+  }
+
+  .curriculum-course-row {
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr) 1.0625rem;
+    grid-template-areas: "name name arrow" "code facts arrow";
+    gap: 3px 10px;
+    padding-inline: 0;
+  }
+}

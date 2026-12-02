@@ -1,0 +1,48 @@
+@media (min-width: 1024px) and (max-width: 1279px) {
+  [data-home] nav #tour-search.navbar-search-desktop {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+.navbar-compact-search-trigger {
+  color: var(--ink, rgb(var(--color-text-main)));
+}
+
+[data-nav-island] .navbar-compact-search-trigger {
+  color: var(--island-text);
+}
+
+[data-home]:has(.study-sequence[data-scene-dark]) > nav:not([data-nav-island]) .navbar-compact-search-trigger {
+  color: #f4f3ee;
+}
+
+#tour-search #navbar-compact-search .mobile-search-shell {
+  border: 1px solid rgb(var(--border-strong));
+  border-radius: 8px;
+  background: rgb(var(--surface));
+}
+
+#tour-search #navbar-compact-search .mobile-search-shell :is(input, button, svg) {
+  color: rgb(var(--text-primary));
+}
+
+#tour-search #navbar-compact-search .mobile-search-shell input::placeholder {
+  color: rgb(var(--text-muted));
+}
+
+#tour-search #navbar-compact-search .mobile-search-results {
+  position: static;
+  width: auto;
+  max-width: none;
+  margin-top: 4px;
+  border: 0;
+  box-shadow: none;
+}
+
+.navbar-tools-legacy {
+  position: absolute;
+  inset: 100% max(12px, calc((100% - 85rem) / 2)) auto auto;
+  width: min(32rem, calc(100vw - 24px));
+}

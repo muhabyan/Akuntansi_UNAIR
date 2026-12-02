@@ -1,66 +1,66 @@
-import { useEffect, useRef } from 'react';
-import { useStudySchedule } from '../hooks/useStudySchedule';
+import { useEffect } from 'react';
+import { localScheduleDate, scheduleTimestamp, useStudySchedule } from '../hooks/useStudySchedule';
 import { useNotification } from '../contexts/NotificationContext';
+import { useAuth } from '../contexts/AuthContext';
 import { ALL_COURSES } from '../data/courseData';
+import { readingMeeting, readingPath } from '../lib/readingLocation';
+
+const activityLabels: Record<string, string> = {
+  'bank-soal': 'Bank soal',
+  quiz: 'Kuis',
+  'quiz-uts': 'Kuis pra-UTS',
+  'quiz-uas': 'Kuis pra-UAS',
+};
 
 export default function ScheduleNotifier() {
+  const { user } = useAuth();
   const { schedules } = useStudySchedule();
   const { addNotification } = useNotification();
-  const notifiedSet = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    // Load previously notified schedules from localStorage to avoid spamming on refresh
-    try {
-      const stored = localStorage.getItem('notified_schedules');
-      if (stored) {
-        notifiedSet.current = new Set(JSON.parse(stored));
-      }
-    } catch (e) {
-      console.error(e);
+    if (!user || schedules.length === 0) return;
+    const key = `notified_schedules:${user.id}`;
+    const sent = new Set<string>();
+
+    function rememberStoredReminders() {
+      try {
+        const rows: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+        if (Array.isArray(rows)) rows.forEach(row => { if (typeof row === 'string') sent.add(row); });
+      } catch { /* Reminders still work in the current tab. */ }
     }
-  }, []);
 
-  useEffect(() => {
-    if (!schedules || schedules.length === 0) return;
+    const check = () => {
+      rememberStoredReminders();
+      const now = Date.now();
+      for (const schedule of schedules) {
+        if (schedule.is_done || schedule.user_id !== user.id) continue;
+        const date = scheduleTimestamp(schedule);
+        const remaining = date - now;
+        if (!Number.isFinite(remaining) || remaining <= 0 || remaining > 120 * 60 * 1000) continue;
+        const reminderId = `${schedule.id}:${schedule.date}:${schedule.time}`;
+        if (sent.has(reminderId)) continue;
+        sent.add(reminderId);
+        try { localStorage.setItem(key, JSON.stringify([...sent].slice(-120))); } catch { /* The current tab still deduplicates. */ }
 
-    const checkSchedules = () => {
-      const now = new Date();
-      schedules.forEach(schedule => {
-        if (schedule.is_done) return;
-
-        const scheduleDate = new Date(`${schedule.date}T${schedule.time}`);
-        const diffMs = scheduleDate.getTime() - now.getTime();
-        const diffHours = diffMs / (1000 * 60 * 60);
-
-        // Notify if schedule is exactly within the next 2 hours, and hasn't been notified yet
-        if (diffHours > 0 && diffHours <= 2.05 && !notifiedSet.current.has(schedule.id)) {
-          const courseObj = ALL_COURSES.find(c => c.course.code === schedule.course_code)?.course;
-          const courseName = courseObj?.name || schedule.course_code;
-
-          // Determine relative time text
-          const today = new Date();
-          const isToday = scheduleDate.getDate() === today.getDate() && scheduleDate.getMonth() === today.getMonth() && scheduleDate.getFullYear() === today.getFullYear();
-          const timeText = isToday ? 'Hari ini' : 'Besok';
-
-          addNotification({
-            type: 'schedule',
-            title: `Pengingat Jadwal: ${courseName}`,
-            message: `${timeText} kamu ada jadwal belajar ${schedule.activity_id} jam ${schedule.time}. Jangan lupa ya!`,
-            link: `/course/${schedule.course_code}`,
-          });
-
-          notifiedSet.current.add(schedule.id);
-          localStorage.setItem('notified_schedules', JSON.stringify(Array.from(notifiedSet.current)));
-        }
-      });
+        const course = ALL_COURSES.find(({ course }) => course.code === schedule.course_code)?.course;
+        const tm = schedule.activity_id.startsWith('tm-')
+          ? readingMeeting(`tm=${encodeURIComponent(schedule.activity_id.slice(3))}`) : null;
+        const coursePath = `/course/${encodeURIComponent(schedule.course_code)}`;
+        const activity = tm ? `TM ${tm}` : activityLabels[schedule.activity_id] ?? 'Sesi belajar';
+        const day = schedule.date === localScheduleDate() ? 'Hari ini' : 'Besok';
+        addNotification({
+          type: 'schedule',
+          title: course?.name ?? 'Jadwal belajar',
+          message: `${day}, ${schedule.time.slice(0, 5)} · ${activity}`,
+          link: tm ? readingPath(schedule.course_code, tm) : coursePath,
+        });
+      }
     };
 
-    // Check immediately and then every minute
-    checkSchedules();
-    const interval = setInterval(checkSchedules, 60000);
+    check();
+    const timer = setInterval(check, 60_000);
+    return () => clearInterval(timer);
+  }, [user, schedules, addNotification]);
 
-    return () => clearInterval(interval);
-  }, [schedules, addNotification]);
-
-  return null; // This component does not render anything
+  return null;
 }
