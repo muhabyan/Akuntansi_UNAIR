@@ -260,96 +260,6 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
   73% { transform: translateY(-3px) rotate(-4deg); }
 }
 
-[data-home]:not([data-corporate]) > nav {
-  color: var(--ink);
-  font-family: var(--reading-font);
-  border-color: transparent;
-  box-shadow: none;
-  transition: background-color 180ms ease, border-color 180ms ease;
-}
-[data-home]:not([data-corporate]) > nav:not([data-scrolled]) {
-  background: transparent;
-  backdrop-filter: none;
-}
-[data-home]:not([data-corporate]) > nav[data-scrolled] {
-  background: color-mix(in srgb, var(--paper) 97%, transparent);
-  border-color: var(--rule);
-  backdrop-filter: blur(10px);
-}
-[data-home]:not([data-corporate]) > nav .nav-menu-container {
-  width: min(100% - 2 * var(--identity-gutter), 1500px);
-  padding-inline: 0;
-}
-[data-home]:not([data-corporate]) > nav .ah-studio-mark { width: clamp(110px, 10vw, 156px); }
-[data-home]:not([data-corporate]) > nav .corporate-island-brand { color: var(--ink); }
-[data-home]:not([data-corporate]) > nav .global-nav-link {
-  min-height: 39px;
-  padding-inline: clamp(5px, .72vw, 13px);
-  font-size: clamp(.75rem, .95vw, .9rem);
-  font-weight: 570;
-  letter-spacing: -.018em;
-  color: var(--ink);
-  border-radius: 5px;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-[data-home]:not([data-corporate]) > nav .global-nav-link::after {
-  background: var(--amber);
-  height: 2px;
-  left: 12px;
-  right: 12px;
-  bottom: 5px;
-  transition: transform 180ms var(--ah-ease-out);
-}
-[data-home]:not([data-corporate]) > nav :is(.global-nav-link.is-active,.global-nav-link[aria-expanded='true'],.global-nav-link:focus-visible) {
-  background: var(--wash);
-}
-[data-home]:not([data-corporate]) > nav .ah-nav-account {
-  color: var(--paper);
-  background: var(--ink);
-  border-radius: 5px;
-  min-height: 36px;
-  padding: 0 12px;
-  box-shadow: none;
-  border: 1px solid transparent;
-  font-size: .82rem;
-}
-[data-home]:not([data-corporate]) > nav .navbar-search-desktop { width: clamp(160px, 15vw, 218px); }
-[data-home]:not([data-corporate]) > nav .navbar-search-desktop input { font-family: inherit; }
-[data-home]:not([data-corporate]) > nav .navbar-search-desktop input::placeholder { color: var(--muted); opacity: 1; }
-[data-home]:not([data-corporate]) > nav :is(.notification-trigger, .ux-v2-theme-toggle, .stage9-mobile-toggle, .navbar-compact-search-trigger) {
-  width: 38px;
-  height: 38px;
-  border-radius: 5px;
-  color: var(--ink);
-  transition: background-color 160ms ease, color 160ms ease;
-}
-[data-home]:not([data-corporate]) > nav :is(.notification-panel, .navbar-compact-search-panel, .navbar-tools-legacy) {
-  border-color: var(--rule);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 12px 34px #1532281c;
-  transform-origin: top right;
-}
-@media (hover: hover) and (pointer: fine) {
-  [data-home]:not([data-corporate]) > nav .global-nav-link:hover { background: var(--wash); }
-  [data-home]:not([data-corporate]) > nav .ah-nav-account:hover { background: var(--accent); }
-  [data-home]:not([data-corporate]) > nav :is(.notification-trigger, .ux-v2-theme-toggle, .stage9-mobile-toggle, .navbar-compact-search-trigger):hover {
-    background: var(--wash);
-  }
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  [data-home]:not([data-corporate]) > nav .navbar-search-desktop { width: auto; }
-}
-@media (max-width: 1023px) {
-  [data-home]:not([data-corporate]) > nav .navbar-search-desktop { display: block; width: auto; }
-  [data-home]:not([data-corporate]) > nav .navbar-compact-search-trigger { display: inline-flex; }
-  [data-home]:not([data-corporate]) > nav .navbar-compact-search-panel {
-    position: fixed;
-    inset: calc(50px + env(safe-area-inset-top)) var(--identity-gutter) auto auto;
-    width: min(25rem, calc(100% - 2 * var(--identity-gutter)));
-  }
-}
 [data-home]:not([data-corporate]) .archive-home {
   width: min(100% - 2 * var(--identity-gutter), 1400px);
 }
@@ -547,8 +457,6 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
 }
 
 @media (max-width: 750px) {
-  [data-home]:not([data-corporate]) > nav .corporate-island-content { gap: 1px; }
-  [data-home]:not([data-corporate]) > nav .corporate-island-controls { gap: 1px; }
   .ah-entrance-content { padding-block: 55px 18px; }
   .ah-entrance-copy h1 { font-size: clamp(1.87rem, 7.55vw, 3.55rem); line-height: 1.03; }
   .ah-entrance-copy p { max-width: 32ch; }
@@ -569,16 +477,6 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
   .ah-seal { width: min(22vw, 30svh, 195px); min-width: 96px; }
   .ah-entrance-copy p { margin-top: 8px; }
   .ah-enter-button { margin-top: 10px; min-height: 44px; }
-}
-@media (min-width: 751px) {
-  [data-home]:not([data-corporate]) > nav:not([data-scrolled]) {
-    padding-top: calc(clamp(12px, 4vh, 42px) + 10px + env(safe-area-inset-top));
-  }
-}
-@media (max-width: 750px) {
-  [data-home]:not([data-corporate]) > nav:not([data-scrolled]) {
-    padding-top: calc(14px + env(safe-area-inset-top));
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ah-scroll-cue svg, .ah-typed-word::after { animation: none; }

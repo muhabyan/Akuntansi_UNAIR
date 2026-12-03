@@ -57,7 +57,7 @@ function NavBtn({
   id?: string;
 }) {
   const buttonClass = compact
-    ? `flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${
+    ? `ah-nav-compact-link flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${
         isActive
           ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/35 dark:text-blue-300'
           : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
@@ -101,12 +101,10 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
   const compactSearchPanel = useRef<HTMLDivElement>(null);
   const focusMobileSearch = useRef(false);
 
-  // Sticky bars and # jumps stay clear of the header through --site-header-h (index.css). The header shrinks after
-  // scrolling and is hidden in Zen mode, so its height is published live, except while the phone menu is open: that
-  // menu only covers the page.
+  // Publish the header height for anchor offsets and sticky controls.
   useLayoutEffect(() => {
     const nav = navRef.current;
-    if (!nav || (mobileOpen && !corporatePreview) || typeof ResizeObserver === 'undefined') return;
+    if (!nav || typeof ResizeObserver === 'undefined') return;
     const publish = () => {
       const measured = corporatePreview && islandRow.current
         ? islandRow.current.getBoundingClientRect().bottom
@@ -118,7 +116,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
     if (corporatePreview && islandRow.current) observer.observe(islandRow.current, { box: 'border-box' });
     publish();
     return () => observer.disconnect();
-  }, [corporatePreview, mobileOpen]);
+  }, [corporatePreview]);
 
   useLayoutEffect(() => {
     if (activeMenu) megaPanel.current?.focus({ preventScroll: true });
@@ -193,13 +191,14 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
   };
 
   useEffect(() => {
+    if (!corporatePreview) return;
     const onScroll = () => {
       setIsScrolled(window.scrollY > 16);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [corporatePreview]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -320,14 +319,14 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
   return (
     <nav
       ref={navRef}
-      data-scrolled={isHome && isScrolled || undefined}
+      data-scrolled={corporatePreview && isScrolled || undefined}
       data-nav-island={corporatePreview || undefined}
       data-island-panel={corporatePreview ? islandPanel : undefined}
       aria-label="Navigasi utama"
       data-study-nav={!corporatePreview || undefined}
       data-study-open={activeMenu || mobileOpen || undefined}
-      className={`fixed top-0 z-[90] w-full border-b border-line bg-surface pt-[env(safe-area-inset-top)] transition-all duration-300 ${
-        isScrolled ? 'shadow-sm py-2' : 'py-2 md:py-3'
+      className={`fixed inset-x-0 top-0 z-[90] w-full border-b ${
+        corporatePreview ? 'border-line bg-surface transition-all duration-300' : ''
       }`}
     >
       {!corporatePreview && (activeMenu || mobileOpen) && <div className="ah-menu-shade" aria-hidden="true" onClick={closeMenus} />}
@@ -526,7 +525,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                     <span className="truncate">{user.user_metadata?.nickname || user.email}</span>
                   </button>
                 ) : (
-                  <button onClick={() => { signIn(); setMobileOpen(false); }} className="w-full text-center text-sm font-semibold text-white bg-[#182632] hover:bg-[#263b4d] dark:bg-accent dark:text-gray-950 dark:hover:bg-blue-300 px-4 py-2 rounded-lg transition shadow-sm">
+                  <button onClick={() => { signIn(); setMobileOpen(false); }} className="ah-nav-account w-full text-center text-sm font-semibold text-white bg-[#182632] hover:bg-[#263b4d] dark:bg-accent dark:text-gray-950 dark:hover:bg-blue-300 px-4 py-2 rounded-lg transition shadow-sm">
                     Masuk / Daftar
                   </button>
                 )

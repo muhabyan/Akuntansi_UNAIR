@@ -67,21 +67,7 @@ html::-webkit-scrollbar-thumb {background:#7a9686;border:3px solid #edf2eb;borde
 @media(max-width:820px) {.reel-caption{font-size:clamp(.68rem,2.35vw,.88rem)}}
 @media(prefers-reduced-motion:reduce) {.reel-meta,.reel-link{transition:none}}
 
-nav[data-study-nav] {--nav-ink:#223c32;--nav-accent:#376b52;--nav-line:#cdd9cf;--nav-paper:#f8faf5}
-.dark nav[data-study-nav] {--nav-ink:#e2eee2;--nav-accent:#b4d6ba;--nav-line:#415d4c;--nav-paper:#1b2a23}
-nav[data-study-nav] .nav-menu-container {position:relative}
-nav[data-study-nav] .corporate-island-brand {color:var(--nav-ink)}
 .ah-nav-identity {display:flex;align-items:center;flex:none;gap:clamp(9px,1.5vw,24px)}
-[data-home]:not([data-corporate]) > nav[data-study-nav]:not([data-scrolled]) {background:color-mix(in srgb,var(--nav-paper) 88%,transparent);border-bottom:1px solid var(--nav-line);padding-top:calc(6px + env(safe-area-inset-top));backdrop-filter:blur(12px)}
-[data-home]:not([data-corporate]) > nav[data-study-nav] .corporate-island-content {margin-left:clamp(6px,1.6vw,25px)}
-nav[data-study-nav] .global-nav-link {display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:580}
-nav[data-study-nav] .global-nav-link::after {left:9px;right:9px;bottom:7px;height:2px;background:var(--nav-accent);transform:scaleX(0) translateY(3px);transform-origin:left;transition:transform .28s cubic-bezier(.19,1,.22,1)}
-nav[data-study-nav] .global-nav-link:is(:hover,:focus-visible,.is-active) {color:var(--nav-accent);background:transparent}
-nav[data-study-nav] .global-nav-link:is(:hover,:focus-visible,.is-active)::after {transform:scaleX(1) translateY(0)}
-.ah-nav-label {display:inline-block;transition:translate .28s cubic-bezier(.19,1,.22,1)}
-.global-nav-link:is(:hover,:focus-visible,.is-active) > .ah-nav-label {translate:0 -2px}
-nav[data-study-nav] :is(.global-nav-link,.stage9-mobile-toggle,.ah-nav-account,.corporate-island-brand) {transition:color .18s,background .18s,transform .18s}
-nav[data-study-nav] :is(.global-nav-link,.stage9-mobile-toggle,.ah-nav-account,.corporate-island-brand):active {transform:translateY(1px)}
 .ah-nav-chevron {transition:transform .23s;opacity:.7}
 button[aria-expanded=true] > .ah-nav-chevron {transform:rotate(180deg);opacity:1}
 @media (max-width:1279px) {

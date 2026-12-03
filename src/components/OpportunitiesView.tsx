@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, GraduationCap, Pause, Play, Search, Trophy, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
   findOpportunities, formatOpportunityDate, opportunities, opportunityDate, opportunityMonthLabel, opportunityStatus, todayInJakarta,
@@ -10,56 +10,116 @@ const statusLabel: Record<OpportunityStatus, string> = {
   open: 'Pendaftaran buka', upcoming: 'Sudah terjadwal', watch: 'Pantauan', closed: 'Arsip',
 };
 const sections = [
-  { id: 'lomba', title: 'Lomba', icon: Trophy },
-  { id: 'beasiswa', title: 'Beasiswa', icon: GraduationCap },
+  { id: 'lomba', title: 'Lomba' },
+  { id: 'beasiswa', title: 'Beasiswa' },
 ] as const;
 
 function DateLabel({ day }: { day: string }) {
   return <time dateTime={day}>{formatOpportunityDate(day)}</time>;
 }
 
+function OpportunityStage() {
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let visible = false;
+    const paint = () => {
+      frame = 0;
+      const { top, height } = element.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -top / Math.max(height, 1)));
+      element.style.setProperty('--scene-progress', String(progress));
+    };
+    const update = () => {
+      if (visible && !motion.matches && !frame) frame = requestAnimationFrame(paint);
+    };
+    const preferenceChanged = () => {
+      if (motion.matches) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        element.style.removeProperty('--scene-progress');
+      } else update();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(element);
+    window.addEventListener('scroll', update, { passive: true });
+    motion.addEventListener('change', preferenceChanged);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', update);
+      motion.removeEventListener('change', preferenceChanged);
+    };
+  }, []);
+
+  return (
+    <div className="opportunity-stage" ref={stage} aria-hidden="true">
+      <div className="opportunity-forms">
+        <i className="opportunity-form opportunity-form-back" />
+        <i className="opportunity-form opportunity-form-middle" />
+        <i className="opportunity-form opportunity-form-front" />
+      </div>
+    </div>
+  );
+}
+
+const dateParts = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric',
+});
+
 function OpportunityDate({ item }: { item: OpportunityRecord }) {
-  return 'watch' in item
-    ? <span>{opportunityMonthLabel(item.watch.month)}</span>
-    : <DateLabel day={item.registration.closes} />;
+  if ('watch' in item) {
+    const [month, year] = opportunityMonthLabel(item.watch.month).split(' ');
+    return <span className="opportunity-date" data-month-only><strong>{month}</strong><span>{year}</span></span>;
+  }
+
+  const day = item.registration.closes;
+  const parts = Object.fromEntries(dateParts.formatToParts(new Date(day + 'T00:00:00Z')).map(({ type, value }) => [type, value]));
+  return <time className="opportunity-date" dateTime={day}>
+    <strong>{parts.day}</strong><span>{parts.month}<br />{parts.year}</span>
+  </time>;
 }
 
 function OpportunityCard({ item, today, onSelect }: {
-  item: OpportunityRecord; today: string; onSelect: (item: OpportunityRecord, trigger: HTMLButtonElement) => void;
+  item: OpportunityRecord; today: string; onSelect: (item: OpportunityRecord, trigger: HTMLButtonElement, viaPointer: boolean) => void;
 }) {
   const status = opportunityStatus(item, today);
   return (
     <li className="opportunity-card" data-status={status}>
-      <button type="button" onClick={event => onSelect(item, event.currentTarget)} aria-haspopup="dialog">
+      <button type="button" onClick={event => onSelect(item, event.currentTarget, event.detail > 0)} aria-haspopup="dialog">
         <span className="opportunity-card-top">
+          <span className="opportunity-card-date-label">{status === 'watch' ? 'Mulai pantau' : 'Tenggat daftar'}</span>
           <span className="opportunity-status" data-status={status}>{statusLabel[status]}</span>
-          <span className="opportunity-card-category">{item.category}</span>
         </span>
+        <OpportunityDate item={item} />
+        <span className="opportunity-card-category">{item.category}</span>
         <span className="opportunity-card-title">{item.title}</span>
         <span className="opportunity-card-organizer">{item.organization}</span>
-        <span className="opportunity-card-audience">{item.participants}</span>
         <span className="opportunity-card-footer">
-          <span>
-            <span className="opportunity-card-date-label">{status === 'watch' ? 'Pantau mulai' : 'Tenggat daftar'}</span>
-            <OpportunityDate item={item} />
-          </span>
-          <span className="opportunity-card-arrow"><ArrowUpRight size={19} strokeWidth={1.7} aria-hidden="true" /></span>
+          <span className="opportunity-card-audience">{item.participants}</span>
+          <ArrowUpRight className="opportunity-card-arrow" size={21} strokeWidth={1.6} aria-hidden="true" />
         </span>
       </button>
     </li>
   );
 }
 
-function moveRail(list: HTMLUListElement, sign: number) {
+function moveRail(list: HTMLUListElement, sign: number, immediate = false) {
   const first = list.firstElementChild;
   const second = first?.nextElementSibling;
   const step = second && first ? second.getBoundingClientRect().left - first.getBoundingClientRect().left : list.clientWidth;
-  list.scrollBy({ left: step * sign, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  list.scrollBy({ left: step * sign, behavior: immediate || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
 function OpportunityShelf({ section, items, today, autoAllowed, onSelect }: {
   section: typeof sections[number]; items: OpportunityRecord[]; today: string; autoAllowed: boolean;
-  onSelect: (item: OpportunityRecord, trigger: HTMLButtonElement) => void;
+  onSelect: (item: OpportunityRecord, trigger: HTMLButtonElement, viaPointer: boolean) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -67,15 +127,24 @@ function OpportunityShelf({ section, items, today, autoAllowed, onSelect }: {
   const interactionTime = useRef(0);
   const [edges, setEdges] = useState({ previous: false, next: false });
   const rail = useRef<HTMLUListElement>(null);
-  const Icon = section.icon;
+  const progress = useRef<HTMLSpanElement>(null);
+  const direction = useRef(1);
+  const listKey = items.map(item => item.id).join(',');
 
   useEffect(() => {
     const list = rail.current;
     if (!list || expanded) return;
-    const update = () => setEdges({
-      previous: list.scrollLeft > 2,
-      next: list.scrollLeft < list.scrollWidth - list.clientWidth - 2,
-    });
+    const update = () => {
+      const range = list.scrollWidth - list.clientWidth;
+      const previous = list.scrollLeft > 2;
+      const next = list.scrollLeft < range - 2;
+      setEdges(current => current.previous === previous && current.next === next ? current : { previous, next });
+      if (progress.current) {
+        const start = Math.round(list.scrollLeft / Math.max(list.scrollWidth, 1) * 10000) / 100;
+        const end = (1 - (list.scrollLeft + list.clientWidth) / Math.max(list.scrollWidth, 1)) * 100;
+        progress.current.style.clipPath = `inset(0 ${Math.max(0, end)}% 0 ${Math.max(0, start)}%)`;
+      }
+    };
     const resize = new ResizeObserver(update);
     resize.observe(list);
     list.addEventListener('scroll', update, { passive: true });
@@ -84,7 +153,7 @@ function OpportunityShelf({ section, items, today, autoAllowed, onSelect }: {
       resize.disconnect();
       list.removeEventListener('scroll', update);
     };
-  }, [items.length, expanded]);
+  }, [listKey, expanded]);
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -97,28 +166,30 @@ function OpportunityShelf({ section, items, today, autoAllowed, onSelect }: {
     const list = rail.current;
     if (!list || items.length < 2 || expanded || reduced || paused || !autoAllowed) return;
     const shelf = list.closest('section');
+    const hasHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
     let visible = false;
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .35 });
     observer.observe(list);
     const timer = window.setInterval(() => {
-      if (!visible || document.hidden || shelf?.matches(':hover, :focus-within') ||
+      if (!visible || document.hidden || shelf?.matches(':focus-within') || (hasHover && shelf?.matches(':hover')) ||
         Date.now() - interactionTime.current < 6500 || list.scrollWidth <= list.clientWidth + 2) return;
-      if (list.scrollLeft >= list.scrollWidth - list.clientWidth - 2) list.scrollTo({ left: 0, behavior: 'instant' });
-      else moveRail(list, 1);
+      if (list.scrollLeft >= list.scrollWidth - list.clientWidth - 2) direction.current = -1;
+      if (list.scrollLeft <= 2) direction.current = 1;
+      moveRail(list, direction.current);
     }, section.id === 'lomba' ? 5200 : 6400);
     return () => { window.clearInterval(timer); observer.disconnect(); };
-  }, [autoAllowed, expanded, items.length, paused, reduced, section.id]);
+  }, [autoAllowed, expanded, items.length, listKey, paused, reduced, section.id]);
 
-  const shift = (sign: number) => {
+  const shift = (sign: number, immediate: boolean) => {
     interactionTime.current = Date.now();
-    if (rail.current) moveRail(rail.current, sign);
+    if (rail.current) moveRail(rail.current, sign, immediate);
   };
 
   return (
     <section className="opportunity-shelf" id={section.id} data-kind={section.id} aria-labelledby={`${section.id}-title`}>
       <header className="opportunity-shelf-heading">
         <div className="opportunity-shelf-name">
-          <h2 id={`${section.id}-title`}><Icon size={23} strokeWidth={1.45} aria-hidden="true" />{section.title}</h2>
+          <h2 id={`${section.id}-title`}>{section.title}</h2>
           {items.length > 0 && <span>{items.length} peluang</span>}
         </div>
         <div className="opportunity-shelf-actions">
@@ -132,35 +203,50 @@ function OpportunityShelf({ section, items, today, autoAllowed, onSelect }: {
                 {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
               </button>
             )}
-            <button type="button" className="opportunity-icon-button" disabled={!edges.previous} onClick={() => shift(-1)} aria-label={`${section.title} sebelumnya`}>
+            <button type="button" className="opportunity-icon-button" disabled={!edges.previous} onClick={event => shift(-1, event.detail === 0)} aria-label={`${section.title} sebelumnya`}>
               <ChevronLeft size={21} aria-hidden="true" />
             </button>
-            <button type="button" className="opportunity-icon-button" disabled={!edges.next} onClick={() => shift(1)} aria-label={`${section.title} berikutnya`}>
+            <button type="button" className="opportunity-icon-button" disabled={!edges.next} onClick={event => shift(1, event.detail === 0)} aria-label={`${section.title} berikutnya`}>
               <ChevronRight size={21} aria-hidden="true" />
             </button>
           </>}
         </div>
       </header>
       {items.length ? (
-        <ul ref={rail} onPointerDown={() => { interactionTime.current = Date.now(); }} id={`${section.id}-list`} className="opportunity-rail" data-expanded={expanded || undefined} data-single={items.length === 1 || undefined}>
+        <ul key={listKey} ref={rail} onPointerDown={() => { interactionTime.current = Date.now(); }} id={`${section.id}-list`} className="opportunity-rail" data-expanded={expanded || undefined} data-single={items.length === 1 || undefined}>
           {items.map(item => <OpportunityCard key={item.id} item={item} today={today} onSelect={onSelect} />)}
         </ul>
-      ) : <p className="opportunity-empty">Tidak ada {section.title.toLowerCase()} yang cocok dengan filter ini.</p>}
+      ) : <p className="opportunity-empty">Tidak ada {section.title.toLowerCase()} yang cocok. Coba ubah pencarian atau filter.</p>}
+      <div className="opportunity-scroll-rule" hidden={expanded || items.length < 2 || !(edges.previous || edges.next)} aria-hidden="true"><span ref={progress} /></div>
     </section>
   );
 }
 
-function OpportunityDetails({ item, today, onClose }: { item: OpportunityRecord; today: string; onClose: () => void }) {
+function OpportunityDetails({ item, today, viaPointer, onClose }: { item: OpportunityRecord; today: string; viaPointer: boolean; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
-    element?.showModal();
-    return () => element?.close();
-  }, []);
+    if (!element) return;
+    element.showModal();
+    let entrance: Animation | undefined;
+    if (viaPointer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const mobile = matchMedia('(max-width: 600px)').matches;
+      entrance = element.animate(
+        [{ transform: mobile ? 'translateY(16px)' : 'scale(.985) translateY(6px)', opacity: .55 }, { transform: 'none', opacity: 1 }],
+        { duration: 205, easing: 'cubic-bezier(.23,1,.32,1)' },
+      );
+    }
+    return () => {
+      entrance?.cancel();
+      element.close();
+    };
+  }, [viaPointer]);
 
   const status = opportunityStatus(item, today);
   return (
-    <dialog className="opportunity-dialog" ref={dialog} onClose={onClose} aria-labelledby="opportunity-dialog-title">
+    <dialog className="opportunity-dialog" ref={dialog} onClose={event => {
+      if (!event.currentTarget.open) onClose();
+    }} aria-labelledby="opportunity-dialog-title">
       <header className="opportunity-dialog-header">
         <div><span>{item.kind === 'lomba' ? 'Lomba' : 'Beasiswa'}</span><span className="opportunity-status" data-status={status}>{statusLabel[status]}</span></div>
         <button className="opportunity-icon-button" type="button" aria-label="Tutup detail" onClick={() => dialog.current?.close()}>
@@ -223,7 +309,7 @@ export default function OpportunitiesView() {
   const [month, setMonth] = useState('');
   const [clock, setClock] = useState(() => new Date());
   const today = todayInJakarta(clock);
-  const [detail, setDetail] = useState<OpportunityRecord | null>(null);
+  const [detail, setDetail] = useState<{ item: OpportunityRecord; viaPointer: boolean } | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     const refresh = () => setClock(new Date());
@@ -238,11 +324,11 @@ export default function OpportunitiesView() {
   const filtered = findOpportunities(query, filter, month, today);
   const itemsFor = (kind: OpportunityKind) => filtered.filter(item => item.kind === kind);
   const months = [...new Set(opportunities.map(item => opportunityDate(item).slice(0, 7)))].sort();
-  const featured = findOpportunities('', 'open', '', today).find(item => item.kind === 'lomba') ??
-    findOpportunities('', 'upcoming', '', today)[0];
-  const openDetail = (item: OpportunityRecord, button: HTMLButtonElement) => {
+  const open = findOpportunities('', 'open', '', today);
+  const featured = open[0] ?? findOpportunities('', 'upcoming', '', today)[0];
+  const openDetail = (item: OpportunityRecord, button: HTMLButtonElement, viaPointer: boolean) => {
     trigger.current = button;
-    setDetail(item);
+    setDetail({ item, viaPointer });
   };
   const atlas: { label: string; value: StatusFilter }[] = [
     { label: 'Semua', value: 'all' }, { label: 'Sedang buka', value: 'open' },
@@ -252,19 +338,35 @@ export default function OpportunitiesView() {
 
   return (
     <div className="opportunities">
-      <header className="opportunity-hero">
-        <div className="opportunity-shell opportunity-hero-layout">
-          <div>
-            <h1>Peluang<br />mahasiswa</h1>
-            <p>Lomba, beasiswa, dan jadwal yang bisa kamu siapkan dari sekarang.</p>
+      <header className="opportunity-shell opportunity-hero">
+        <div className="opportunity-hero-layout">
+          <OpportunityStage />
+          <div className="opportunity-title-block">
+            <h1>Peluang <span>mahasiswa</span></h1>
+            <div className="opportunity-hero-bottom">
+              <div className="opportunity-hero-jumps">
+                <a href="#lomba">Lomba <ArrowDown size={15} aria-hidden="true" /></a>
+                <a href="#beasiswa">Beasiswa <ArrowDown size={15} aria-hidden="true" /></a>
+              </div>
+              <button type="button" className="opportunity-open-count" onClick={() => setFilter(filter === 'open' ? 'all' : 'open')}
+                aria-pressed={filter === 'open'}>{open.length} sedang buka</button>
+            </div>
           </div>
-          {featured && (
-            <button type="button" className="opportunity-feature" aria-haspopup="dialog" onClick={event => openDetail(featured, event.currentTarget)}>
-              <span className="opportunity-feature-label"><CalendarDays size={17} strokeWidth={1.65} aria-hidden="true" />{opportunityStatus(featured, today) === 'open' ? 'Tenggat lomba terdekat' : 'Jadwal terdekat'}</span>
-              <span className="opportunity-feature-title">{featured.title}</span>
-              <span className="opportunity-feature-date"><OpportunityDate item={featured} /><ArrowUpRight size={21} aria-hidden="true" /></span>
-            </button>
-          )}
+          <div className="opportunity-feature-slot">
+            {featured && (
+              <button type="button" className="opportunity-feature" aria-haspopup="dialog"
+                onClick={event => openDetail(featured, event.currentTarget, event.detail > 0)}>
+                <span className="opportunity-feature-copy">
+                  <span className="opportunity-feature-label">{opportunityStatus(featured, today) === 'open' ? 'Tenggat terdekat' : 'Jadwal terdekat'}</span>
+                  <span className="opportunity-feature-title">{featured.title}</span>
+                </span>
+                <DateLabel day={opportunityDate(featured)} />
+                <span className="opportunity-feature-arrow" aria-hidden="true">
+                  <ArrowUpRight size={20} strokeWidth={1.65} />
+                </span>
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -273,20 +375,20 @@ export default function OpportunitiesView() {
           <label className="opportunity-search">
             <span>Cari peluang</span>
             <span><Search size={20} aria-hidden="true" />
-              <input type="search" value={query} placeholder="Nama, kata kunci, kampus, atau bulan" onChange={event => setQuery(event.target.value)} />
+              <input type="search" value={query} placeholder="Nama, topik, atau kampus" onChange={event => setQuery(event.target.value)} />
             </span>
           </label>
           <label className="opportunity-filter-select">
             <span id="opportunity-month-label">Bulan tenggat atau pantauan</span>
-            <select aria-labelledby="opportunity-month-label" value={month} onChange={event => setMonth(event.target.value)}>
+            <span className="opportunity-select-control"><select aria-labelledby="opportunity-month-label" value={month} onChange={event => setMonth(event.target.value)}>
               <option value="">Semua bulan</option>
               {months.map(value => <option key={value} value={value}>{opportunityMonthLabel(value)}</option>)}
-            </select>
+            </select><ChevronDown size={16} aria-hidden="true" /></span>
           </label>
-          <div className="opportunity-topics" aria-label="Kata kunci cepat">
-            {topics.map(topic => <button key={topic} type="button" aria-pressed={query === topic}
-              onClick={() => setQuery(query === topic ? '' : topic)}>{topic}</button>)}
-          </div>
+        </div>
+        <div className="opportunity-topics" role="group" aria-label="Kata kunci cepat">
+          {topics.map(topic => <button key={topic} type="button" aria-pressed={query === topic}
+            onClick={() => setQuery(query === topic ? '' : topic)}>{topic}</button>)}
         </div>
         <div className="opportunity-filter-status">
           <div role="group" aria-label="Status peluang">
@@ -299,7 +401,7 @@ export default function OpportunitiesView() {
         {filter === 'watch' && <p className="opportunity-watch-note">Bulan pantauan mengikuti edisi terdahulu. Buka detail untuk melihat dasar dan sumbernya.</p>}
         {sections.map(section => (
           <OpportunityShelf key={section.id} section={section} items={itemsFor(section.id)} today={today}
-            autoAllowed={!detail && !query.trim() && !month} onSelect={openDetail} />
+            autoAllowed={!detail && !query.trim() && !month && filter === 'all'} onSelect={openDetail} />
         ))}
         <aside className="opportunity-sources" aria-labelledby="opportunity-sources-title">
           <h2 id="opportunity-sources-title">Jelajahi sumber</h2>
@@ -309,7 +411,7 @@ export default function OpportunitiesView() {
           <a href="https://luarkampus.id/">Luarkampus</a>
         </aside>
       </div>
-      {detail && <OpportunityDetails item={detail} today={today} onClose={() => {
+      {detail && <OpportunityDetails item={detail.item} viaPointer={detail.viaPointer} today={today} onClose={() => {
         setDetail(null);
         trigger.current?.focus({ preventScroll: true });
       }} />}

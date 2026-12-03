@@ -29,10 +29,6 @@
 @keyframes ah-ledger-tick { to {transform:translateY(-4px) scaleY(.65);} }
 
 [data-home]:not([data-corporate]) .archive-home {width:100%;max-width:none;}
-[data-home]:not([data-corporate]) > nav:not([data-scrolled]) {padding-top:calc(13px + env(safe-area-inset-top));}
-[data-home]:not([data-corporate]) > nav .nav-menu-container {width:calc(100% - 2 * clamp(16px,3.2vw,64px));}
-[data-home]:not([data-corporate]) > nav :is(.ah-nav-account,.notification-trigger,.ux-v2-theme-toggle,.stage9-mobile-toggle,.global-nav-link) {border-radius:999px;}
-[data-home]:not([data-corporate]) > nav .ah-nav-account:hover {color:var(--ink);background:var(--wash);}
 .ah-sequence .archive-hero {
   position:sticky;top:0;z-index:0;overflow:hidden;
   transform:scale(var(--hero-scale,1));transform-origin:center 45%;
