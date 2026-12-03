@@ -1,5 +1,7 @@
+import { recentOpportunities, watchedOpportunities } from './opportunityInventory';
+
 export type OpportunityKind = 'lomba' | 'beasiswa';
-export type OpportunityStatus = 'open' | 'upcoming' | 'closed';
+export type OpportunityStatus = 'open' | 'upcoming' | 'watch' | 'closed';
 
 export interface Opportunity {
   id: string;
@@ -11,15 +13,34 @@ export interface Opportunity {
   description: string;
   requirements: string[];
   preparation: string[];
-  registration: { opens: string; closes: string; wave?: string; url?: string };
+  registration: { opens: string; closes: string; closesAt?: string; wave?: string; url?: string };
   timeline?: { label: string; start: string; end?: string }[];
   fee?: string;
   benefit?: string;
   source: string;
+  furtherReading?: { label: string; url: string };
   checked: string;
 }
 
-export const opportunities: Opportunity[] = [
+export interface WatchedOpportunity {
+  id: string;
+  kind: OpportunityKind;
+  title: string;
+  organization: string;
+  category: string;
+  participants: string;
+  description: string;
+  requirements: string[];
+  preparation: string[];
+  watch: { month: string; evidence: string };
+  source: string;
+  furtherReading?: { label: string; url: string };
+  checked: string;
+}
+
+export type OpportunityRecord = Opportunity | WatchedOpportunity;
+
+const foundation: Opportunity[] = [
   {
     id: 'iaf-business-case-2026', kind: 'lomba',
     title: '28th IAF Business Case Competition', organization: 'Indonesia Accounting Fair FEB UI',
@@ -125,8 +146,11 @@ export const opportunities: Opportunity[] = [
   },
 ];
 
+export const opportunities: OpportunityRecord[] = [...foundation, ...recentOpportunities, ...watchedOpportunities];
+
 const campusDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' });
 const calendarLabel = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
+const monthLabel = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 
 export function todayInJakarta(now = new Date()) {
   const parts = Object.fromEntries(campusDay.formatToParts(now).map(({ type, value }) => [type, value]));
@@ -137,8 +161,37 @@ export function formatOpportunityDate(day: string) {
   return calendarLabel.format(new Date(day + 'T00:00:00Z'));
 }
 
-export function opportunityStatus(item: Opportunity, day: string): OpportunityStatus {
+export function opportunityMonthLabel(month: string) {
+  return monthLabel.format(new Date(month + '-01T00:00:00Z'));
+}
+
+export function opportunityDate(item: OpportunityRecord) {
+  return 'watch' in item ? item.watch.month : item.registration.closes;
+}
+
+export function opportunityStatus(item: OpportunityRecord, day: string): OpportunityStatus {
+  if ('watch' in item) return 'watch';
   if (day > item.registration.closes) return 'closed';
+  if (day === item.registration.closes && item.registration.closesAt &&
+    Date.now() > Date.parse(item.registration.closesAt)) return 'closed';
   if (day < (item.registration.opens || item.checked)) return 'upcoming';
   return 'open';
+}
+
+const statusOrder: Record<OpportunityStatus, number> = { open: 0, upcoming: 1, watch: 2, closed: 3 };
+
+export function findOpportunities(query: string, status: OpportunityStatus | 'all', month: string, today: string) {
+  const tokens = query.toLocaleLowerCase('id-ID').normalize('NFKC').trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return opportunities
+    .filter(item => {
+      if (status !== 'all' && opportunityStatus(item, today) !== status) return false;
+      if (month && !opportunityDate(item).startsWith(month)) return false;
+      const dates = 'watch' in item ? [item.watch.evidence, opportunityMonthLabel(item.watch.month)] :
+        [formatOpportunityDate(item.registration.closes), opportunityMonthLabel(item.registration.closes.slice(0, 7)), item.fee, item.benefit];
+      const text = [item.kind, item.title, item.organization, item.category, item.participants, item.description,
+        ...item.requirements, ...item.preparation, ...dates].join(' ').toLocaleLowerCase('id-ID').normalize('NFKC');
+      return tokens.every(token => text.includes(token));
+    })
+    .sort((a, b) => statusOrder[opportunityStatus(a, today)] - statusOrder[opportunityStatus(b, today)] ||
+      opportunityDate(a).localeCompare(opportunityDate(b)) * (opportunityStatus(a, today) === 'closed' ? -1 : 1));
 }

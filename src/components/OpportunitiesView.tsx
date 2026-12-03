@@ -1,13 +1,13 @@
-import { ChevronLeft, ChevronRight, GraduationCap, Search, Trophy, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, GraduationCap, Pause, Play, Search, Trophy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
-  formatOpportunityDate, opportunities, opportunityStatus, todayInJakarta,
-  type Opportunity, type OpportunityKind, type OpportunityStatus,
+  findOpportunities, formatOpportunityDate, opportunities, opportunityDate, opportunityMonthLabel, opportunityStatus, todayInJakarta,
+  type OpportunityRecord, type OpportunityKind, type OpportunityStatus,
 } from '../data/opportunities';
 import '../styles/opportunities.css';
 
 const statusLabel: Record<OpportunityStatus, string> = {
-  open: 'Pendaftaran buka', upcoming: 'Segera buka', closed: 'Pendaftaran tutup',
+  open: 'Pendaftaran buka', upcoming: 'Sudah terjadwal', watch: 'Pantauan', closed: 'Arsip',
 };
 const sections = [
   { id: 'lomba', title: 'Lomba', icon: Trophy },
@@ -18,12 +18,18 @@ function DateLabel({ day }: { day: string }) {
   return <time dateTime={day}>{formatOpportunityDate(day)}</time>;
 }
 
+function OpportunityDate({ item }: { item: OpportunityRecord }) {
+  return 'watch' in item
+    ? <span>{opportunityMonthLabel(item.watch.month)}</span>
+    : <DateLabel day={item.registration.closes} />;
+}
+
 function OpportunityCard({ item, today, onSelect }: {
-  item: Opportunity; today: string; onSelect: (item: Opportunity, trigger: HTMLButtonElement) => void;
+  item: OpportunityRecord; today: string; onSelect: (item: OpportunityRecord, trigger: HTMLButtonElement) => void;
 }) {
   const status = opportunityStatus(item, today);
   return (
-    <li className="opportunity-card">
+    <li className="opportunity-card" data-status={status}>
       <button type="button" onClick={event => onSelect(item, event.currentTarget)} aria-haspopup="dialog">
         <span className="opportunity-card-top">
           <span className="opportunity-status" data-status={status}>{statusLabel[status]}</span>
@@ -33,19 +39,32 @@ function OpportunityCard({ item, today, onSelect }: {
         <span className="opportunity-card-organizer">{item.organization}</span>
         <span className="opportunity-card-audience">{item.participants}</span>
         <span className="opportunity-card-footer">
-          <span>Batas daftar <DateLabel day={item.registration.closes} /></span>
-          <ChevronRight size={19} strokeWidth={1.7} aria-hidden="true" />
+          <span>
+            <span className="opportunity-card-date-label">{status === 'watch' ? 'Pantau mulai' : 'Tenggat daftar'}</span>
+            <OpportunityDate item={item} />
+          </span>
+          <span className="opportunity-card-arrow"><ArrowUpRight size={19} strokeWidth={1.7} aria-hidden="true" /></span>
         </span>
       </button>
     </li>
   );
 }
 
-function OpportunityShelf({ section, items, today, onSelect }: {
-  section: typeof sections[number]; items: Opportunity[]; today: string;
-  onSelect: (item: Opportunity, trigger: HTMLButtonElement) => void;
+function moveRail(list: HTMLUListElement, sign: number) {
+  const first = list.firstElementChild;
+  const second = first?.nextElementSibling;
+  const step = second && first ? second.getBoundingClientRect().left - first.getBoundingClientRect().left : list.clientWidth;
+  list.scrollBy({ left: step * sign, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+
+function OpportunityShelf({ section, items, today, autoAllowed, onSelect }: {
+  section: typeof sections[number]; items: OpportunityRecord[]; today: string; autoAllowed: boolean;
+  onSelect: (item: OpportunityRecord, trigger: HTMLButtonElement) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const interactionTime = useRef(0);
   const [edges, setEdges] = useState({ previous: false, next: false });
   const rail = useRef<HTMLUListElement>(null);
   const Icon = section.icon;
@@ -67,24 +86,52 @@ function OpportunityShelf({ section, items, today, onSelect }: {
     };
   }, [items.length, expanded]);
 
-  const shift = (sign: number) => {
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => setReduced(motion.matches);
+    motion.addEventListener('change', change);
+    return () => motion.removeEventListener('change', change);
+  }, []);
+
+  useEffect(() => {
     const list = rail.current;
-    if (!list) return;
-    const first = list.firstElementChild;
-    const second = first?.nextElementSibling;
-    const step = second && first ? second.getBoundingClientRect().left - first.getBoundingClientRect().left : list.clientWidth;
-    list.scrollBy({ left: step * sign, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (!list || items.length < 2 || expanded || reduced || paused || !autoAllowed) return;
+    const shelf = list.closest('section');
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .35 });
+    observer.observe(list);
+    const timer = window.setInterval(() => {
+      if (!visible || document.hidden || shelf?.matches(':hover, :focus-within') ||
+        Date.now() - interactionTime.current < 6500 || list.scrollWidth <= list.clientWidth + 2) return;
+      if (list.scrollLeft >= list.scrollWidth - list.clientWidth - 2) list.scrollTo({ left: 0, behavior: 'instant' });
+      else moveRail(list, 1);
+    }, section.id === 'lomba' ? 5200 : 6400);
+    return () => { window.clearInterval(timer); observer.disconnect(); };
+  }, [autoAllowed, expanded, items.length, paused, reduced, section.id]);
+
+  const shift = (sign: number) => {
+    interactionTime.current = Date.now();
+    if (rail.current) moveRail(rail.current, sign);
   };
 
   return (
     <section className="opportunity-shelf" id={section.id} data-kind={section.id} aria-labelledby={`${section.id}-title`}>
       <header className="opportunity-shelf-heading">
-        <h2 id={`${section.id}-title`}><Icon size={24} strokeWidth={1.7} aria-hidden="true" />{section.title}</h2>
+        <div className="opportunity-shelf-name">
+          <h2 id={`${section.id}-title`}><Icon size={23} strokeWidth={1.45} aria-hidden="true" />{section.title}</h2>
+          {items.length > 0 && <span>{items.length} peluang</span>}
+        </div>
         <div className="opportunity-shelf-actions">
           {(expanded || edges.previous || edges.next) && items.length > 1 &&
             <button className="opportunity-list-mode" type="button" aria-expanded={expanded} aria-controls={`${section.id}-list`}
               onClick={() => setExpanded(value => !value)}>{expanded ? 'Lihat slider' : 'Lihat semua'}</button>}
           {!expanded && (edges.previous || edges.next) && <>
+            {!reduced && autoAllowed && (
+              <button type="button" className="opportunity-icon-button" onClick={() => setPaused(value => !value)}
+                aria-label={paused ? `Putar slider ${section.title}` : `Jeda slider ${section.title}`}>
+                {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+              </button>
+            )}
             <button type="button" className="opportunity-icon-button" disabled={!edges.previous} onClick={() => shift(-1)} aria-label={`${section.title} sebelumnya`}>
               <ChevronLeft size={21} aria-hidden="true" />
             </button>
@@ -95,7 +142,7 @@ function OpportunityShelf({ section, items, today, onSelect }: {
         </div>
       </header>
       {items.length ? (
-        <ul ref={rail} id={`${section.id}-list`} className="opportunity-rail" data-expanded={expanded || undefined} data-single={items.length === 1 || undefined}>
+        <ul ref={rail} onPointerDown={() => { interactionTime.current = Date.now(); }} id={`${section.id}-list`} className="opportunity-rail" data-expanded={expanded || undefined} data-single={items.length === 1 || undefined}>
           {items.map(item => <OpportunityCard key={item.id} item={item} today={today} onSelect={onSelect} />)}
         </ul>
       ) : <p className="opportunity-empty">Tidak ada {section.title.toLowerCase()} yang cocok dengan filter ini.</p>}
@@ -103,7 +150,7 @@ function OpportunityShelf({ section, items, today, onSelect }: {
   );
 }
 
-function OpportunityDetails({ item, today, onClose }: { item: Opportunity; today: string; onClose: () => void }) {
+function OpportunityDetails({ item, today, onClose }: { item: OpportunityRecord; today: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
@@ -124,7 +171,13 @@ function OpportunityDetails({ item, today, onClose }: { item: Opportunity; today
         <h2 id="opportunity-dialog-title">{item.title}</h2>
         <p className="opportunity-detail-organizer">{item.organization}</p>
         <p>{item.description}</p>
-        <dl className="opportunity-facts">
+        {'watch' in item ? (
+          <div className="opportunity-watch-evidence">
+            <p><strong>Pantau mulai {opportunityMonthLabel(item.watch.month)}</strong></p>
+            <p>{item.watch.evidence}</p>
+            <p>Jadwal edisi berikutnya belum diumumkan.</p>
+          </div>
+        ) : <dl className="opportunity-facts">
           <div><dt>Peserta</dt><dd>{item.participants}</dd></div>
           <div><dt>Biaya daftar</dt><dd>{item.fee ?? 'Cek pengumuman penyelenggara'}</dd></div>
           <div><dt>{item.registration.wave ?? 'Pendaftaran'}</dt><dd>
@@ -132,12 +185,12 @@ function OpportunityDetails({ item, today, onClose }: { item: Opportunity; today
             <DateLabel day={item.registration.closes} />
           </dd></div>
           <div><dt>{item.kind === 'lomba' ? 'Hadiah' : 'Manfaat'}</dt><dd>{item.benefit ?? 'Cek pengumuman penyelenggara'}</dd></div>
-        </dl>
-        <h3>Syarat peserta</h3>
+        </dl>}
+        <h3>{status === 'watch' ? 'Syarat edisi rujukan' : 'Syarat peserta'}</h3>
         <ul>{item.requirements.map(text => <li key={text}>{text}</li>)}</ul>
         <h3>{item.kind === 'lomba' ? 'Yang dikerjakan' : 'Berkas yang disiapkan'}</h3>
         <ul>{item.preparation.map(text => <li key={text}>{text}</li>)}</ul>
-        {item.timeline && <>
+        {'registration' in item && item.timeline && <>
           <h3>Jadwal setelah pendaftaran</h3>
           <dl className="opportunity-timeline">
             {item.timeline.map(stage => (
@@ -152,8 +205,9 @@ function OpportunityDetails({ item, today, onClose }: { item: Opportunity; today
       <footer className="opportunity-dialog-footer">
         <p>Sumber dicek <DateLabel day={item.checked} /></p>
         <div>
-          <a href={item.source} target="_blank" rel="noopener noreferrer">Sumber resmi</a>
-          {status === 'open' && item.registration.url &&
+          <a href={item.source} target="_blank" rel="noopener noreferrer">{status === 'watch' ? 'Lihat edisi rujukan' : 'Sumber resmi'}</a>
+          {item.furtherReading && <a href={item.furtherReading.url} target="_blank" rel="noopener noreferrer">{item.furtherReading.label}</a>}
+          {status === 'open' && 'registration' in item && item.registration.url &&
             <a className="opportunity-apply" href={item.registration.url} target="_blank" rel="noopener noreferrer">Buka pendaftaran</a>}
         </div>
       </footer>
@@ -165,12 +219,14 @@ type StatusFilter = OpportunityStatus | 'all';
 
 export default function OpportunitiesView() {
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<StatusFilter>('open');
-  const [today, setToday] = useState(todayInJakarta);
-  const [detail, setDetail] = useState<Opportunity | null>(null);
+  const [filter, setFilter] = useState<StatusFilter>('all');
+  const [month, setMonth] = useState('');
+  const [clock, setClock] = useState(() => new Date());
+  const today = todayInJakarta(clock);
+  const [detail, setDetail] = useState<OpportunityRecord | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
-    const refresh = () => setToday(todayInJakarta());
+    const refresh = () => setClock(new Date());
     const timer = window.setInterval(refresh, 30_000);
     document.addEventListener('visibilitychange', refresh);
     return () => {
@@ -179,19 +235,36 @@ export default function OpportunitiesView() {
     };
   }, []);
 
-  const needle = query.trim().toLocaleLowerCase('id-ID');
-  const filtered = opportunities.filter(item =>
-    (filter === 'all' || filter === opportunityStatus(item, today)) &&
-    [item.title, item.organization, item.category, item.participants].join(' ').toLocaleLowerCase('id-ID').includes(needle),
-  ).sort((a, b) => a.registration.closes.localeCompare(b.registration.closes));
-
+  const filtered = findOpportunities(query, filter, month, today);
   const itemsFor = (kind: OpportunityKind) => filtered.filter(item => item.kind === kind);
+  const months = [...new Set(opportunities.map(item => opportunityDate(item).slice(0, 7)))].sort();
+  const featured = findOpportunities('', 'open', '', today).find(item => item.kind === 'lomba') ??
+    findOpportunities('', 'upcoming', '', today)[0];
+  const openDetail = (item: OpportunityRecord, button: HTMLButtonElement) => {
+    trigger.current = button;
+    setDetail(item);
+  };
+  const atlas: { label: string; value: StatusFilter }[] = [
+    { label: 'Semua', value: 'all' }, { label: 'Sedang buka', value: 'open' },
+    { label: 'Terjadwal', value: 'upcoming' }, { label: 'Pantauan', value: 'watch' }, { label: 'Arsip', value: 'closed' },
+  ];
+  const topics = ['Akuntansi', 'Business case', 'Mahasiswa aktif', 'UNAIR'];
+
   return (
     <div className="opportunities">
       <header className="opportunity-hero">
-        <div className="opportunity-shell">
-          <h1>Peluang mahasiswa</h1>
-          <p>Temukan lomba dan beasiswa, cek syaratnya, lalu daftar melalui penyelenggara.</p>
+        <div className="opportunity-shell opportunity-hero-layout">
+          <div>
+            <h1>Peluang<br />mahasiswa</h1>
+            <p>Lomba, beasiswa, dan jadwal yang bisa kamu siapkan dari sekarang.</p>
+          </div>
+          {featured && (
+            <button type="button" className="opportunity-feature" aria-haspopup="dialog" onClick={event => openDetail(featured, event.currentTarget)}>
+              <span className="opportunity-feature-label"><CalendarDays size={17} strokeWidth={1.65} aria-hidden="true" />{opportunityStatus(featured, today) === 'open' ? 'Tenggat lomba terdekat' : 'Jadwal terdekat'}</span>
+              <span className="opportunity-feature-title">{featured.title}</span>
+              <span className="opportunity-feature-date"><OpportunityDate item={featured} /><ArrowUpRight size={21} aria-hidden="true" /></span>
+            </button>
+          )}
         </div>
       </header>
 
@@ -199,30 +272,41 @@ export default function OpportunitiesView() {
         <div className="opportunity-filter">
           <label className="opportunity-search">
             <span>Cari peluang</span>
-            <span><Search size={18} aria-hidden="true" />
-              <input type="search" value={query} placeholder="Nama, penyelenggara, atau kategori" onChange={event => setQuery(event.target.value)} />
+            <span><Search size={20} aria-hidden="true" />
+              <input type="search" value={query} placeholder="Nama, kata kunci, kampus, atau bulan" onChange={event => setQuery(event.target.value)} />
             </span>
           </label>
           <label className="opportunity-filter-select">
-            <span id="opportunity-status-label">Status</span>
-            <select aria-labelledby="opportunity-status-label" value={filter} onChange={event => setFilter(event.target.value as StatusFilter)}>
-              <option value="open">Pendaftaran buka</option>
-              <option value="upcoming">Segera buka</option>
-              <option value="closed">Pendaftaran tutup</option>
-              <option value="all">Semua status</option>
+            <span id="opportunity-month-label">Bulan tenggat atau pantauan</span>
+            <select aria-labelledby="opportunity-month-label" value={month} onChange={event => setMonth(event.target.value)}>
+              <option value="">Semua bulan</option>
+              {months.map(value => <option key={value} value={value}>{opportunityMonthLabel(value)}</option>)}
             </select>
           </label>
+          <div className="opportunity-topics" aria-label="Kata kunci cepat">
+            {topics.map(topic => <button key={topic} type="button" aria-pressed={query === topic}
+              onClick={() => setQuery(query === topic ? '' : topic)}>{topic}</button>)}
+          </div>
+        </div>
+        <div className="opportunity-filter-status">
+          <div role="group" aria-label="Status peluang">
+            {atlas.map(({ label, value }) => (
+              <button type="button" key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
+            ))}
+          </div>
           <p className="opportunity-result" role="status">{filtered.length} peluang</p>
         </div>
+        {filter === 'watch' && <p className="opportunity-watch-note">Bulan pantauan mengikuti edisi terdahulu. Buka detail untuk melihat dasar dan sumbernya.</p>}
         {sections.map(section => (
           <OpportunityShelf key={section.id} section={section} items={itemsFor(section.id)} today={today}
-            onSelect={(item, button) => { trigger.current = button; setDetail(item); }} />
+            autoAllowed={!detail && !query.trim() && !month} onSelect={openDetail} />
         ))}
         <aside className="opportunity-sources" aria-labelledby="opportunity-sources-title">
-          <h2 id="opportunity-sources-title">Cari di sumber resmi</h2>
+          <h2 id="opportunity-sources-title">Jelajahi sumber</h2>
           <a href="https://feb.unair.ac.id/category/agenda-ormawa/agenda-hima-s1-akuntansi/">Agenda HIMA Akuntansi UNAIR</a>
-          <a href="https://kemahasiswaan.unair.ac.id/tentang-beasiswa/">Beasiswa Kemahasiswaan UNAIR</a>
-          <a href="https://satubeasiswa.kemdiktisaintek.go.id/beasiswa">SatuBeasiswa Kemdiktisaintek</a>
+          <a href="https://kemahasiswaan.unair.ac.id/tentang-beasiswa/">Kemahasiswaan UNAIR</a>
+          <a href="https://satubeasiswa.kemdiktisaintek.go.id/beasiswa">SatuBeasiswa</a>
+          <a href="https://luarkampus.id/">Luarkampus</a>
         </aside>
       </div>
       {detail && <OpportunityDetails item={detail} today={today} onClose={() => {

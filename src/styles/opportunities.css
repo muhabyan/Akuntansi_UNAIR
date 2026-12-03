@@ -35,68 +35,117 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: calc(var(--site-header-h, 60px) + clamp(26px, 3.3vw, 45px)) clamp(24px, 3vw, 38px);
-  border-bottom: 1px solid var(--opp-line);
-  background: linear-gradient(104deg, var(--opp-base) 28%, var(--opp-soft));
+  padding-block: calc(var(--site-header-h, 60px) + clamp(28px, 4.4vw, 57px)) clamp(27px, 4vw, 49px);
+  border-bottom: 1px solid #668070;
+  background: #1d392f;
+  color: #f5f6e8;
 }
 .opportunity-hero::before {
   content: '';
   position: absolute;
-  inset: -90% -16% -62% 40%;
+  inset: -95% -12% -78% 42%;
   z-index: -1;
-  transform: rotate(15deg);
-  background: repeating-radial-gradient(ellipse at 90% 44%, transparent 0 14px, var(--opp-line) 15px 16px);
-  mask-image: linear-gradient(95deg, transparent, #000 95%);
-  opacity: .7;
+  background: repeating-radial-gradient(ellipse at 85% 47%, transparent 0 14px, #aec5ad55 15px 16px);
+  mask-image: linear-gradient(115deg, transparent 15%, #000 87%);
+  transform: rotate(-12deg);
+}
+.opportunity-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(14rem, 25rem);
+  align-items: end;
+  gap: clamp(20px, 5vw, 84px);
 }
 .opportunity-hero h1 {
   margin: 0;
-  font: 400 clamp(3rem, 7vw, 6.6rem)/1 Baskervville, Georgia, serif;
-  letter-spacing: -.056em;
-  text-wrap: balance;
+  font: 400 clamp(3rem, 7.4vw, 6.8rem)/.87 Baskervville, Georgia, serif;
+  letter-spacing: -.069em;
 }
-.opportunity-hero p { max-width: 48ch; margin-top: 13px; color: var(--opp-muted); line-height: 1.55; }
-.opportunity-content { padding-block: 24px 54px; }
+.opportunity-hero p {
+  max-width: 37ch;
+  margin-top: clamp(16px, 3vw, 26px);
+  color: #d6e4d7;
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+  line-height: 1.5;
+}
+.opportunity-feature {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: clamp(13px, 2vw, 25px);
+  border: 1px solid #aabca6;
+  border-top: 4px solid #d5bb77;
+  border-radius: 0 0 7px 7px;
+  color: #1e392d;
+  background: #eff3e4;
+  box-shadow: 9px 9px #122c21;
+  text-align: left;
+  transition: background .24s, transform .24s, box-shadow .24s;
+}
+.opportunity-feature:is(:hover, :focus-visible) { background: #fbf7dc; box-shadow: 5px 5px #122c21; transform: translate(2px, 2px); }
+.opportunity-feature-label { display: inline-flex; align-items: center; gap: 8px; color: #435749; font-size: .87rem; font-weight: 650; }
+.opportunity-feature-title { font: 400 clamp(1.55rem, 2.8vw, 2.45rem)/1.07 Baskervville, Georgia, serif; letter-spacing: -.034em; }
+.opportunity-feature-date { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 9px; border-top: 1px solid #a5b6a1; font-weight: 680; }
+.opportunity-content { padding-block: 27px 53px; }
 .opportunity-filter {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(10.5rem, 14rem) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
   align-items: end;
-  gap: 12px;
-  padding-bottom: 21px;
-  border-bottom: 1px solid var(--opp-line);
+  gap: 13px;
 }
-.opportunity-filter label { display: grid; min-width: 0; gap: 5px; font-size: .875rem; font-weight: 650; }
-.opportunity-search > span + span { display: flex; align-items: center; gap: 9px; padding-inline: 11px; }
+.opportunity-filter label { display: grid; min-width: 0; gap: 6px; color: var(--opp-muted); font-size: .9rem; font-weight: 640; }
+.opportunity-search > span + span { display: flex; align-items: center; gap: 10px; padding-inline: 13px; }
 .opportunity-search > span + span, .opportunity-filter select {
-  min-height: 45px;
+  min-height: 51px;
   min-width: 0;
   border: 1px solid var(--opp-line);
-  border-radius: 6px;
+  border-radius: 7px;
   background: var(--opp-paper);
 }
 .opportunity-search input {
   width: 100%;
   min-width: 0;
-  min-height: 43px;
+  min-height: 49px;
   outline: 0;
   background: transparent;
   color: var(--opp-ink);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 510;
 }
 .opportunity-search input::placeholder { color: var(--opp-muted); }
 .opportunity-search:focus-within > span + span, .opportunity-filter select:focus-visible { outline: 2px solid var(--opp-accent); outline-offset: 2px; }
 .opportunity-search svg { flex: none; color: var(--opp-muted); }
-.opportunity-filter select { padding-inline: 9px; color: var(--opp-ink); }
-.opportunity-result { display: flex; align-items: center; justify-content: end; min-height: 45px; padding-inline: 6px; color: var(--opp-muted); font-size: .89rem; }
-.opportunity-shelf { margin-top: 25px; }
-.opportunity-shelf-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.opportunity-filter select { padding-inline: 12px; color: var(--opp-ink); }
+.opportunity-topics, .opportunity-filter-status > div { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.opportunity-topics { grid-column: 1 / -1; }
+.opportunity-topics button { min-height: 36px; padding-inline: 9px; border-radius: 6px; border: 1px solid var(--opp-line); color: var(--opp-accent); font-size: .86rem; }
+.opportunity-topics button:is(:hover, :focus-visible, [aria-pressed=true]) { background: var(--opp-soft); color: var(--opp-ink); }
+.opportunity-filter-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 15px;
+  padding-block: 14px 9px;
+  margin-top: 14px;
+  border-top: 1px solid var(--opp-line);
+  border-bottom: 1px solid var(--opp-line);
+}
+.opportunity-filter-status button { min-height: 44px; padding-inline: 11px; border-radius: 6px; color: var(--opp-muted); font-weight: 650; font-size: .91rem; }
+.opportunity-filter-status button:is(:hover, :focus-visible) { color: var(--opp-ink); background: var(--opp-soft); }
+.opportunity-filter-status button[aria-pressed=true] { color: var(--opp-inverse); background: var(--opp-accent); }
+.opportunity-result { flex: none; color: var(--opp-muted); font-size: .875rem; }
+.opportunity-watch-note { margin-top: 15px; color: var(--opp-muted); }
+.opportunity-shelf { margin-top: clamp(25px, 4vw, 45px); }
+.opportunity-shelf + .opportunity-shelf { padding-top: 19px; border-top: 1px solid var(--opp-line); }
+.opportunity-shelf-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 12px; margin-bottom: 11px; }
+.opportunity-shelf-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.opportunity-shelf-name > span { color: var(--opp-muted); font-size: .875rem; }
 .opportunity-shelf-heading h2 {
   display: flex;
   gap: 9px;
   align-items: center;
-  font: 400 clamp(1.9rem, 3.7vw, 3.05rem)/1.12 Baskervville, Georgia, serif;
-  letter-spacing: -.045em;
+  font: 400 clamp(2rem, 4.5vw, 3.8rem)/1.02 Baskervville, Georgia, serif;
+  letter-spacing: -.047em;
 }
 .opportunity-shelf-heading h2 svg { color: var(--opp-accent); flex: none; }
 .opportunity-shelf-actions { display: flex; align-items: center; min-height: 44px; gap: 4px; }
@@ -118,7 +167,7 @@
 .opportunity-rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, min(22rem, 31.5%));
+  grid-auto-columns: clamp(17rem, 34%, 25rem);
   gap: 11px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -138,52 +187,70 @@
   flex-direction: column;
   width: 100%;
   height: 100%;
-  min-height: 235px;
-  padding: 13px 15px 9px;
+  min-height: 256px;
+  padding: 16px 16px 10px;
   border: 1px solid var(--opp-line);
-  border-radius: 8px;
+  border-top: 3px solid #b7a477;
+  border-radius: 0 0 7px 7px;
   text-align: left;
   background: var(--opp-paper);
   transition: border-color .2s, background .2s;
 }
-.opportunity-card > button:is(:hover, :focus-visible) { border-color: var(--opp-accent); background: color-mix(in srgb, var(--opp-paper) 70%, var(--opp-soft)); }
-.opportunity-card-top { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-bottom: 13px; }
+[data-kind=beasiswa] .opportunity-card > button { border-top-color: #729980; }
+.opportunity-card > button:is(:hover, :focus-visible) { border-color: var(--opp-accent); background: color-mix(in srgb, var(--opp-paper) 68%, var(--opp-soft)); }
+.opportunity-card-top { display: flex; flex-wrap: wrap; gap: 5px 9px; align-items: center; margin-bottom: 13px; }
 .opportunity-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   padding: 3px 7px;
   background: var(--opp-base);
   border: 1px solid var(--opp-line);
-  border-radius: 5px;
+  border-radius: 4px;
   color: var(--opp-ink);
-  font-size: .75rem;
-  font-weight: 650;
+  font-size: .79rem;
+  font-weight: 670;
 }
 .opportunity-status[data-status="open"] { background: var(--opp-soft); }
-.opportunity-status[data-status="upcoming"] { background: var(--opp-ochre); }
-.opportunity-card-category, .opportunity-card-organizer { color: var(--opp-muted); font-size: .84rem; }
+.opportunity-status[data-status="upcoming"] { border-color: transparent; background: var(--opp-ochre); }
+.opportunity-status[data-status="watch"] { border-style: dashed; }
+.opportunity-card-category, .opportunity-card-organizer { color: var(--opp-muted); font-size: .86rem; }
 .opportunity-card-title {
   color: var(--opp-ink);
-  margin-bottom: 5px;
-  font: 400 clamp(1.45rem, 2.35vw, 2rem)/1.09 Baskervville, Georgia, serif;
-  letter-spacing: -.035em;
+  margin-bottom: 6px;
+  font: 400 clamp(1.5rem, 2.48vw, 2.18rem)/1.06 Baskervville, Georgia, serif;
+  letter-spacing: -.038em;
+  text-wrap: pretty;
 }
-.opportunity-card-audience { color: var(--opp-ink); margin-block: auto 12px; padding-top: 10px; font-size: .89rem; font-weight: 600; }
+.opportunity-card-audience { color: var(--opp-muted); margin-block: auto 12px; padding-top: 12px; font-size: .905rem; }
 .opportunity-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 5px;
   width: 100%;
-  min-height: 39px;
+  min-height: 54px;
+  padding-top: 6px;
   border-top: 1px solid var(--opp-line);
-  color: var(--opp-muted);
-  font-size: .84rem;
+  color: var(--opp-accent);
+  font-size: .94rem;
+  font-weight: 670;
 }
-.opportunity-card-footer time { color: var(--opp-ink); margin-left: .28em; font-weight: 700; }
-.opportunity-card-footer svg { flex: none; transition: transform .24s; }
-.opportunity-card > button:is(:hover, :focus-visible) .opportunity-card-footer svg { transform: translateX(3px); }
+.opportunity-card-date-label { display: block; color: var(--opp-muted); font-size: .76rem; font-weight: 540; }
+.opportunity-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  border: 1px solid var(--opp-line);
+  border-radius: 50%;
+  transition: background .24s, color .24s, transform .24s;
+}
+.opportunity-card > button:is(:hover, :focus-visible) .opportunity-card-arrow {
+  transform: translate(2px, -2px);
+  background: var(--opp-accent);
+  color: var(--opp-inverse);
+}
 .opportunity-empty { padding: 20px; border: 1px dashed var(--opp-line); border-radius: 8px; color: var(--opp-muted); }
 .opportunity-sources { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 32px; padding-top: 17px; border-top: 1px solid var(--opp-line); align-items: baseline; }
 .opportunity-sources h2 { margin-right: 8px; font-weight: 660; }
@@ -239,19 +306,29 @@ body:has(.opportunity-dialog[open]) { overflow: hidden; }
 .opportunity-dialog-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .opportunity-apply { color: var(--opp-inverse); background: var(--opp-accent); }
 
+.opportunity-watch-evidence { margin-top: 16px; padding: 13px; border: 1px dashed var(--opp-line); background: var(--opp-base); }
+.opportunity-watch-evidence p + p { margin-top: 7px; }
 @media (max-width: 760px) {
-  .opportunity-hero h1 { text-wrap: initial; }
-  .opportunity-filter { grid-template-columns: minmax(0, 1fr) auto; }
-  .opportunity-search { grid-column: 1 / -1; }
-  .opportunity-rail { grid-auto-columns: min(84%, 20.5rem); }
+  .opportunity-hero-layout { grid-template-columns: 1fr; row-gap: 18px; }
+  .opportunity-hero h1 { font-size: clamp(2.85rem, 11vw, 5.3rem); }
+  .opportunity-hero { padding-bottom: 23px; }
+  .opportunity-feature { max-width: 26rem; box-shadow: 5px 5px #122c21; }
+  .opportunity-feature-title { font-size: 1.5rem; }
+  .opportunity-feature-label, .opportunity-feature-date { font-size: .86rem; }
+  .opportunity-filter { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .opportunity-filter-status { flex-wrap: wrap; }
+  .opportunity-filter-status button { padding-inline: 9px; }
+  .opportunity-rail { grid-auto-columns: min(82%, 21rem); }
+  .opportunity-shelf-name { flex-direction: column; }
   .opportunity-shelf-heading h2 { gap: 6px; }
   .opportunity-shelf-heading h2 svg { width: 19px; }
   .opportunity-content { padding-bottom: 34px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .opportunity-shelf-heading h2 svg { display: none; }
+  .opportunity-shelf-heading { align-items: center; }
   .opportunity-shelf-actions { gap: 3px; }
-  .opportunity-list-mode { padding-inline: 5px; }
+  .opportunity-list-mode { padding-inline: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .opportunities *, .opportunity-dialog * { transition: none; }
