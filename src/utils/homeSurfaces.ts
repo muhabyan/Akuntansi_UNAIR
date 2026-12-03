@@ -92,22 +92,22 @@ export function paintSurface(c: CanvasRenderingContext2D, w: number, h: number, 
   wash.addColorStop(1, dark ? '#172820' : '#ebe7d4');
   c.fillStyle = wash;
   c.fillRect(0, 0, w, h);
-  const lines = w < 720 ? 30 : 48;
+  const lines = w < 720 ? 19 : 34;
   for (let bank = 0; bank < 2; bank++) {
     const bottom = bank === 1;
     function trace(depth: number) {
-      const phase = .13 * t + bank * 2.7;
-      const breeze = Math.sin(phase) * .035;
-      const drift = mouse.y * (4 + depth * 10);
+      const phase = .18 * t + bank * 2.7;
+      const breeze = Math.sin(phase) * .13;
+      const drift = mouse.y * (3 + depth * 6);
       c.beginPath();
-      for (let i = 0; i <= 68; i++) {
-        const x = i / 68;
+      for (let i = 0; i <= 56; i++) {
+        const x = i / 56;
         const u = x + mouse.x * .011 * (depth + .2);
-        const swell = Math.sin(u * 5.45 + bank * 1.7 + breeze) * (.064 + depth * .027);
-        const fold = Math.sin(u * 8.1 - depth * 2.6 + phase * .38) * .034;
-        const span = .09 + .15 * (.5 + .5 * Math.cos(u * 5.4 + phase * .55));
-        const coast = .1 + swell + fold + depth * span;
-        const y = (bottom ? 1.05 - coast : coast - .096) * h + drift;
+        const swell = Math.sin(u * 5.05 + bank * 1.85 + breeze) * (.049 + depth * .018);
+        const fold = Math.sin(u * 8.4 - depth * 1.6 + phase * .35) * .016;
+        const span = .073 + .095 * (.5 + .5 * Math.cos(u * 5.6 + bank + phase * .45));
+        const coast = .09 + swell + fold + depth * span;
+        const y = (bottom ? 1.04 - coast : coast - .085) * h + drift;
         if (i === 0)
           c.moveTo(0, y);
         else
@@ -120,13 +120,13 @@ export function paintSurface(c: CanvasRenderingContext2D, w: number, h: number, 
     c.lineTo(0, bottom ? h : 0);
     c.closePath();
     c.fillStyle = ink;
-    c.globalAlpha = .10;
+    c.globalAlpha = bottom ? .10 : .06;
     c.fill();
     for (let k = 0; k < lines; k++) {
       trace(k / (lines - 1));
-      c.strokeStyle = k === lines - 4 ? (dark ? '#e0c78e' : '#ab8b50') : ink;
-      c.globalAlpha = (bottom ? .43 : .29) * (.6 + .4 * Math.cos(k * .16));
-      c.lineWidth = k % 8 === 0 ? 1.25 : .76;
+      c.strokeStyle = ink;
+      c.globalAlpha = (bottom ? .36 : .28) * (.48 + .52 * Math.sin(Math.PI * (k + 1) / (lines + 1)));
+      c.lineWidth = k === lines - 1 ? 1.25 : .8;
       c.stroke();
     }
   }
