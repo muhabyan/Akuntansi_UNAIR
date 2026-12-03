@@ -19,24 +19,11 @@
 .ah-seal { margin-bottom:clamp(6px,1.6svh,19px); }
 .ah-entrance[data-opening] { animation:none; }
 .ah-entrance[data-loading] {animation:ah-intro-dismiss 980ms ease both;}
-.ah-seal-piece::before,.ah-seal-piece::after {
-  content:'';position:absolute;inset:0;background:var(--faculty-face) center / 100% 100% no-repeat;
-  clip-path:var(--piece-clip);transform:translateZ(calc(7 * var(--emblem-depth)));
-}
-.ah-seal-piece::after {transform:translateZ(calc(-7 * var(--emblem-depth)));filter:brightness(.69);}
-.ah-entrance[data-opening] .ah-seal-rotation { animation:ah-release-align 210ms ease-out both; }
-.ah-entrance[data-opening] .ah-seal-piece { animation:ah-seal-flight 755ms cubic-bezier(.44,0,.66,.41) var(--piece-delay) both; }
 .ah-opening-note { top:50%; gap:15px; color:var(--ink); animation:ah-loader-in 200ms ease-out both; }
 .ah-opening-note .ah-loader-mark { display:flex; width:42px; height:42px; align-items:center; justify-content:center; gap:3px; }
 .ah-opening-note .ah-loader-mark i { width:7px;height:24px;border-radius:4px;background:var(--ink);animation:ah-ledger-tick 680ms ease-in-out infinite alternate; }
 .ah-opening-note .ah-loader-mark i:nth-child(2) {height:32px;animation-delay:115ms;}
 .ah-opening-note .ah-loader-mark i:nth-child(3) {height:16px;background:var(--amber);animation-delay:230ms;}
-@keyframes ah-release-align { from {transform:var(--release-pose);} to {transform:rotateX(4deg) rotateZ(-3deg);} }
-@keyframes ah-seal-flight {
-  0%,18% {transform:translateZ(0);opacity:1;}
-  38% {opacity:1;}
-  100% {transform:translate3d(var(--piece-x),var(--piece-y),var(--piece-z)) rotateY(var(--piece-yaw)) rotateZ(var(--piece-roll)) scale(1.85);opacity:0;}
-}
 @keyframes ah-intro-dismiss { 0%,91% {opacity:1;} to {opacity:0;} }
 @keyframes ah-loader-in { from {opacity:0;} to {opacity:1;} }
 @keyframes ah-ledger-tick { to {transform:translateY(-4px) scaleY(.65);} }

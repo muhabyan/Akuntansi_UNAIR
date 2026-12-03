@@ -15,11 +15,14 @@ import './components/studio/studio-course.css';
 import type { Course, CourseTabId, ViewId } from './types';
 import HomeEntrance, { shouldShowEntrance } from './components/HomeEntrance';
 import HomeFooter from './components/HomeFooter';
+import { HomeWordmark } from './components/brand/HomeWordmarks';
 import './styles/home-identity.css';
 import './styles/home-reels.css';
 import './styles/home-navigation.css';
 import './styles/akuntansihub-v6.css';
 import './styles/study-workspace.css';
+import './styles/study-navigation.css';
+import './styles/account-access.css';
 import { useHomeAddress } from './hooks/useHomeAddress';
 import AccountPage from './components/AuthModal';
 import PomodoroTimer from './components/PomodoroTimer';
@@ -542,6 +545,10 @@ export default function App() {
   const goToCatalog = () => openHome(true);
 
   const openGuide = () => {
+    if (isGuideView) {
+      window.scrollTo(0, 0);
+      return;
+    }
     pushUrl('/guide');
     setActiveView('guide');
     setSelectedCourse(null);
@@ -687,7 +694,7 @@ export default function App() {
       <UpdateNotifier />
       <ScheduleNotifier />
       {showEntrance && <HomeEntrance onEnter={enterHome} />}
-      <div ref={pageShell} data-account={activeView === 'login' || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
+      <div ref={pageShell} data-account={activeView === 'login' || undefined} data-guide={isGuideView || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
         <OnboardingTour manual />
 
       <PomodoroTimer />
@@ -714,6 +721,7 @@ export default function App() {
         </div>
       </header> : <Navbar
         isHome={isHomeLanding}
+        isGuide={isGuideView}
         corporatePreview={isCorporatePreview}
         onHome={goHome}
         onCatalog={goToCatalog}
@@ -822,7 +830,21 @@ export default function App() {
             <a href="#home-top">Kembali ke atas <ArrowUp size={16} aria-hidden="true" /></a>
           </div>
         </div>
-      </footer> : isHomeLanding ? <HomeFooter onOpenGuide={openGuide} /> : <footer className="app-footer border-t border-line bg-surface px-4 py-9 text-center text-xs md:text-sm text-muted">
+      </footer> : isHomeLanding ? <HomeFooter onOpenGuide={openGuide} /> : (activeView === 'login' || isGuideView) ?
+        <footer className="access-footer">
+          <div className="access-footer-inner">
+            <div>
+              <HomeWordmark />
+              <p>Arsip belajar S1 Akuntansi FEB Universitas Airlangga</p>
+            </div>
+            <nav aria-label="Tautan footer">
+              <button type="button" onClick={goToCatalog}>Katalog <ArrowUpRight size={16} aria-hidden="true" /></button>
+              {isGuideView
+                ? <button type="button" onClick={goHome}>Beranda <ArrowUpRight size={16} aria-hidden="true" /></button>
+                : <button type="button" onClick={openGuide}>Panduan <ArrowUpRight size={16} aria-hidden="true" /></button>}
+            </nav>
+          </div>
+        </footer> : <footer className="app-footer border-t border-line bg-surface px-4 py-9 text-center text-xs md:text-sm text-muted">
         <p>© {new Date().getFullYear()} E-Learning S1 Akuntansi FEB Universitas Airlangga. Arsip pribadi.</p>
         <p className="mt-1">Developed by <span className="font-semibold text-blue-500 dark:text-blue-400">Muhammad Abyan Hafizh</span></p>
         <p className="mt-3 font-bold tracking-widest text-blue-600/80 dark:text-blue-400/80 uppercase text-[10px] md:text-xs">Excellence with Morality</p>

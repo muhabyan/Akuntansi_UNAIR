@@ -188,8 +188,7 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
   from { transform: rotateX(9deg) rotateZ(-4deg) rotateY(-23deg); }
   to { transform: rotateX(9deg) rotateZ(-4deg) rotateY(337deg); }
 }
-.ah-entrance[data-opening] .ah-seal-rotation { animation-play-state: paused; }
-.ah-seal-face, .ah-seal-piece, .ah-seal-piece img {
+.ah-seal-face {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -205,9 +204,6 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
 }
 .ah-seal-face { transform: translateZ(calc(7 * var(--emblem-depth))); }
 .ah-seal-face.ah-seal-back { transform: translateZ(calc(-7 * var(--emblem-depth))); filter: brightness(.78); }
-.ah-seal-piece { transform-style: preserve-3d; }
-.ah-seal-piece > img { clip-path: var(--piece-clip); transform: translateZ(calc(7 * var(--emblem-depth))); }
-.ah-seal-piece > img + img { transform: translateZ(calc(-7 * var(--emblem-depth))); filter: brightness(.72); }
 .ah-surface-canvas {
   position: absolute;
   inset: 0;
@@ -227,9 +223,6 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
 }
 .ah-entrance[data-opening] { animation: ah-entrance-off 1.11s both; pointer-events: none; }
 .ah-entrance[data-opening] :is(.ah-entrance-copy, .ah-entrance-header) { animation: ah-copy-off 290ms var(--ah-ease-out) both; }
-.ah-entrance[data-opening] .ah-seal-piece {
-  animation: ah-fragment 880ms var(--ah-ease-out) var(--piece-delay) both;
-}
 .ah-opening-note {
   position: absolute;
   z-index: 3;
@@ -257,15 +250,7 @@ html:has(.ah-entrance), body:has(.ah-entrance) { overflow: hidden; overscroll-be
 @keyframes ah-copy-off {
   to { opacity: 0; transform: translateY(-8px); }
 }
-@keyframes ah-fragment {
-  0%, 7% { transform: none; opacity: 1; }
-  35% { opacity: 1; }
-  100% {
-    transform: translate3d(var(--piece-x), var(--piece-y), var(--piece-z))
-      rotateY(var(--piece-yaw)) rotateZ(var(--piece-roll)) scale(1.44);
-    opacity: 0;
-  }
-}
+
 @keyframes ah-entrance-off { 0%, 73% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes ah-opening-note { 0%, 43% { opacity: 0; } 58%, 82% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes ah-little-hop {

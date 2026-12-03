@@ -4,6 +4,7 @@ import { StudioWordmark } from './brand/HomeWordmarks';
 import { facultyContours } from './brand/facultyContours';
 import EntranceTitle from './EntranceTitle';
 import SurfaceCanvas from './SurfaceCanvas';
+import SealBurst from './SealBurst';
 
 const facultyLogo = '/aks1-logo.png';
 const sides = facultyContours.flatMap(contour => contour.map(([x, y], index) => {
@@ -17,24 +18,6 @@ const sides = facultyContours.flatMap(contour => contour.map(([x, y], index) => 
     '--edge-light': String(.78 + .22 * Math.cos(angle + .6)),
   };
 }));
-// Adjacent triangles share their vertices, so the assembled pieces cover the original artwork exactly.
-const knots = Array.from({ length: 6 }, (_, row) => Array.from({ length: 7 }, (_, col) => [
-  col * 100 / 6 + (col > 0 && col < 6 ? 3.5 * Math.sin(col * 13 + row * 3) : 0),
-  row * 20 + (row > 0 && row < 5 ? 4.5 * Math.cos(col * 3 + row * 7) : 0),
-]));
-const shards = knots.slice(0, -1).flatMap((line, row) => line.slice(0, -1).flatMap((a, col) => {
-  const b=line[col+1], c=knots[row+1][col+1], d=knots[row+1][col];
-  return [[a,b,c],[a,c,d]].map((points, half) => {
-    const x=(points[0][0]+points[1][0]+points[2][0])/3-50;
-    const y=(points[0][1]+points[1][1]+points[2][1])/3-52;
-    const seed=Math.sin(row*6+col*11+half*2);
-    return {
-      clip: 'polygon('+points.map(p=>p[0]+'% '+p[1]+'%').join(',')+')',
-      x:x*.35+seed*3, y:y*.29+seed*3, yaw:seed*36, roll:x*.4+seed*31,
-      depth:85+(1-Math.abs(seed))*125, delay:Math.round((Math.abs(x)+Math.abs(y))*.85),
-    };
-  });
-}));
 const entranceKey = 'ah:beranda-dibuka-v4';
 
 export function shouldShowEntrance() {
@@ -47,6 +30,8 @@ export function shouldShowEntrance() {
 export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
   const [opening, setOpening] = useState(false);
   const section = useRef<HTMLElement>(null);
+  const logo = useRef<HTMLImageElement>(null);
+  const rotation = useRef<HTMLDivElement>(null);
   const complete = useRef(false);
   const enter = useCallback(() => {
     if (complete.current) return;
@@ -69,23 +54,17 @@ export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
       <div className="ah-entrance-header"><StudioWordmark /></div>
       <div className="ah-entrance-content">
         <div className="ah-seal" data-scene-object>
-          <div className="ah-seal-camera" style={{ '--faculty-face': 'url("'+facultyLogo+'")' } as CSSProperties} role={opening ? undefined : 'img'} aria-label={opening ? undefined : 'Lambang Akuntansi UNAIR'}>
-            <div className="ah-seal-rotation" aria-hidden={opening || undefined}>
-              {opening && shards.map(shard => (
-                <span className="ah-seal-piece" key={shard.clip} style={{
-                  '--piece-clip': shard.clip, '--piece-x': shard.x + 'vw', '--piece-y': shard.y + 'vh',
-                  '--piece-yaw': shard.yaw + 'deg', '--piece-roll': shard.roll + 'deg',
-                  '--piece-z': shard.depth + 'px', '--piece-delay': shard.delay + 'ms',
-                } as CSSProperties} />
-              ))}
+          <div className="ah-seal-camera" role={opening ? undefined : 'img'} aria-label={opening ? undefined : 'Lambang Akuntansi UNAIR'}>
+            <div ref={rotation} className="ah-seal-rotation" aria-hidden={opening || undefined}>
               <div className="ah-seal-solid">
                 {sides.map((side, index) => <span key={index} aria-hidden="true" className="ah-seal-side"
                   style={side as CSSProperties} />)}
-                <img className="ah-seal-face" src={facultyLogo} alt="" draggable={false} />
+                <img ref={logo} className="ah-seal-face" src={facultyLogo} alt="" draggable={false} />
                 <img className="ah-seal-face ah-seal-back" src={facultyLogo} alt="" draggable={false} />
               </div>
             </div>
           </div>
+          {opening && <SealBurst source={logo.current} />}
         </div>
         <div className="ah-entrance-copy">
           <EntranceTitle />
@@ -95,8 +74,8 @@ export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
               if (opening) return;
               if (matchMedia('(prefers-reduced-motion: reduce)').matches) enter();
               else {
-                const mark=section.current?.querySelector<HTMLElement>('.ah-seal-rotation');
-                if(mark) mark.style.setProperty('--release-pose',getComputedStyle(mark).transform);
+                const mark = rotation.current;
+                if (mark) mark.style.setProperty('--release-pose', getComputedStyle(mark).transform);
                 setOpening(true);
               }
             }}>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
 
-import { ArrowLeft, AlertCircle, CheckCircle2, ArrowRight, Eye, EyeOff, CalendarDays, BookOpen } from 'lucide-react';
+import { ArrowLeft, AlertCircle, CheckCircle2, ArrowRight, Eye, EyeOff, CalendarDays, BookOpen, Bookmark } from 'lucide-react';
 
 export default function AccountPage({ onReturn }: { onReturn: () => void }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -43,17 +43,23 @@ export default function AccountPage({ onReturn }: { onReturn: () => void }) {
     <section className="account-page" aria-labelledby="account-title">
       <div className="account-layout">
         <div className="account-intro">
-          <button type="button" className="account-back" onClick={onReturn}><ArrowLeft size={17} /> Kembali</button>
-          <h1 id="account-title" tabIndex={-1}>{isLogin ? 'Masuk' : 'Daftar'}</h1>
-          <p>Kembali ke materi yang terakhir kamu baca dan lihat jadwal belajarmu.</p>
-          <div className="account-paper" aria-hidden="true">
-            <div><BookOpen size={19} /><span>Riwayat bacaan</span></div>
-            <div><CalendarDays size={19} /><span>Jadwal belajar</span></div>
-            <span className="account-fold" />
+          <button type="button" className="account-back" onClick={onReturn}><ArrowLeft size={17} aria-hidden="true" /> Kembali</button>
+          <div className="account-intro-copy">
+            <p>Simpan progres, susun jadwal, dan lanjutkan materi kapan saja.</p>
+            <div className="account-ledger" aria-hidden="true">
+              <div className="account-ledger-sheet">
+                <span className="account-ledger-fold">
+                  <Bookmark strokeWidth={1.6} size={16} />
+                </span>
+                <div><BookOpen size={19} strokeWidth={1.5} /> Riwayat bacaan</div>
+                <div><CalendarDays size={19} strokeWidth={1.5} /> Jadwal belajar</div>
+              </div>
+            </div>
           </div>
         </div>
         <div className="account-form">
-          <div className="account-mode" role="group" aria-label="Jenis akses akun">
+          <h1 id="account-title" tabIndex={-1}>{isLogin ? 'Masuk ke akunmu' : 'Buat akun belajar'}</h1>
+          <div className="account-mode" data-registration={!isLogin || undefined} role="group" aria-label="Jenis akses akun">
             {['Masuk', 'Daftar'].map((mode, index) => <button key={mode} type="button" disabled={loading}
               aria-pressed={isLogin === (index === 0)} onClick={() => {
                 setIsLogin(index === 0); setError(null); setSuccess(null); setPassword(''); setShowPassword(false);
@@ -73,7 +79,7 @@ export default function AccountPage({ onReturn }: { onReturn: () => void }) {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-busy={loading || undefined}>
             <div>
               <label htmlFor="akuntansihub-account-email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Email
@@ -116,10 +122,10 @@ export default function AccountPage({ onReturn }: { onReturn: () => void }) {
             <button
               type="submit"
               disabled={loading}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-70"
+              className="account-submit"
             >
               {loading ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span>Memproses…</span>
               ) : (
                 <>{isLogin ? 'Masuk' : 'Buat akun'} <ArrowRight size={17} aria-hidden="true" /></>
               )}

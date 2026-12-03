@@ -16,6 +16,8 @@ export default function SurfaceCanvas({ surface }: {
     const object = scope.querySelector<HTMLElement>('[data-scene-object]');
     const home = scope.closest('[data-home]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(pointer: fine)');
+    const still = () => scope.hasAttribute('data-opening') || (surface === 'entrance' && !finePointer.matches);
     let width = 0, height = 0, sx = 1, sy = 1, raf = 0, lastPaint = -100, last = 0, t = 0, visible = true, dirty = true;
     let previous: SceneOffset | null = null;
     const cells = new Map<string, Cell>();
@@ -26,7 +28,8 @@ export default function SurfaceCanvas({ surface }: {
       raf = 0;
       if (!el || !ctx || !src || !width || !height)
         return;
-      const animated = !reduced.matches && !home?.hasAttribute('inert');
+      const animated = !reduced.matches && !still() && !home?.hasAttribute('inert');
+      if (scope.hasAttribute('data-opening') && !dirty) return;
       if (last && now - last < 15 && !dirty && animated) {
         queue();
         return;
@@ -38,7 +41,7 @@ export default function SurfaceCanvas({ surface }: {
       const damping = 1 - Math.exp(-9 * dt);
       movement.x += (target.x - movement.x) * damping;
       movement.y += (target.y - movement.y) * damping;
-      if (object)
+      if (object && animated)
         object.style.transform = 'translate(' + movement.x * 13 + 'px,' + movement.y * 9 + 'px)';
       if (dirty || (surface !== 'footer' && now - lastPaint >= 48)) {
         lastPaint = now;
@@ -62,7 +65,7 @@ export default function SurfaceCanvas({ surface }: {
       const w = el.clientWidth, h = el.clientHeight;
       if (!w || !h)
         return;
-      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      const dpr = Math.min(surface === 'entrance' && !finePointer.matches ? 1 : 1.5, window.devicePixelRatio || 1);
       if (w === width && h === height && el.width === Math.round(w * dpr))
         return;
       width = w;
@@ -79,7 +82,7 @@ export default function SurfaceCanvas({ surface }: {
       draw(performance.now());
     }
     function follow(ev: PointerEvent) {
-      if (!el || !visible || reduced.matches || home?.hasAttribute('inert'))
+      if (!el || !visible || reduced.matches || still() || home?.hasAttribute('inert'))
         return;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height)
@@ -118,6 +121,7 @@ export default function SurfaceCanvas({ surface }: {
     scope.addEventListener('pointerleave', leave);
     scope.addEventListener('pointercancel', leave);
     reduced.addEventListener('change', refresh);
+    finePointer.addEventListener('change', refresh);
     document.addEventListener('visibilitychange', activity);
     layout();
     return () => {
@@ -130,6 +134,7 @@ export default function SurfaceCanvas({ surface }: {
       scope.removeEventListener('pointercancel', leave);
       document.removeEventListener('visibilitychange', activity);
       reduced.removeEventListener('change', refresh);
+      finePointer.removeEventListener('change', refresh);
     };
   }, [surface]);
   return <canvas ref={ref} className="ah-surface-canvas" aria-hidden="true"/>;
