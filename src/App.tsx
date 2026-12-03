@@ -47,6 +47,7 @@ const CourseLayout = lazy(() => import('./components/course/CourseLayout'));
 const AkbiManagementReportsView = lazy(() => import('./components/AkbiManagementReportsView'));
 const Akm1FinancialReportsView = lazy(() => import('./components/Akm1FinancialReportsView'));
 const GuideView = lazy(() => import('./components/GuideView'));
+const OpportunitiesView = lazy(() => import('./components/OpportunitiesView'));
 
 const UNIVERSAL_COURSES = [
   // Semester 1 & 2
@@ -81,8 +82,9 @@ function resolveCourseFromPath(pathname: string): CourseRouteResolution {
   }
 }
 
-function getRouteState(pathname: string): { course: Course | null; notFound: boolean; isLogin?: boolean; isGuide?: boolean; semesterId?: string } {
+function getRouteState(pathname: string): { course: Course | null; notFound: boolean; isLogin?: boolean; isGuide?: boolean; isOpportunities?: boolean; semesterId?: string } {
   if (/^\/login\/?$/.test(pathname)) return { course: null, notFound: false, isLogin: true };
+  if (/^\/peluang\/?$/.test(pathname)) return { course: null, notFound: false, isOpportunities: true };
   if (pathname === '/guide') return { course: null, notFound: false, isGuide: true };
   if (pathname === '/' || pathname === '') return { course: null, notFound: false };
   if (pathname.startsWith('/semester/')) {
@@ -167,7 +169,7 @@ export default function App() {
   }, []);
   const [initialRoute] = useState(() => getRouteState(window.location.pathname));
   const [editionRequested] = useState(getInitialEdition);
-  const [activeView, setActiveView] = useState<ViewId>(initialRoute.isLogin ? 'login' : initialRoute.isGuide ? 'guide' : (initialRoute.semesterId ?? window.history.state?.fromSemester ?? 'home') as ViewId);
+  const [activeView, setActiveView] = useState<ViewId>(initialRoute.isLogin ? 'login' : initialRoute.isGuide ? 'guide' : initialRoute.isOpportunities ? 'opportunities' : (initialRoute.semesterId ?? window.history.state?.fromSemester ?? 'home') as ViewId);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(initialRoute.course);
   const [catalogArrival, setCatalogArrival] = useState<string | null>(null);
   const [routeNotFound, setRouteNotFound] = useState(initialRoute.notFound);
@@ -488,6 +490,8 @@ export default function App() {
         setActiveView('login');
       } else if (routeState.isGuide) {
         setActiveView('guide');
+      } else if (routeState.isOpportunities) {
+        setActiveView('opportunities');
       } else if (routeState.semesterId) {
         setActiveView(routeState.semesterId as ViewId);
       } else if (routeState.course && event.state?.fromSemester) {
@@ -544,19 +548,20 @@ export default function App() {
   const goHome = () => openHome(false);
   const goToCatalog = () => openHome(true);
 
-  const openGuide = () => {
-    if (isGuideView) {
-      window.scrollTo(0, 0);
-      return;
+  const openDirectory = (view: 'guide' | 'opportunities') => {
+    if (activeView !== view) {
+      pushUrl(view === 'guide' ? '/guide' : '/peluang');
+      setActiveView(view);
+      setSelectedCourse(null);
+      setRouteNotFound(false);
+      setReadingTm(null);
+      setSelectedReportId(null);
+      requestAnimationFrame(() => document.getElementById('main-content')?.focus({ preventScroll: true }));
     }
-    pushUrl('/guide');
-    setActiveView('guide');
-    setSelectedCourse(null);
-    setRouteNotFound(false);
-    setReadingTm(null);
-    setSelectedReportId(null);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
+  const openGuide = () => openDirectory('guide');
+  const openOpportunities = () => openDirectory('opportunities');
 
   const openCourse = (course: Course, tab: CourseTabId = 'tm1-7') => {
     const fromSemester = SEMESTERS.some((semester) => semester.id === activeView) ? activeView : null;
@@ -670,6 +675,7 @@ export default function App() {
   const isCorporatePreview = import.meta.env.DEV && isHomeLanding && new URLSearchParams(window.location.search).get('arah') === 'corporate';
   const isStudioCourse = selectedCourse !== null && isStudioCourseContext(window.location.search);
   const isGuideView = activeView === 'guide';
+  const isOpportunitiesView = activeView === 'opportunities';
   const showEntrance = entrancePending && isHomeLanding && !isCorporatePreview;
 
   useHomeAddress(isHomeLanding && !showEntrance && !isCorporatePreview);
@@ -694,7 +700,7 @@ export default function App() {
       <UpdateNotifier />
       <ScheduleNotifier />
       {showEntrance && <HomeEntrance onEnter={enterHome} />}
-      <div ref={pageShell} data-account={activeView === 'login' || undefined} data-guide={isGuideView || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
+      <div ref={pageShell} data-account={activeView === 'login' || undefined} data-guide={isGuideView || undefined} data-opportunities={isOpportunitiesView || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
         <OnboardingTour manual />
 
       <PomodoroTimer />
@@ -722,6 +728,7 @@ export default function App() {
       </header> : <Navbar
         isHome={isHomeLanding}
         isGuide={isGuideView}
+        isOpportunities={isOpportunitiesView}
         corporatePreview={isCorporatePreview}
         onHome={goHome}
         onCatalog={goToCatalog}
@@ -731,6 +738,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         onSelectReport={openReport}
         onSelectGuide={openGuide}
+        onSelectOpportunities={openOpportunities}
         isQuietThemeControl={true}
       />}
 
@@ -744,7 +752,7 @@ export default function App() {
             setCatalogArrival(null);
           }
         }}
-        className={`${isHomeLanding || isGuideView || activeView === 'login' ? 'pt-0' : activeSemester && selectedCourse === null && !routeNotFound ? 'pt-24 md:pt-[var(--page-top)]' : 'pt-[10.25rem] md:pt-[var(--page-top)]'} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-20`}
+        className={`${isHomeLanding || isGuideView || isOpportunitiesView || activeView === 'login' ? 'pt-0' : activeSemester && selectedCourse === null && !routeNotFound ? 'pt-24 md:pt-[var(--page-top)]' : 'pt-[10.25rem] md:pt-[var(--page-top)]'} pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-20`}
       >
         {studyRoute && !isStudioCourse && (
           <nav className="study-path" aria-label="Lokasi di katalog">
@@ -767,6 +775,8 @@ export default function App() {
               <AccountPage onReturn={() => window.history.state?.accountEntry ? window.history.back() : goHome()} />
             ) : activeView === 'guide' ? (
               <GuideView onHome={goHome} />
+            ) : isOpportunitiesView ? (
+              <OpportunitiesView />
             ) : activeView === 'akbi-management-report' ? (
               <AkbiManagementReportsView reportId={selectedReportId} onBack={goHome} />
             ) : activeView === 'akm1-financial-report' ? (
@@ -830,7 +840,7 @@ export default function App() {
             <a href="#home-top">Kembali ke atas <ArrowUp size={16} aria-hidden="true" /></a>
           </div>
         </div>
-      </footer> : isHomeLanding ? <HomeFooter onOpenGuide={openGuide} /> : (activeView === 'login' || isGuideView) ?
+      </footer> : isHomeLanding ? <HomeFooter onOpenGuide={openGuide} /> : (activeView === 'login' || isGuideView || isOpportunitiesView) ?
         <footer className="access-footer">
           <div className="access-footer-inner">
             <div>

@@ -1,4 +1,4 @@
-[data-account], [data-guide] {
+[data-account], [data-guide], [data-opportunities] {
   --access-paper: #eff1e9;
   --access-panel: #fbfcf7;
   --access-ink: #202e25;
@@ -8,7 +8,7 @@
   --access-soft: #e2ebdc;
   --access-inverse: #f8faee;
 }
-.dark :is([data-account], [data-guide]) {
+.dark :is([data-account], [data-guide], [data-opportunities]) {
   --access-paper: #17221d;
   --access-panel: #202e27;
   --access-ink: #edf3e8;

@@ -7,7 +7,7 @@
 // - keeps subtle scroll progress without blocking pointer events.
 // =============================================================
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEventHandler } from 'react';
-import { Menu, UserCircle2, X, Download, ArrowDownRight, ArrowLeft, Search, ChevronDown, ArrowUpRight, House, LibraryBig } from 'lucide-react';
+import { Menu, UserCircle2, X, Download, ArrowDownRight, ArrowLeft, Search, ChevronDown, ArrowUpRight, House, LibraryBig, Compass } from 'lucide-react';
 
 import { HomeWordmark } from './brand/HomeWordmarks';
 import { MegaMenu, QuizMegaMenu, LaporanMegaMenu } from './MegaMenu';
@@ -27,6 +27,7 @@ const menuLabels = { materi: 'Materi & Soal', quiz: 'Kuis', laporan: 'Laporan', 
 interface NavbarProps {
   isHome?: boolean;
   isGuide?: boolean;
+  isOpportunities?: boolean;
   corporatePreview?: boolean;
   onHome: () => void;
   onCatalog?: () => void;
@@ -36,6 +37,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onSelectReport: (reportId: string) => void;
   onSelectGuide?: () => void;
+  onSelectOpportunities?: () => void;
   isQuietThemeControl?: boolean;
 }
 
@@ -78,7 +80,7 @@ function NavBtn({
   );
 }
 
-export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, isHome = false, isGuide = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
+export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, onSelectOpportunities, isHome = false, isGuide = false, isOpportunities = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<NavMenu>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -370,6 +372,9 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
 
 
 
+              {onSelectOpportunities && !corporatePreview && (
+                <NavBtn label="Peluang" isActive={isOpportunities} onClick={() => { closeMenus(); onSelectOpportunities(); }} />
+              )}
               {onSelectGuide && (
                 <div className="relative">
                   <NavBtn
@@ -459,7 +464,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
         </div>
 
         {!corporatePreview && (
-          <div className="ah-phone-bar" aria-label="Akses cepat">
+          <div className="ah-phone-bar" data-opportunities-link={Boolean(onSelectOpportunities) || undefined} aria-label="Akses cepat">
             <button type="button" onClick={handleHome} aria-current={isHome ? 'page' : undefined}>
               <span className="ah-phone-icon"><House size={21} aria-hidden="true" /></span> Beranda
             </button>
@@ -470,6 +475,11 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
               : <button type="button" onClick={handleCatalog}>
                 <span className="ah-phone-icon"><LibraryBig size={21} aria-hidden="true" /></span> Katalog
               </button>}
+            {onSelectOpportunities && (
+              <button type="button" aria-current={isOpportunities ? 'page' : undefined} onClick={() => { closeMenus(); onSelectOpportunities(); }}>
+                <span className="ah-phone-icon"><Compass size={21} aria-hidden="true" /></span> Peluang
+              </button>
+            )}
             <button ref={mobileSearchTrigger} type="button" onClick={() => openMobilePanel(true)}
               aria-expanded={mobileOpen && mobileSearch} aria-controls={mobileOpen && mobileSearch ? 'navbar-mobile-panel' : undefined}>
               <span className="ah-phone-icon"><Search size={21} aria-hidden="true" /></span> Cari
