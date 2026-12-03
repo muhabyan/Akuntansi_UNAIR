@@ -60,7 +60,7 @@ nav[data-study-nav] .ah-nav-account {
   border-radius: 999px;
   padding-inline: 15px;
 }
-nav[data-study-nav] :is(.ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger) {
+nav[data-study-nav] .corporate-island-content :is(.ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger) {
   width: 44px;
   height: 44px;
   color: var(--nav-ink);
@@ -91,7 +91,8 @@ nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ux-v2-theme-tog
   background: var(--nav-wash);
 }
 @media (hover: hover) and (pointer: fine) {
-  nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger):hover {
+  nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link):hover,
+  nav[data-study-nav] .corporate-island-content :is(.ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger):hover {
     background: var(--nav-wash);
   }
   nav[data-study-nav] .ah-nav-account:hover {
@@ -176,7 +177,7 @@ nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ux-v2-theme-tog
   }
 
   nav[data-study-nav] .ah-menu-shade { inset: 0; background: #15271f66; backdrop-filter: none; }
-  nav[data-study-nav] :is(.ah-nav-index, .ah-nav-mega) {
+  nav[data-study-nav] .nav-menu-container :is(.ah-nav-index, .ah-nav-mega) {
     position: fixed;
     bottom: calc(var(--phone-height) + max(var(--phone-gap), var(--phone-keyboard, 0px)) + 8px);
     right: max(10px, env(safe-area-inset-right));
@@ -229,6 +230,10 @@ nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ux-v2-theme-tog
     background: var(--nav-paper);
     border-color: var(--nav-line);
     margin: 0;
+  }
+  nav[data-study-nav] .ah-nav-index #tour-search-mobile .mobile-search-shell:focus-within {
+    border-color: var(--nav-accent);
+    box-shadow: none;
   }
   nav[data-study-nav] .ah-nav-index #tour-search-mobile :is(input, svg) { color: var(--nav-ink); }
   nav[data-study-nav] .ah-nav-index #tour-search-mobile input { font-size: 1rem; }
