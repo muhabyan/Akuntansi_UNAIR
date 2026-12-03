@@ -1,13 +1,13 @@
 import { ArrowDown, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
-  findOpportunities, formatOpportunityDate, opportunities, opportunityDate, opportunityMonthLabel, opportunityStatus, todayInJakarta,
+  findOpportunities, formatOpportunityDate, lastOpportunityCheck, opportunities, opportunityDate, opportunityMonthLabel, opportunityStatus, todayInJakarta,
   type OpportunityRecord, type OpportunityKind, type OpportunityStatus,
 } from '../data/opportunities';
 import '../styles/opportunities.css';
 
 const statusLabel: Record<OpportunityStatus, string> = {
-  open: 'Pendaftaran buka', upcoming: 'Sudah terjadwal', watch: 'Pantauan', closed: 'Arsip',
+  open: 'Pendaftaran buka', upcoming: 'Sudah terjadwal', review: 'Perlu konfirmasi', watch: 'Pantauan', closed: 'Arsip',
 };
 const sections = [
   { id: 'lomba', title: 'Lomba' },
@@ -272,12 +272,16 @@ function OpportunityDetails({ item, today, viaPointer, onClose }: { item: Opport
           </dd></div>
           <div><dt>{item.kind === 'lomba' ? 'Hadiah' : 'Manfaat'}</dt><dd>{item.benefit ?? 'Cek pengumuman penyelenggara'}</dd></div>
         </dl>}
+        {'registration' in item && item.eligibilityPending && <section>
+          <h3>Kelayakan S1 Akuntansi UNAIR</h3>
+          <p>{item.eligibilityPending}</p>
+        </section>}
         <h3>{status === 'watch' ? 'Syarat edisi rujukan' : 'Syarat peserta'}</h3>
         <ul>{item.requirements.map(text => <li key={text}>{text}</li>)}</ul>
         <h3>{item.kind === 'lomba' ? 'Yang dikerjakan' : 'Berkas yang disiapkan'}</h3>
         <ul>{item.preparation.map(text => <li key={text}>{text}</li>)}</ul>
         {'registration' in item && item.timeline && <>
-          <h3>Jadwal setelah pendaftaran</h3>
+          <h3>Jadwal kegiatan</h3>
           <dl className="opportunity-timeline">
             {item.timeline.map(stage => (
               <div key={stage.label}><dt>{stage.label}</dt><dd>
@@ -332,7 +336,7 @@ export default function OpportunitiesView() {
   };
   const atlas: { label: string; value: StatusFilter }[] = [
     { label: 'Semua', value: 'all' }, { label: 'Sedang buka', value: 'open' },
-    { label: 'Terjadwal', value: 'upcoming' }, { label: 'Pantauan', value: 'watch' }, { label: 'Arsip', value: 'closed' },
+    { label: 'Terjadwal', value: 'upcoming' }, { label: 'Perlu konfirmasi', value: 'review' }, { label: 'Pantauan', value: 'watch' }, { label: 'Arsip', value: 'closed' },
   ];
   const topics = ['Akuntansi', 'Business case', 'Mahasiswa aktif', 'UNAIR'];
 
@@ -405,6 +409,7 @@ export default function OpportunitiesView() {
         ))}
         <aside className="opportunity-sources" aria-labelledby="opportunity-sources-title">
           <h2 id="opportunity-sources-title">Jelajahi sumber</h2>
+          {lastOpportunityCheck && <p className="opportunity-last-check">Verifikasi terbaru <DateLabel day={lastOpportunityCheck} /></p>}
           <a href="https://feb.unair.ac.id/category/agenda-ormawa/agenda-hima-s1-akuntansi/">Agenda HIMA Akuntansi UNAIR</a>
           <a href="https://kemahasiswaan.unair.ac.id/tentang-beasiswa/">Kemahasiswaan UNAIR</a>
           <a href="https://satubeasiswa.kemdiktisaintek.go.id/beasiswa">SatuBeasiswa</a>

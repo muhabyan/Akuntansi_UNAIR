@@ -4,13 +4,92 @@ export interface SceneOffset {
 }
 export type Surface = 'entrance' | 'hero' | 'footer';
 export const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+
+function paintEntrance(c: CanvasRenderingContext2D, w: number, h: number, t: number, dark: boolean, mouse: SceneOffset) {
+  const light = c.createLinearGradient(0, 0, w, h);
+  light.addColorStop(0, dark ? '#263f33' : '#e5ede1');
+  light.addColorStop(.5, dark ? '#1b2b23' : '#faf8ef');
+  light.addColorStop(1, dark ? '#17261f' : '#ece9d9');
+  c.fillStyle = light;
+  c.fillRect(0, 0, w, h);
+
+  const compact = w < 640;
+  const count = compact ? 23 : 43;
+  for (const lower of [false, true]) {
+    const phase = t * .47 + (lower ? 2.25 : 0);
+    const swell = Math.sin(phase) * .017;
+    const turn = Math.cos(phase * .72) * .021;
+    const ink = lower ? (dark ? '#9ac2aa' : '#4a806a') : (dark ? '#a5b7a0' : '#668a75');
+    const origin = lower ? .018 : -.025;
+    const y = (value: number) => (lower ? 1 - value - origin : value + origin) * h + mouse.y * (compact ? 4 : 10);
+    const x = (value: number) => (value + mouse.x * (lower ? .012 : -.012)) * w;
+    function trace(depth: number) {
+      const opening = depth * (compact ? .14 : .13);
+      c.beginPath();
+      c.moveTo(x(-.055), y(.11 + .5 * opening - swell));
+      c.bezierCurveTo(x(.133), y(.20 + opening + turn), x(.226), y(.12 + .9 * opening + swell), x(.366), y(.067 + .65 * opening));
+      c.bezierCurveTo(x(.549), y(.002 + .25 * opening - turn), x(.738), y(-.018 + 1.45 * opening + swell), x(.878), y(.058 + 1.08 * opening - swell));
+      c.bezierCurveTo(x(.928), y(.085 + opening), x(.99), y(.11 + .65 * opening + turn), x(1.055), y(.142 + .45 * opening));
+    }
+
+    trace(1);
+    c.lineTo(w * 1.08, lower ? h : 0);
+    c.lineTo(-w * .08, lower ? h : 0);
+    c.closePath();
+    c.fillStyle = ink;
+    c.globalAlpha = dark ? .085 : .105;
+    c.fill();
+    c.strokeStyle = ink;
+    for (let i = 0; i < count; i++) {
+      const depth = i / (count - 1);
+      trace(depth);
+      c.globalAlpha = (lower ? .33 : .25) * (.57 + depth * .43);
+      c.lineWidth = i === count - 1 || i % 11 === 0 ? 1.25 : .73;
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+}
+
 /** Two banks of engraved lines bend and open like a ribbon of guilloché. */
+function paintFooter(c: CanvasRenderingContext2D, w: number, h: number, dark: boolean) {
+  const wash = c.createLinearGradient(0, h * .80, w, h * .15);
+  wash.addColorStop(0, dark ? '#11251d' : '#1a382d');
+  wash.addColorStop(.58, dark ? '#1a372a' : '#214637');
+  wash.addColorStop(1, dark ? '#153025' : '#1c3d30');
+  c.fillStyle = wash;
+  c.fillRect(0, 0, w, h);
+
+  const ink = c.createLinearGradient(0, h, w, 0);
+  ink.addColorStop(0, '#9ec4a430');
+  ink.addColorStop(.47, '#b0c9ac17');
+  ink.addColorStop(1, '#a6c9ad48');
+  const lines = w < 560 ? 18 : 32;
+  c.strokeStyle = ink;
+  for (let i = 0; i < lines; i++) {
+    const depth = i / (lines - 1);
+    c.beginPath();
+    c.moveTo(-w * .07, h * (.92 + depth * .29));
+    c.bezierCurveTo(w * .28, h * (.78 + depth * .31), w * .50, h * (.56 + depth * .40), w * .64, h * (.28 + depth * .32));
+    c.bezierCurveTo(w * .81, h * (-.19 + depth * .32), w * .94, h * (-.11 + depth * .28), w * 1.06, h * (-.05 + depth * .36));
+    c.lineWidth = i % 8 === 0 ? 1.25 : .76;
+    c.stroke();
+  }
+}
+
 export function paintSurface(c: CanvasRenderingContext2D, w: number, h: number, t: number, kind: Surface, dark: boolean, mouse: SceneOffset) {
-  const footer = kind === 'footer';
+  if (kind === 'entrance') {
+    paintEntrance(c, w, h, t, dark, mouse);
+    return;
+  }
+  if (kind === 'footer') {
+    paintFooter(c, w, h, dark);
+    return;
+  }
   const wash = c.createLinearGradient(0, 0, w, h);
-  wash.addColorStop(0, footer ? '#1b3d31' : dark ? '#1b3028' : '#e4ede0');
-  wash.addColorStop(.47, footer ? '#244c3c' : dark ? '#21392f' : '#faf9ef');
-  wash.addColorStop(1, footer ? '#203f32' : dark ? '#172820' : '#ebe7d4');
+  wash.addColorStop(0, dark ? '#1b3028' : '#e4ede0');
+  wash.addColorStop(.47, dark ? '#21392f' : '#faf9ef');
+  wash.addColorStop(1, dark ? '#172820' : '#ebe7d4');
   c.fillStyle = wash;
   c.fillRect(0, 0, w, h);
   const lines = w < 720 ? 30 : 48;
@@ -35,18 +114,18 @@ export function paintSurface(c: CanvasRenderingContext2D, w: number, h: number, 
           c.lineTo(x * w, y);
       }
     }
-    const ink = footer ? '#90bba0' : dark ? '#9ab49c' : bottom ? '#316d5c' : '#648774';
+    const ink = dark ? '#9ab49c' : bottom ? '#316d5c' : '#648774';
     trace(1);
     c.lineTo(w, bottom ? h : 0);
     c.lineTo(0, bottom ? h : 0);
     c.closePath();
     c.fillStyle = ink;
-    c.globalAlpha = footer ? .015 : .10;
+    c.globalAlpha = .10;
     c.fill();
     for (let k = 0; k < lines; k++) {
       trace(k / (lines - 1));
-      c.strokeStyle = k === lines - 4 && !footer ? (dark ? '#e0c78e' : '#ab8b50') : ink;
-      c.globalAlpha = (footer ? .08 : bottom ? .43 : .29) * (.6 + .4 * Math.cos(k * .16));
+      c.strokeStyle = k === lines - 4 ? (dark ? '#e0c78e' : '#ab8b50') : ink;
+      c.globalAlpha = (bottom ? .43 : .29) * (.6 + .4 * Math.cos(k * .16));
       c.lineWidth = k % 8 === 0 ? 1.25 : .76;
       c.stroke();
     }

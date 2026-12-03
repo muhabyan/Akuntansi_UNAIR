@@ -2,24 +2,22 @@ import type { Opportunity, WatchedOpportunity } from './opportunities';
 
 const checked = '2026-12-03';
 const stanford = 'https://law.stanford.edu/stanford-law-policy-review-slpr/2026-2027-undergraduate-essay-contest/';
-const nus = 'https://www.nus.edu.sg/oam/scholarships/scholarships-for-freshmen-singapore-permanent-residents/asean-undergraduate-scholarship';
-const ntu = 'https://www.ntu.edu.sg/admissions/undergraduate/scholarships/scholarship-opportunities/detail/asean-undergraduate-scholarship';
 
 export const recentOpportunities: Opportunity[] = [
   {
     id: 'ichec-itb-2027', kind: 'lomba', title: 'IChEC ITB Business Case 2027',
     organization: 'HIMATEK ITB dan Program Studi Teknik Kimia ITB',
-    category: 'Business case', participants: 'Tim 2–3 mahasiswa S1 atau diploma, semua jurusan',
+    category: 'Business case', participants: 'Tim mahasiswa dari semua prodi',
     description: 'Pecahkan kasus bisnis di industri pengolahan air. Solusi dinilai dari kelayakan pasar, risiko, dan keberlanjutan.',
-    requirements: ['Mahasiswa aktif. Semua jurusan dapat berpartisipasi.'],
+    requirements: ['FAQ penyelenggara menerima peserta Business Case dari semua prodi, termasuk Akuntansi. Dosen pendamping tidak diwajibkan.', 'Cek jumlah anggota dan ketentuan asal kampus di booklet sebelum membayar.'],
     preparation: ['Analisis kasus dari Gapura Liqua Solutions dan siapkan proposal.', 'Siapkan presentasi jika terpilih sebagai finalis.'],
-    registration: { opens: '2026-09-14', closes: '2026-12-18', wave: 'Pendaftaran gelombang normal' },
+    registration: { opens: '2026-09-14', closes: '2026-12-18', wave: 'Gelombang normal sampai 18 Desember', url: 'https://ichecitb.id/competitions/business-case' },
     timeline: [{ label: 'Batas proposal', start: '2026-12-22' }, { label: 'Final', start: '2027-01-30' }],
     fee: 'Rp150.000 pada gelombang normal',
     benefit: 'Total hadiah Rp14,4 juta menurut ringkasan panduan.',
     source: 'https://ichecitb.id/competitions/business-case',
-    furtherReading: { label: 'Ringkasan panduan', url: 'https://planbe.id/kegiatan/business-case-competition-ichec-itb-2027/' },
-    checked,
+    furtherReading: { label: 'FAQ penyelenggara tentang peserta', url: 'https://ichecitb.id/' },
+    checked: '2026-12-04',
   },
   {
     id: 'unmute-2027', kind: 'lomba', title: 'UNMUTE 2027',
@@ -35,10 +33,11 @@ export const recentOpportunities: Opportunity[] = [
     furtherReading: { label: 'Panduan penyelenggara', url: 'https://bit.ly/UnmuteTOR27' }, checked,
   },
   {
+    eligibilityPending: 'Portal meminta keanggotaan GDGoC IPB. Kelayakan tim dari UNAIR dan jumlah anggota tiap cabang belum terkonfirmasi.',
     id: 'tech-league-ipb-2027', kind: 'lomba', title: 'Tech League GDGoC IPB',
     organization: 'Google Developer Groups on Campus IPB',
     category: 'Business plan, UI/UX, software', participants: 'Tim mahasiswa · cek ketentuan tiap cabang',
-    description: 'Kompetisi nasional tiga cabang. Mahasiswa akuntansi bisa mengambil jalur Business Plan atau membentuk tim lintas bidang.',
+    description: 'Kompetisi nasional tiga cabang. Pilihan cabangnya mencakup Business Plan, UI/UX, dan pengembangan perangkat lunak.',
     requirements: ['Buat akun anggota GDGoC IPB sesuai arahan panitia. Cek batas tim sebelum mendaftar.'],
     preparation: ['Siapkan karya dan poster. Bila lolos final, siapkan pitch deck dan presentasi daring.'],
     registration: { opens: '2026-12-07', closes: '2027-01-06', url: 'https://league.gdgocipb.com/' },
@@ -81,45 +80,11 @@ export const recentOpportunities: Opportunity[] = [
     organization: 'Microsoft',
     category: 'Startup teknologi · data dan AI', participants: 'Tim startup · cek syarat trek dan kelayakan anggota',
     description: 'Kompetisi startup teknologi. Relevan untuk tim yang membangun produk seperti otomasi pembukuan, alat audit, atau layanan keuangan berbasis data.',
-    requirements: ['Peserta dan startup wajib memenuhi aturan resmi edisi 2027, termasuk persyaratan teknologi Microsoft dan Azure.'],
+    requirements: ['Startup wajib berbadan hukum, berdiri pada atau setelah 2 November 2024, dan belum meraih pendanaan Seri C atau lebih lanjut. Maksimal empat anggota resmi berusia minimal 18 tahun. Pemenang Imagine Cup terdahulu tidak bisa ikut.', 'Tim wajib memenuhi ketentuan penggunaan dan pengeluaran Azure yang dijelaskan Microsoft sebelum mengirim aplikasi.'],
     preparation: ['Buat akun startup yang terverifikasi dan pilih trek kompetisi.', 'Siapkan materi aplikasi produk dan informasi penggunaan Azure sesuai portal.'],
     registration: { opens: '2026-11-02', closes: '2027-03-01', closesAt: '2027-03-01T12:59:00+07:00', wave: 'Batas aplikasi · 1 Maret 12.59 WIB' },
     benefit: 'Seleksi menuju Imagine Cup Championship. Periksa hadiah dan manfaat per trek di aturan resmi.',
     source: 'https://imaginecup.microsoft.com/en-US/Support/FAQ', checked,
-  },
-  {
-    id: 'nus-asean-2027', kind: 'beasiswa', title: 'ASEAN Undergraduate Scholarship · NUS',
-    organization: 'National University of Singapore',
-    category: 'Kuliah S1 di Singapura', participants: 'Khusus pendaftar baru S1',
-    description: 'Beasiswa untuk calon mahasiswa berprestasi dari negara ASEAN, termasuk Indonesia. NUS mempertimbangkan kandidat melalui aplikasi penerimaan S1.',
-    requirements: ['Warga negara ASEAN selain Singapura.', 'Prestasi sekolah, rekam kegiatan, dan potensi kepemimpinan yang kuat.', 'Mendaftar untuk program S1 penuh waktu.'],
-    preparation: ['Ajukan aplikasi S1 sesuai kualifikasi internasional yang kamu gunakan.'],
-    registration: { opens: '2026-12-16', closes: '2027-02-17', wave: 'Penerimaan S1 · kualifikasi internasional non-IB' },
-    benefit: 'Biaya kuliah setelah subsidi MOE Tuition Grant, tunjangan hidup, komputer, dan akomodasi. Cek kewajiban penerima.',
-    source: nus, furtherReading: { label: 'Jadwal penerimaan resmi', url: 'https://www.nus.edu.sg/oam/admissions/important-dates' }, checked,
-  },
-  {
-    id: 'ntu-asean-2027', kind: 'beasiswa', title: 'ASEAN Undergraduate Scholarship · NTU',
-    organization: 'Nanyang Technological University',
-    category: 'Kuliah S1 di Singapura', participants: 'Calon mahasiswa baru S1 · kualifikasi Ijazah SMA',
-    description: 'Beasiswa sarjana untuk pelamar ASEAN. Tanggal mengikuti jalur penerimaan NTU untuk Ijazah SMA Indonesia.',
-    requirements: ['Penuhi kualifikasi akademik dan ketentuan beasiswa untuk pelamar ASEAN.'],
-    preparation: ['Siapkan dokumen sekolah dan aplikasi penerimaan, lalu lengkapi formulir beasiswa sesuai arahan NTU.'],
-    registration: { opens: '2026-10-15', closes: '2027-01-20', wave: 'Penerimaan S1 · Ijazah SMA Indonesia' },
-    benefit: 'Bantuan biaya kuliah setelah subsidi dan tunjangan sesuai ketentuan beasiswa.',
-    source: ntu, furtherReading: { label: 'Jadwal penerimaan resmi', url: 'https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements' }, checked,
-  },
-  {
-    id: 'ukdw-2027', kind: 'beasiswa', title: 'UKDW Scholarship 2027',
-    organization: 'Universitas Kristen Duta Wacana',
-    category: 'Beasiswa kampus', participants: 'Calon mahasiswa baru UKDW',
-    description: 'Beasiswa penuh bagi calon mahasiswa berprestasi. Pendaftaran edisi ini sudah tutup, dengan seleksi lanjutan pada Desember.',
-    requirements: ['Calon mahasiswa UKDW mengikuti seleksi penyelenggara.'],
-    preparation: ['Cek ketentuan program dan pengumuman tiap tahap di kanal penerimaan UKDW.'],
-    registration: { opens: '2026-08-01', closes: '2026-10-26' },
-    timeline: [{ label: 'Tes luring dan wawancara', start: '2026-12-16', end: '2026-12-17' }, { label: 'Pengumuman penerima', start: '2026-12-18' }],
-    benefit: 'Beasiswa penuh delapan semester sesuai ketentuan.',
-    source: 'https://nyoba.ukdw.ac.id/ukdw-scholarship-2027/', checked,
   },
 ];
 

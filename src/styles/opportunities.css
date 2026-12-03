@@ -283,6 +283,7 @@
 .opportunity-filter-status button[aria-pressed=true] { color: var(--opp-action-ink); background: var(--opp-action); }
 .opportunity-result { padding-inline: 7px; color: var(--opp-muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
 .opportunity-watch-note { margin-top: 13px; color: var(--opp-muted); }
+.opportunity-last-check { color: var(--opp-muted); font-size: .85rem; }
 
 .opportunity-shelf {
   margin-top: clamp(25px, 4.3vw, 58px);
@@ -508,7 +509,7 @@ body:has(.opportunity-dialog[open]) { overflow: hidden; }
   .opportunity-feature { padding: 11px 10px 11px 13px; border-radius: 17px; }
   .opportunity-topics { display: grid; grid-template-columns: repeat(4, max-content); gap: 0 2px; }
   .opportunity-topics button { padding-inline: 4px; font-size: .75rem; }
-  .opportunity-filter-status > div { display: grid; grid-template-columns: repeat(5, max-content); max-width: 100%; gap: 0; }
+  .opportunity-filter-status > div { display: flex; flex-wrap: wrap; max-width: 100%; gap: 3px; }
   .opportunity-filter-status button { min-width: 0; padding-inline: 7px; font-size: .72rem; white-space: nowrap; }
   .opportunity-shelf-name { flex-direction: column; align-items: start; }
   .opportunity-list-mode { padding-inline: 8px; }

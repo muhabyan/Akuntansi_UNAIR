@@ -17,7 +17,7 @@ export default function SurfaceCanvas({ surface }: {
     const home = scope.closest('[data-home]');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(pointer: fine)');
-    const still = () => scope.hasAttribute('data-opening') || (surface === 'entrance' && !finePointer.matches);
+    const still = () => scope.hasAttribute('data-opening') || scope.hasAttribute('data-motion-paused');
     let width = 0, height = 0, sx = 1, sy = 1, raf = 0, lastPaint = -100, last = 0, t = 0, visible = true, dirty = true;
     let previous: SceneOffset | null = null;
     const cells = new Map<string, Cell>();
@@ -30,7 +30,9 @@ export default function SurfaceCanvas({ surface }: {
         return;
       const animated = !reduced.matches && !still() && !home?.hasAttribute('inert');
       if (scope.hasAttribute('data-opening') && !dirty) return;
-      if (last && now - last < 15 && !dirty && animated) {
+      const entranceOnTouch = surface === 'entrance' && !finePointer.matches;
+      const frameInterval = entranceOnTouch ? 31 : 15;
+      if (last && now - last < frameInterval && !dirty && animated) {
         queue();
         return;
       }
@@ -41,19 +43,23 @@ export default function SurfaceCanvas({ surface }: {
       const damping = 1 - Math.exp(-9 * dt);
       movement.x += (target.x - movement.x) * damping;
       movement.y += (target.y - movement.y) * damping;
-      if (object && animated)
+      if (object && animated && finePointer.matches)
         object.style.transform = 'translate(' + movement.x * 13 + 'px,' + movement.y * 9 + 'px)';
-      if (dirty || (surface !== 'footer' && now - lastPaint >= 48)) {
+      const paintInterval = surface === 'entrance' ? (entranceOnTouch ? 31 : 24) : 48;
+      const repaint = dirty || (animated && surface !== 'footer' && now - lastPaint >= paintInterval);
+      if (repaint) {
         lastPaint = now;
         paintSurface(src, width, height, t, surface, document.documentElement.classList.contains('dark'), movement);
         dirty = false;
       }
       // Copy at device resolution; even fractional CSS sizes cover the entire backing store.
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(plate, 0, 0);
-      ctx.setTransform(sx, 0, 0, sy, 0, 0);
-      if (cells.size)
-        renderFracture(ctx, plate, sx, sy, cells, dt);
+      if (repaint || cells.size) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(plate, 0, 0);
+        ctx.setTransform(sx, 0, 0, sy, 0, 0);
+        if (cells.size)
+          renderFracture(ctx, plate, sx, sy, cells, dt);
+      }
       if (animated && (surface !== 'footer' || cells.size))
         queue();
       else
@@ -82,7 +88,8 @@ export default function SurfaceCanvas({ surface }: {
       draw(performance.now());
     }
     function follow(ev: PointerEvent) {
-      if (!el || !visible || reduced.matches || still() || home?.hasAttribute('inert'))
+      if (!el || !visible || !finePointer.matches || ev.pointerType === 'touch' ||
+          reduced.matches || still() || home?.hasAttribute('inert'))
         return;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height)
@@ -100,7 +107,12 @@ export default function SurfaceCanvas({ surface }: {
       queue();
     }
     function leave() { previous = null; target.x = target.y = 0; }
-    function refresh() { dirty = true; last = 0; cells.clear(); leave(); queue(); }
+    function refresh() {
+      dirty = true; last = 0; cells.clear(); leave();
+      movement.x = movement.y = 0;
+      if (object && (reduced.matches || still())) object.style.removeProperty('transform');
+      queue();
+    }
     function activity() { if (document.hidden || !visible) {
       cancelAnimationFrame(raf);
       raf = 0;
@@ -115,6 +127,8 @@ export default function SurfaceCanvas({ surface }: {
     view.observe(el);
     const theme = new MutationObserver(refresh);
     theme.observe(document.documentElement, { attributeFilter: ['class'] });
+    if (surface === 'entrance')
+      theme.observe(scope, { attributeFilter: ['data-motion-paused'] });
     if (home)
       theme.observe(home, { attributeFilter: ['inert'] });
     scope.addEventListener('pointermove', follow, { passive: true });

@@ -23,6 +23,7 @@ import '../styles/navbar-search.css';
 
 type NavMenu = 'materi' | 'quiz' | 'laporan' | 'tools' | null;
 const menuLabels = { materi: 'Materi & Soal', quiz: 'Kuis', laporan: 'Laporan', tools: 'Alat belajar' };
+const studySections = ['materi', 'quiz', 'laporan'] as const;
 
 interface NavbarProps {
   isHome?: boolean;
@@ -119,7 +120,9 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
   }, [corporatePreview]);
 
   useLayoutEffect(() => {
-    if (activeMenu) megaPanel.current?.focus({ preventScroll: true });
+    if (activeMenu && !megaPanel.current?.contains(document.activeElement)) {
+      megaPanel.current?.focus({ preventScroll: true });
+    }
   }, [activeMenu]);
 
   useLayoutEffect(() => {
@@ -292,7 +295,8 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
     setNotificationsOpen(false);
     setCompactSearchOpen(false);
     menuTrigger.current = trigger;
-    setActiveMenu(activeMenu === menu ? null : menu);
+    const toggleDesktopGroup = !corporatePreview && !mobileOpen && activeMenu !== null;
+    setActiveMenu(activeMenu === menu || toggleDesktopGroup ? null : menu);
   };
 
   const openMobilePanel = (search: boolean) => {
@@ -333,8 +337,10 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
       <div className="nav-menu-container mx-auto w-full max-w-[90rem] px-3 sm:px-5 lg:px-6 xl:px-8">
         <div ref={islandRow} className="corporate-island-row flex items-center justify-between gap-3">
           <div className="ah-nav-identity">
-            <button onClick={handleHome} className="corporate-island-brand group flex min-h-11 min-w-0 shrink cursor-pointer items-center gap-1.5 text-left md:shrink-0 md:gap-3" type="button">
-              {corporatePreview ? <span className="archive-wordmark">AkuntansiHub</span> : <HomeWordmark />}
+            <button onClick={handleHome} className="corporate-island-brand group flex min-h-11 min-w-0 shrink cursor-pointer items-center gap-1.5 text-left md:shrink-0 md:gap-3" type="button" aria-label="AkuntansiHub, beranda">
+              {corporatePreview ? <span className="archive-wordmark">AkuntansiHub</span>
+                : isHome ? <img src="/brand/akuntansihub-icon.svg" className="ah-nav-mark" width={32} height={32} alt="" />
+                  : <HomeWordmark decorative />}
             </button>
           </div>
 
@@ -344,30 +350,30 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
 
               <div className="relative" id="tour-materi">
                 <NavBtn
-                  label="Materi & Soal"
-                  isActive={activeMenu === 'materi'}
+                  label={corporatePreview ? 'Materi & Soal' : 'Belajar'}
+                  isActive={corporatePreview ? activeMenu === 'materi' : activeMenu !== null && !mobileOpen}
                   controls={megaPanelId}
                   onClick={event => toggleMenu('materi', event.currentTarget)}
                 />
               </div>
 
-              <div className="relative">
+              {corporatePreview && <div className="relative">
                 <NavBtn
                   label="Kuis"
                   isActive={activeMenu === 'quiz'}
                   controls={megaPanelId}
                   onClick={event => toggleMenu('quiz', event.currentTarget)}
                 />
-              </div>
+              </div>}
 
-              <div className="relative">
+              {corporatePreview && <div className="relative">
                 <NavBtn
                   label="Laporan"
                   isActive={activeMenu === 'laporan'}
                   controls={megaPanelId}
                   onClick={event => toggleMenu('laporan', event.currentTarget)}
                 />
-              </div>
+              </div>}
 
 
 
@@ -385,14 +391,14 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
               )}
             </div>
 
-            <div className="navbar-search-desktop relative hidden min-w-0 w-auto shrink lg:block xl:w-[clamp(14rem,20vw,19rem)]" id="tour-search">
-              <div className="hidden xl:block"><SearchBar {...searchProps} /></div>
+            <div className={`navbar-search-desktop relative hidden min-w-0 w-auto shrink lg:block ${corporatePreview ? 'xl:w-[clamp(14rem,20vw,19rem)]' : ''}`} id="tour-search">
+              {corporatePreview && <div className="hidden xl:block"><SearchBar {...searchProps} /></div>}
               {(!corporatePreview || isHome) && (
                 <>
                   <button
                     ref={compactSearchTrigger}
                     type="button"
-                    className="navbar-compact-search-trigger hidden h-11 w-11 items-center justify-center rounded-full hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:inline-flex xl:hidden"
+                    className={`navbar-compact-search-trigger hidden h-11 w-11 items-center justify-center rounded-full hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:inline-flex ${corporatePreview ? 'xl:hidden' : 'ah-nav-search-button'}`}
                     aria-label="Cari mata kuliah atau materi"
                     aria-expanded={compactSearchOpen}
                     aria-controls={compactSearchOpen ? 'navbar-compact-search' : undefined}
@@ -403,9 +409,10 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                     }}
                   >
                     <Search size={18} aria-hidden="true" />
+                    {!corporatePreview && <span>Cari materi</span>}
                   </button>
                   {compactSearchOpen && (
-                    <div ref={compactSearchPanel} id="navbar-compact-search" className="navbar-compact-search-panel absolute right-0 top-full z-50 mt-2 w-[22rem] rounded-xl border border-line bg-surface p-2 shadow-md xl:hidden">
+                    <div ref={compactSearchPanel} id="navbar-compact-search" className={`navbar-compact-search-panel absolute right-0 top-full z-50 mt-2 w-[22rem] rounded-xl border border-line bg-surface p-2 shadow-md ${corporatePreview ? 'xl:hidden' : ''}`}>
                       <SearchBar {...searchProps} />
                     </div>
                   )}
@@ -479,11 +486,11 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                 <span className="ah-phone-icon"><Compass size={21} aria-hidden="true" /></span> Peluang
               </button>
             )}
-            <button ref={mobileSearchTrigger} type="button" onClick={() => openMobilePanel(true)}
+            <button ref={mobileSearchTrigger} id="tour-cari-mobile" type="button" onClick={() => openMobilePanel(true)}
               aria-expanded={mobileOpen && mobileSearch} aria-controls={mobileOpen && mobileSearch ? 'navbar-mobile-panel' : undefined}>
               <span className="ah-phone-icon"><Search size={21} aria-hidden="true" /></span> Cari
             </button>
-            <button ref={mobileTrigger} type="button" onClick={() => openMobilePanel(false)}
+            <button ref={mobileTrigger} id="tour-menu-mobile" type="button" onClick={() => openMobilePanel(false)}
               aria-expanded={mobileOpen && !mobileSearch} aria-controls={mobileOpen && !mobileSearch ? activeMenu ? megaPanelId : 'navbar-mobile-panel' : undefined}>
               <span className="ah-phone-icon">{mobileOpen && !mobileSearch ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}</span> Menu
             </button>
@@ -540,9 +547,23 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
             id={megaPanelId}
               data-study-menu={!corporatePreview ? activeMenu : undefined}
             role="region"
-            aria-label={menuLabels[activeMenu]}
+            aria-label={corporatePreview || mobileOpen ? menuLabels[activeMenu] : 'Belajar'}
             tabIndex={-1}
           >
+            {!corporatePreview && !mobileOpen && (
+              <section className="ah-nav-study-sections" aria-label="Bagian belajar">
+                {studySections.map(section => (
+                  <button
+                    key={section}
+                    type="button"
+                    aria-pressed={activeMenu === section}
+                    onClick={() => setActiveMenu(section)}
+                  >
+                    {menuLabels[section]}
+                  </button>
+                ))}
+              </section>
+            )}
             {mobileOpen && (
               <button type="button" className="corporate-island-back flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-elevated" onClick={backToMobileMenu}>
                 <ArrowLeft size={17} aria-hidden="true" /> Menu utama

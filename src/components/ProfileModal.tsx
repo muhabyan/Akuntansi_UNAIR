@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import type { User } from '@supabase/supabase-js';
 import { X, UserCircle2, LogOut, Save, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -23,7 +25,19 @@ interface ProfileModalProps {
 
 export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
   const { user, signOut } = useAuth();
-  
+  if (!isOpen || !user) return null;
+  return createPortal(<ProfileDialog key={user.id} user={user} signOut={signOut} onClose={onClose} />, document.body);
+}
+
+function ProfileDialog({ user, signOut, onClose }: { user: User; signOut: () => Promise<void>; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
   // Get initial nickname from user_metadata, fallback to email prefix
   const initialNickname = user?.user_metadata?.nickname || user?.email?.split('@')[0] || '';
   
@@ -31,8 +45,6 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
-
-  if (!isOpen || !user) return null;
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,27 +93,31 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
       setErrorMsg('Gagal menyimpan profil: ' + error.message);
     } else {
       setSuccessMsg('Profil berhasil diperbarui!');
-      setTimeout(() => {
-        onClose();
-        window.location.reload(); // Reload to refresh navbar
-      }, 1000);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div 
-        className="absolute inset-0 bg-gray-950/65"
-        onClick={onClose}
-      />
-      <div className="relative w-full max-w-sm overflow-hidden rounded-xl border border-line bg-surface shadow-md animate-in fade-in duration-200">
+    <dialog
+      className="profile-dialog rounded-2xl border border-line bg-surface text-ink shadow-xl"
+      ref={dialog}
+      aria-labelledby="profile-dialog-title"
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      onClick={event => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.target === event.currentTarget &&
+          (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom)) onClose();
+      }}
+    >
         
         <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
-          <h2 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+          <h2 id="profile-dialog-title" className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
             <UserCircle2 size={20} className="text-blue-600 dark:text-blue-400" />
             Pengaturan Profil
           </h2>
           <button 
+            type="button"
+            aria-label="Tutup pengaturan profil"
             onClick={onClose}
             className="text-gray-400 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white p-1 rounded-full transition"
           >
@@ -117,11 +133,13 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
 
           <form onSubmit={handleSave} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label htmlFor="profile-nickname" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Nickname Tampilan
               </label>
               <input
+                id="profile-nickname"
                 type="text"
+                maxLength={20}
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
                 placeholder="Masukkan nickname..."
@@ -134,14 +152,14 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
             </div>
 
             {errorMsg && (
-              <div className="p-2.5 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg text-xs flex items-center gap-2 border border-red-200 dark:border-red-800/50">
+              <div role="alert" className="p-2.5 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg text-xs flex items-center gap-2 border border-red-200 dark:border-red-800/50">
                 <AlertCircle size={14} className="shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
             
             {successMsg && (
-              <div className="p-2.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-xs font-medium border border-emerald-200 dark:border-emerald-800/50">
+              <div role="status" className="p-2.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg text-xs font-medium border border-emerald-200 dark:border-emerald-800/50">
                 {successMsg}
               </div>
             )}
@@ -166,7 +184,6 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
             Keluar dari Aplikasi
           </button>
         </div>
-      </div>
-    </div>
+    </dialog>
   );
 }

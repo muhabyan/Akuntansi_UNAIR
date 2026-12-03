@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { StudioWordmark } from './brand/HomeWordmarks';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { HomeWordmark, StudioWordmark } from './brand/HomeWordmarks';
 import { facultyContours } from './brand/facultyContours';
 import EntranceTitle from './EntranceTitle';
 import SurfaceCanvas from './SurfaceCanvas';
@@ -19,6 +19,7 @@ const sides = facultyContours.flatMap(contour => contour.map(([x, y], index) => 
   };
 }));
 const entranceKey = 'ah:beranda-dibuka-v4';
+const reducedMotion = '(prefers-reduced-motion: reduce)';
 
 export function shouldShowEntrance() {
   if (window.location.pathname !== '/' || window.location.hash) return false;
@@ -29,7 +30,10 @@ export function shouldShowEntrance() {
 
 export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
   const [opening, setOpening] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(() => matchMedia(reducedMotion).matches);
   const section = useRef<HTMLElement>(null);
+  const veil = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLImageElement>(null);
   const rotation = useRef<HTMLDivElement>(null);
   const complete = useRef(false);
@@ -40,18 +44,29 @@ export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
     onEnter();
   }, [onEnter]);
 
-  useEffect(() => { section.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    section.current?.focus({ preventScroll: true });
+    const preference = matchMedia(reducedMotion);
+    const sync = () => setReduced(preference.matches);
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
   useEffect(() => {
     if (!opening) return;
-    const fallback = window.setTimeout(enter, 1120);
+    if (reduced) { enter(); return; }
+    const fallback = window.setTimeout(enter, 1010);
     return () => clearTimeout(fallback);
-  }, [enter, opening]);
+  }, [enter, opening, reduced]);
 
   return (
-    <section ref={section} tabIndex={-1} className="ah-entrance" data-opening={opening || undefined} onAnimationEnd={event => { if (event.target === section.current && event.animationName === 'entrance-open') enter(); }}
+    <section ref={section} tabIndex={-1} className="ah-entrance" data-opening={opening || undefined}
+      data-motion-paused={paused || reduced || undefined}
       aria-labelledby="ah-entrance-title" onKeyDown={event => { if (event.key === 'Escape') enter(); }}>
-      <SurfaceCanvas surface="entrance" />
-      <div className="ah-entrance-header"><StudioWordmark /></div>
+      <div ref={veil} className="ah-entrance-veil" aria-hidden="true"
+        onAnimationEnd={event => { if (event.target === veil.current && event.animationName === 'entrance-rift') enter(); }}>
+        <SurfaceCanvas surface="entrance" />
+      </div>
+      <div className="ah-entrance-header"><HomeWordmark /><StudioWordmark /></div>
       <div className="ah-entrance-content">
         <div className="ah-seal" data-scene-object>
           <div className="ah-seal-camera" role={opening ? undefined : 'img'} aria-label={opening ? undefined : 'Lambang Akuntansi UNAIR'}>
@@ -67,12 +82,11 @@ export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
           {opening && <SealBurst source={logo.current} />}
         </div>
         <div className="ah-entrance-copy">
-          <EntranceTitle />
-          
+          <EntranceTitle paused={paused || reduced || opening} />
           <button type="button" className="ah-enter-button" aria-disabled={opening || undefined}
-            onClick={() => {
+            onClick={event => {
               if (opening) return;
-              if (matchMedia('(prefers-reduced-motion: reduce)').matches) enter();
+              if (paused || reduced || event.detail === 0) enter();
               else {
                 const mark = rotation.current;
                 if (mark) mark.style.setProperty('--release-pose', getComputedStyle(mark).transform);
@@ -87,7 +101,11 @@ export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {
           </button>
         </div>
       </div>
-
+      {!reduced && <button type="button" className="ah-motion-toggle" aria-disabled={opening || undefined}
+        aria-label={paused ? 'Lanjutkan animasi' : 'Jeda animasi'}
+        onClick={() => { if (!opening) setPaused(value => !value); }}>
+        {paused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
+      </button>}
     </section>
   );
 }

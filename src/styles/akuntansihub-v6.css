@@ -1,6 +1,5 @@
 .fragment-render {position:relative;display:inline-block;white-space:nowrap;vertical-align:top}
 .fragment-original {display:block}
-.ah-entrance-copy h1 > .fragment-render {width:max-content;max-width:100%;margin-inline:auto;text-align:center}
 .fragment-render > canvas {position:absolute;inset:-42px;width:calc(100% + 84px);height:calc(100% + 84px);pointer-events:none;visibility:hidden}
 .fragment-render[data-scattering] > canvas {visibility:visible}
 .fragment-render[data-scattering] .fragment-original {opacity:0}
@@ -10,40 +9,61 @@
 .ah-hero-resume {display:inline-flex;align-items:center;gap:7px;margin-top:6px;min-height:44px;color:var(--ink);font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:5px}
 .ah-hero-resume:hover {color:var(--accent)}
 .ah-seal-solid {position:absolute;inset:0;transform-style:preserve-3d}
-.ah-entrance[data-opening] {animation:entrance-open 1000ms cubic-bezier(.57,.06,.26,1) both}
+.ah-entrance[data-opening] {pointer-events:none}
+.ah-entrance[data-opening] .ah-entrance-veil {animation:entrance-rift 920ms cubic-bezier(.35,.05,.32,1) both}
 .ah-entrance[data-opening] .ah-seal-rotation {animation:seal-align 155ms ease-out both}
 .ah-entrance[data-opening] .ah-seal-solid {animation:seal-hand-off 155ms steps(1,end) both}
 .ah-seal-burst {position:absolute;inset:-108% -112%;width:324%;height:316%;pointer-events:none}
-.ah-entrance[data-opening] :is(.ah-entrance-copy,.ah-entrance-header) {animation:entrance-copy-leave 500ms ease both}
-@keyframes entrance-open {
-  0%,50% {clip-path:inset(0);opacity:1}
-  100% {clip-path:inset(0 0 100% 0 round 0 0 24px 24px);opacity:.82}
+.ah-entrance[data-opening] :is(.ah-entrance-copy,.ah-entrance-header,.ah-motion-toggle) {animation:entrance-copy-leave 320ms var(--ah-ease-out) 105ms both}
+/* The outer path is fixed. The reversed inner path opens a hole through the painted canvas. */
+@keyframes entrance-rift {
+  0%, 24% {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 44%, 12% 42%, 27% 49%, 36% 45%, 47% 49%, 58% 41%, 69% 43%, 84% 36%, 100% 43%,
+      100% 43%, 84% 36%, 69% 43%, 58% 41%, 47% 49%, 36% 45%, 27% 49%, 12% 42%, 0 44%, 0 0);
+  }
+  46% {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 43%, 12% 39%, 27% 40%, 36% 33%, 47% 34%, 58% 29%, 69% 32%, 84% 30%, 100% 42%,
+      100% 44%, 84% 47%, 69% 53%, 58% 57%, 47% 64%, 36% 60%, 27% 60%, 12% 48%, 0 45%, 0 0);
+  }
+  72% {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 21%, 12% 14%, 27% 18%, 36% 10%, 47% 12%, 58% 5%, 69% 9%, 84% 6%, 100% 19%,
+      100% 69%, 84% 72%, 69% 81%, 58% 86%, 47% 93%, 36% 92%, 27% 88%, 12% 76%, 0 68%, 0 0);
+  }
+  100% {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 -3%, 12% -5%, 27% -4%, 36% -7%, 47% -9%, 58% -9%, 69% -7%, 84% -8%, 100% -3%,
+      100% 103%, 84% 105%, 69% 110%, 58% 112%, 47% 118%, 36% 115%, 27% 110%, 12% 105%, 0 103%, 0 0);
+  }
+}
+@supports not (clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%)) {
+  @keyframes entrance-rift { 0%, 24% { opacity: 1; } 100% { opacity: 0; } }
 }
 @keyframes seal-align {from {transform:var(--release-pose)} to {transform:none}}
 @keyframes seal-hand-off {to {opacity:0}}
-@keyframes entrance-copy-leave {to {transform:translateY(-18px);opacity:0}}
+@keyframes entrance-copy-leave {to {transform:translateY(10px);opacity:0}}
 @media(prefers-reduced-motion:no-preference) {
   .fragment-render[data-reveal] > .fragment-original {animation:entrance-title-appear .68s cubic-bezier(.22,.7,.25,1)}
   @keyframes entrance-title-appear {from{clip-path:inset(0 100% 0 -3%)} to{clip-path:inset(-5% -5% -6% -5%)}}
 }
 
 .ah-entrance .ah-enter-button {
-  position:relative;isolation:isolate;overflow:hidden;gap:18px;padding:5px 5px 5px 20px;
-  border:1px solid #5a806b;background:#244738;color:#f7f9ed;transition:color .3s,border-color .3s,box-shadow .3s,scale .25s;
-}
-.ah-enter-button::before {
-  content:'';position:absolute;z-index:-1;right:5px;width:40px;height:40px;border-radius:50%;background:#dce8ce;
-  transform:scale(0);transition:transform .52s cubic-bezier(.19,1,.22,1);
+  gap:18px;padding:5px 5px 5px 20px;
+  border:1px solid #5a806b;background:#244738;color:#f7f9ed;
+  transition:background-color 180ms ease,transform 140ms var(--ah-ease-out);
 }
 .ah-enter-arrow {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#ffffff19}
-.ah-entrance .ah-enter-arrow svg {grid-area:1/1;width:20px;height:20px;padding:0;transition:transform .4s cubic-bezier(.19,1,.22,1)}
-.ah-enter-arrow svg + svg {transform:translate(-31px,31px)}
-.ah-entrance .ah-enter-button:is(:hover,:focus-visible) {color:#17392e;border-color:#aec5a8;box-shadow:0 4px 24px #31554235}
-.ah-enter-button:is(:hover,:focus-visible)::before {transform:scale(8)}
-.ah-entrance .ah-enter-button:is(:hover,:focus-visible) svg:first-child {transform:translate(31px,-31px)}
-.ah-entrance .ah-enter-button:is(:hover,:focus-visible) svg + svg {transform:none}
+.ah-entrance .ah-enter-arrow svg {grid-area:1/1;width:20px;height:20px;transition:transform 235ms var(--ah-ease-out)}
+.ah-enter-arrow svg + svg {transform:translate(-29px,29px)}
+@media (hover:hover) and (pointer:fine) {
+  .ah-entrance .ah-enter-button:hover {background:#315846}
+  .ah-entrance .ah-enter-button:hover svg:first-child {transform:translate(29px,-29px)}
+  .ah-entrance .ah-enter-button:hover svg + svg {transform:none}
+}
 @media(prefers-reduced-motion:reduce) {
-  .ah-entrance .ah-enter-button,.ah-enter-button::before,.ah-entrance .ah-enter-arrow svg {transition:none}
+  .ah-entrance .ah-enter-button,.ah-entrance .ah-enter-arrow svg {transition:none}
 }
 
 html {scrollbar-gutter:stable;scrollbar-width:auto;scrollbar-color:#7a9686 #edf2eb}
@@ -126,5 +146,4 @@ button[aria-expanded=true] > .ah-nav-chevron {transform:rotate(180deg);opacity:1
 }
 @media(max-width:767px){.ah-tool-rail {right:12px;bottom:max(14px,env(safe-area-inset-bottom))}}
 
-@media(max-width:380px) {.ah-entrance-copy h1{font-size:clamp(2rem,10vw,2.55rem)}}
 @media(prefers-reduced-motion:reduce){.ah-menu-shade,[data-study-menu] > div{animation:none}}

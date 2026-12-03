@@ -9,8 +9,9 @@ export default function OnboardingTour({ manual = false }: { manual?: boolean })
     const hasSeenTour = localStorage.getItem('aks1_has_seen_tour');
     
     const startTour = () => {
-        const onHome = Boolean(document.querySelector('[data-home]'));
-        const narrow = window.matchMedia('(max-width: 1023px)').matches;
+        const narrow = window.matchMedia('(width < 64rem)').matches;
+        const compact = narrow && Boolean(document.querySelector('#tour-menu-mobile'));
+        const mobileToggle = compact ? '#tour-menu-mobile' : '.stage9-mobile-toggle';
         const tour = driver({
           showProgress: true,
           nextBtnText: 'Selanjutnya ➔',
@@ -28,25 +29,25 @@ export default function OnboardingTour({ manual = false }: { manual?: boolean })
               }
             },
             {
-              element: narrow ? '.stage9-mobile-toggle' : onHome || window.matchMedia('(min-width: 1280px)').matches ? '#tour-search' : '.nav-menu-container .mt-2 .mobile-search-shell',
+              element: compact ? '#tour-cari-mobile' : narrow ? mobileToggle : '#tour-search',
               popover: {
                 title: 'Pencarian Cepat 🔍',
                 description: 'Cari mata kuliah yang Anda butuhkan (contoh: PJK201 atau Perpajakan) dan langsung lompat ke materinya.',
-                side: 'bottom',
+                side: narrow ? 'top' : 'bottom',
                 align: 'center'
               }
             },
             {
-              element: narrow ? '.stage9-mobile-toggle' : '#tour-materi',
+              element: narrow ? mobileToggle : '#tour-materi',
               popover: {
                 title: 'Materi & Soal 📚',
                 description: 'Akses semua ringkasan materi, flashcard interaktif, dan bank soal latihan per mata kuliah di menu ini.',
-                side: 'bottom',
+                side: narrow ? 'top' : 'bottom',
                 align: 'start'
               }
             },
             {
-              element: '.study-utility-dock',
+              element: compact ? mobileToggle : '.study-utility-dock',
               popover: {
                 title: 'Pomodoro Timer ⏱️',
                 description: 'Gunakan fitur ini untuk menjaga fokus belajar Anda (25 menit fokus, 5 menit istirahat). Timer akan tetap berjalan meski Anda berpindah halaman.',

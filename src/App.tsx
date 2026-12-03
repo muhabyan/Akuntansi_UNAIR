@@ -675,6 +675,7 @@ export default function App() {
   const isCorporatePreview = import.meta.env.DEV && isHomeLanding && new URLSearchParams(window.location.search).get('arah') === 'corporate';
   const isStudioCourse = selectedCourse !== null && isStudioCourseContext(window.location.search);
   const isGuideView = activeView === 'guide';
+  const isAccountView = activeView === 'login';
   const isOpportunitiesView = activeView === 'opportunities';
   const showEntrance = entrancePending && isHomeLanding && !isCorporatePreview;
 
@@ -703,17 +704,19 @@ export default function App() {
       <div ref={pageShell} data-account={activeView === 'login' || undefined} data-guide={isGuideView || undefined} data-opportunities={isOpportunitiesView || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
         <OnboardingTour manual />
 
+      {!isAccountView && <>
       <PomodoroTimer />
       <AITutorFloating />
       <LiveChatFloating />
       <FeedbackFloating currentCourse={selectedCourse} currentTm={readingTm} />
       <StudyUtilityDock />
       <UtilityEscapeHandler />
+      </>}
       <AICommandHandler />
       <a className="ux-v2-skip-link" href="#main-content">
         Lewati ke konten utama
       </a>
-      {isStudioCourse ? <header className="aps-reader-top">
+      {isAccountView ? null : isStudioCourse ? <header className="aps-reader-top">
         <div className="aps-reader-top-inner">
           <a className="aps-reader-lockup" href="/?arah=studio">
             <span aria-hidden="true">A/H</span><strong>AkuntansiHub</strong>
@@ -844,8 +847,9 @@ export default function App() {
         <footer className="access-footer">
           <div className="access-footer-inner">
             <div>
-              <HomeWordmark />
-              <p>Arsip belajar S1 Akuntansi FEB Universitas Airlangga</p>
+              {isAccountView
+                ? <p>© {new Date().getFullYear()} AkuntansiHub</p>
+                : <><HomeWordmark /><p>Arsip belajar S1 Akuntansi FEB Universitas Airlangga</p></>}
             </div>
             <nav aria-label="Tautan footer">
               <button type="button" onClick={goToCatalog}>Katalog <ArrowUpRight size={16} aria-hidden="true" /></button>
@@ -859,7 +863,7 @@ export default function App() {
         <p className="mt-1">Developed by <span className="font-semibold text-blue-500 dark:text-blue-400">Muhammad Abyan Hafizh</span></p>
         <p className="mt-3 font-bold tracking-widest text-blue-600/80 dark:text-blue-400/80 uppercase text-[10px] md:text-xs">Excellence with Morality</p>
       </footer>}
-      <PWAPrompt />
+      {!isAccountView && <PWAPrompt />}
     </div>
     </NotificationProvider>
   );

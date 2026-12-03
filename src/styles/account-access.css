@@ -19,23 +19,33 @@
   --access-inverse: #172e23;
 }
 
-.account-page {
-  padding: calc(var(--site-header-h, 64px) + clamp(18px, 4vw, 52px)) max(20px, 5vw) clamp(24px, 5vw, 62px);
-  background: var(--access-paper);
-  color: var(--access-ink);
-}
 [data-account] > main, [data-guide] > main { padding-bottom: 0; }
+[data-account].font-sans {
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, Arial, sans-serif;
+}
+[data-account] > main { flex: 1; }
+.account-page {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 72px);
+  padding: max(20px, 4vh) max(15px, 5vw);
+  color: var(--access-ink);
+  background: var(--access-paper);
+}
 .account-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: stretch;
-  max-width: 67rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  gap: 8px;
+  width: min(100%, 67rem);
+  min-height: clamp(33rem, 76svh, 41rem);
   margin-inline: auto;
-  min-height: min(36rem, 78svh);
-  border: 1px solid var(--access-line);
-  border-radius: 14px;
+  padding: 8px;
   overflow: hidden;
+  border-radius: 30px;
   background: var(--access-panel);
+  box-shadow: 0 20px 52px -37px rgb(10 35 23 / 48%);
 }
 .account-intro {
   position: relative;
@@ -44,123 +54,117 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 32px;
-  padding: clamp(25px, 4.4vw, 62px);
-  color: #eff5e8;
-  background:
-    radial-gradient(ellipse at 82% 42%, #3c6756 0, transparent 61%),
-    linear-gradient(142deg, #254439, #152c25 82%);
+  padding: clamp(23px, 4vw, 49px);
   overflow: hidden;
+  border-radius: 23px;
+  color: #f3f5e7;
+  background: radial-gradient(ellipse at 45% -12%, #889f81, #3b6750 46%, #152e25 92%);
 }
-.account-intro::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 38% -20% -32% 8%;
-  background: repeating-radial-gradient(ellipse at 100% 100%, transparent 0 17px, #bccfa72b 18px 19px);
-  transform: rotate(-13deg);
-  mask-image: linear-gradient(30deg, transparent 11%, #000 66%);
+.account-intro .ah-wordmark { width: min(48%, 11rem); }
+.account-intro p {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.2vw, 3.8rem);
+  font-weight: 650;
+  line-height: 1.01;
+  letter-spacing: -.055em;
 }
-.account-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: #f0f4ea;
-  font-size: .9rem;
-  font-weight: 630;
+.account-wave { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.account-wave-back { fill: #e3ead329; }
+.account-wave-front { fill: #101f196e; }
+.account-wave-rim { fill: none; stroke: #e1ecd97a; stroke-width: 1.3; }
+.account-form {
+  align-self: center;
+  width: min(100%, 25rem);
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 35px);
 }
-.account-back svg { transition: transform .24s; }
-.account-back:is(:hover, :focus-visible) svg { transform: translateX(-4px); }
-.account-intro-copy > p {
-  max-width: 15ch;
-  margin: 0 0 2rem;
-  font: 400 clamp(2.1rem, 3.6vw, 3.8rem)/1.04 Baskervville, Georgia, serif;
-  letter-spacing: -.042em;
-  text-wrap: balance;
-}
-.account-ledger {
-  --ledger-pose: rotate(-6deg) skewY(2deg);
-  width: min(100%, 16.8rem);
-  perspective: 65rem;
-  padding: 13px 13px 13px 4px;
-}
-.account-ledger-sheet {
-  position: relative;
-  padding: 33px 20px 21px;
-  background: repeating-linear-gradient(0deg, #e4eed9 0 20px, #ccd9c5 21px 22px);
-  border-radius: 3px 10px 4px 3px;
-  border-left: 5px solid #7f9c81;
-  box-shadow: 8px 7px 0 #b3c3a3, 14px 13px 0 #10291e55, 0 18px 32px #0d271e55;
-  color: #1c3b2b;
-  transform: var(--ledger-pose);
-  transition: transform .55s cubic-bezier(.2,.75,.22,1);
-}
-.account-ledger-sheet > div { display: flex; gap: 10px; align-items: center; height: 44px; font-size: .92rem; font-weight: 630; }
-.account-ledger-fold { position: absolute; right: 19px; top: 0; padding: 5px 5px 7px; color: #234332; background: #b9cfab; }
-.account-intro:is(:hover, :focus-within) .account-ledger-sheet { transform: rotate(-1deg) translate(4px, -6px); }
-
-.account-form { align-self: center; width: 100%; padding: clamp(27px, 5vw, 69px); }
 .account-form h1 {
-  margin: 0 0 22px;
-  font: 400 clamp(2.1rem, 4.2vw, 3.6rem)/1 Baskervville, Georgia, serif;
-  letter-spacing: -.047em;
+  margin: 12px 0 8px;
+  font-size: clamp(1.75rem, 3.3vw, 2.65rem);
+  font-weight: 680;
+  line-height: 1.05;
+  letter-spacing: -.055em;
 }
-.account-mode {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 22px;
-  padding: 3px;
-  border: 1px solid var(--access-line);
-  border-radius: 8px;
+.account-back, .account-google, .account-submit {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 640;
 }
-.account-mode::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 3px 50% 3px 3px;
-  background: var(--access-soft);
-  border-radius: 5px;
-  transition: transform .29s cubic-bezier(.2,.75,.22,1);
+.account-back, .account-subtitle, .account-divider, .account-switch { color: var(--access-muted); }
+.account-subtitle { margin-bottom: 22px; font-size: .9rem; line-height: 1.5; }
+.account-google, .account-submit {
+  width: 100%;
+  justify-content: center;
+  border-radius: 13px;
+  transition: background .22s, translate .24s cubic-bezier(.2,.72,.3,1);
 }
-.account-mode[data-registration]::before { transform: translateX(100%); }
-.account-mode button { min-height: 44px; font-size: .9rem; font-weight: 650; color: var(--access-muted); }
-.account-mode button[aria-pressed=true] { color: var(--access-ink); }
-.account-form form label, .account-password-toggle { color: var(--access-ink); }
-.account-form form input {
-  min-height: 48px;
+.account-google { border: 1px solid var(--access-line); }
+.account-google:is(:hover, :focus-visible):not(:disabled) { background: var(--access-soft); }
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: .75rem;
+}
+.account-divider::before, .account-divider::after { content: ''; height: 1px; flex: 1; background: var(--access-line); opacity: .58; }
+.account-form form label { display: block; margin-bottom: 5px; font-size: .82rem; font-weight: 640; }
+.account-form input {
+  width: 100%;
+  min-height: 46px;
   padding-inline: 12px;
   border: 1px solid var(--access-line);
-  border-radius: 6px;
-  color: var(--access-ink);
+  border-radius: 11px;
+  color: inherit;
   background: var(--access-panel);
   font-size: 1rem;
 }
-.account-form input::placeholder { color: var(--access-muted); opacity: .87; }
-.account-form input:focus { border-color: var(--access-accent); outline: 2px solid var(--access-accent); outline-offset: 1px; box-shadow: none; }
+.account-form input:focus { outline: 2px solid var(--access-accent); outline-offset: 1px; }
 .account-form input[id$="-password"] { padding-right: 49px; }
-.account-password-toggle { position: absolute; inset: 2px 2px 2px auto; display: grid; place-items: center; width: 44px; border-radius: 4px; }
+.account-password-toggle { position: absolute; inset: 1px 1px 1px auto; display: grid; place-items: center; width: 44px; border-radius: 9px; }
 .account-password-toggle:hover { background: var(--access-soft); }
-.account-submit {
-  display: flex;
-  width: 100%;
-  min-height: 49px;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 15px;
-  color: var(--access-inverse);
-  background: var(--access-accent);
-  border: 1px solid var(--access-accent);
-  border-radius: 6px;
-  font-weight: 680;
-  transition: background .22s, color .22s;
+.account-submit { background: var(--access-accent); color: var(--access-inverse); min-height: 46px; }
+.account-submit:is(:hover, :focus-visible):not(:disabled) { translate: 0 -2px; }
+.account-submit:active:not(:disabled), .account-google:active:not(:disabled) { translate: 0 1px; }
+.account-form button:disabled { cursor: wait; opacity: .72; }
+.account-back svg, .account-submit svg { transition: translate .24s; }
+.account-back:hover svg { translate: -4px 0; }
+.account-submit:hover svg { translate: 4px 0; }
+.account-switch { margin-top: 9px; text-align: center; font-size: .85rem; }
+.account-switch button { min-height: 44px; padding-inline: 6px; font-weight: 700; color: var(--access-ink); text-decoration: underline; text-underline-offset: .27em; }
+.account-message { display: flex; align-items: start; gap: 7px; margin-bottom: 12px; padding: 10px; border-radius: 10px; background: var(--access-soft); font-size: .82rem; }
+.account-message[data-error] { border: 1px solid currentColor; }
+.account-message svg { flex-shrink: 0; }
+[data-account] > .access-footer { padding-block: 10px; }
+[data-account] .access-footer p { margin: 0; }
+
+@media (max-width: 700px) {
+  .account-layout { grid-template-columns: 1fr; min-height: 0; }
+  .account-page { min-height: 0; }
+  .account-intro { min-height: 104px; flex-direction: row; align-items: flex-end; gap: 12px; padding: 18px; }
+  .account-intro p { font-size: clamp(1rem, 4vw, 1.45rem); text-align: right; }
+  .account-form { padding: 15px 15px 19px; }
 }
-.account-submit:is(:hover, :focus-visible):not(:disabled) { color: var(--access-ink); background: var(--access-soft); }
-.account-submit svg { transition: transform .24s; }
-.account-submit:is(:hover, :focus-visible) svg { transform: translateX(4px); }
-.account-submit:disabled { cursor: wait; opacity: .72; }
+@media (prefers-reduced-motion: no-preference) {
+  .account-form { animation: account-arrive .4s cubic-bezier(.2,.72,.3,1) both; }
+  .account-wave { animation: account-tide 1.15s cubic-bezier(.18,.7,.3,1) both; }
+  @keyframes account-arrive { from { opacity: 0; translate: 0 10px; } }
+  @keyframes account-tide { from { translate: -6% 5%; scale: 1.16; } to { scale: 1.035; } }
+}
+.profile-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 32px), 29rem);
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: Inter, Arial, sans-serif;
+}
+.profile-dialog::backdrop { background: rgb(12 23 19 / 65%); }
 
 .access-footer {
   padding: 23px max(20px, 5vw) 26px;
@@ -194,19 +198,6 @@
 .access-footer button svg { transition: transform .26s; }
 .access-footer button:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 
-@media (max-width: 767px) {
-  .account-page { padding-inline: max(12px, 4vw); }
-  .account-layout { grid-template-columns: 1fr; min-height: 0; }
-  .account-intro { gap: 9px; padding: 12px clamp(16px, 6vw, 30px) 23px; }
-  .account-intro-copy > p { max-width: 25ch; margin: 0; font-size: clamp(1.65rem, 7vw, 2.35rem); }
-  .account-ledger { display: none; }
-  .account-form { padding: 26px clamp(16px, 6vw, 32px) 27px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .account-intro-copy { animation: access-reveal .48s cubic-bezier(.2,.72,.3,1) both; }
-  .account-form { animation: access-reveal .46s .06s cubic-bezier(.2,.72,.3,1) both; }
-  @keyframes access-reveal { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0; } }
-}
 @media (prefers-reduced-motion: reduce) {
   .account-page *, .access-footer * { transition: none; }
 }
