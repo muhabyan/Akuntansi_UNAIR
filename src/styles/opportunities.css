@@ -90,7 +90,7 @@
 .opportunity-filter select { padding-inline: 9px; color: var(--opp-ink); }
 .opportunity-result { display: flex; align-items: center; justify-content: end; min-height: 45px; padding-inline: 6px; color: var(--opp-muted); font-size: .89rem; }
 .opportunity-shelf { margin-top: 25px; }
-.opportunity-shelf-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.opportunity-shelf-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
 .opportunity-shelf-heading h2 {
   display: flex;
   gap: 9px;
@@ -249,6 +249,7 @@ body:has(.opportunity-dialog[open]) { overflow: hidden; }
   .opportunity-content { padding-bottom: 34px; }
 }
 @media (max-width: 360px) {
+  .opportunity-shelf-heading h2 svg { display: none; }
   .opportunity-shelf-actions { gap: 3px; }
   .opportunity-list-mode { padding-inline: 5px; }
 }
