@@ -253,7 +253,7 @@ const AKK202_TM1_7 = materi([
   ['Impairment CGU, Aset Dilepas, Revaluasi Multi-Periode, dan Latihan UTS', 'Kieso IFRS 5e Ch. 10, App. 10A | IAS 36, IFRS 5; Latsol UTS'],
   ['Aset Tidak Berwujud, Goodwill, dan Riset & Pengembangan', 'Kieso IFRS 5e Ch. 11 | IAS 38, IAS 36, IFRS 3'],
   ['Liabilitas Jangka Pendek, Provisi, dan Kontinjensi', 'Kieso IFRS 5e Ch. 12 | IAS 1, IAS 37'],
-  ['Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar', 'Kieso IFRS 5e Ch. 13 | IFRS 9'],
+  ['Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing', 'RPP AKM II, pertemuan 6–7 | Kieso IFRS 5e Ch. 12'],
 ], 1);
 const AKK202_TM8_14 = materi([
   ["Liabilitas Jangka Panjang: Harga Obligasi dan Suku Bunga Efektif", "Kieso IFRS 5e Ch. 13 | RPP AKM II, halaman PDF 3"],
@@ -612,7 +612,7 @@ export const SEMESTERS: Semester[] = [
           {
             code: 'AKK202', newCode: 'FEB25603013', name: 'Akuntansi Keuangan Menengah II', sks: 3, iconKey: 'calculator', prasyarat: 'AKK106 (L)',
             references: AKK202_REF,
-            materiTM1_7: AKK202_TM1_7, materiTM8_14: AKK202_TM8_14, flashcardCount: 88, featureBadge: 'Flashcard + Bank Soal + Kuis',
+            materiTM1_7: AKK202_TM1_7, materiTM8_14: AKK202_TM8_14, flashcardCount: 94, featureBadge: 'Flashcard + Bank Soal + Kuis',
           },
           {
             code: 'MNU108', newCode: 'FEB25603011', name: 'Pengantar Manajemen', sks: 3, iconKey: 'briefcase', prasyarat: 'MNU101 (L)',

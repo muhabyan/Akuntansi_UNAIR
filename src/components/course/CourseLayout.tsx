@@ -44,6 +44,7 @@ import BankQuestionList from './BankQuestionList';
 import PrepReadingList from './PrepReadingList';
 import { useEscapeToBack } from './escapeToBack';
 import { readingMeeting, readingPath } from '../../lib/readingLocation';
+import { usesSemesterThreePractice } from '../../lib/semesterThreePractice';
 import { keepStudioCourseContext } from '../studio/studio-course-link';
 import { courseHasDraftReadings } from '../../data/courses/readingPublication';
 import { SHARED_FRAME_CLASS, SharedFrameContext, usesSharedFrame } from './readingFrame';
@@ -75,6 +76,9 @@ function mapInitialTab(tab?: CourseTabId): TabType {
   }
 }
 
+function isPracticeTab(tab: TabType) {
+  return tab === 'quiz' || tab === 'flashcards' || tab === 'bank_soal';
+}
 
 function blockContainsQuery(block: ContentBlock, query: string): boolean {
   switch (block.kind) {
@@ -967,6 +971,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     if (readingMeeting(window.location.search) !== null) {
       window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
     }
+    if (usesSemesterThreePractice(course.code) && isPracticeTab(id)) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   };
 
   const currentIdx = selectedMeetingTm !== null ? availableTms.indexOf(selectedMeetingTm) : -1;
@@ -1052,7 +1059,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
             />
           ) : (
             <>
-              {!searchQuery && (
+              {!searchQuery && !(usesSemesterThreePractice(course.code) && isPracticeTab(activeTab)) && (
                 <UniversalCourseDashboard
                   nextTm={nextTm}
                   nextTitle={nextTm === null ? undefined : courseContent.readings[nextTm]?.title}

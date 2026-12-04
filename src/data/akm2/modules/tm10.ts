@@ -308,9 +308,9 @@ export const TM10_READING: Reading = {
     },
     {
       "kind": "callout",
-      "title": "Batas pembahasan modifikasi",
-      "text": "Contoh Resorts Development adalah modifikasi yang diperlakukan sebagai penghentian utang. Rumusan catatan 14 tentang modifikasi non-substansial tidak dijadikan aturan umum atau latihan jurnal baru; penerapannya perlu dicocokkan dengan bacaan standar yang ditetapkan dosen. (Kieso IFRS 5e, halaman PDF 1173.)",
-      "variant": "warning"
+      "title": "Modifikasi tanpa penghentian pengakuan",
+      "text": "Jika liabilitas tetap diakui, diskontokan arus kas kontraktual hasil modifikasi dengan suku bunga efektif awal. Sesuaikan nilai tercatat dan akui laba atau rugi modifikasi pada tanggal perubahan. Ilustrasi tanpa biaya: nilai tercatat Rp100 juta, pembayaran kontraktual baru Rp105,6 juta satu tahun lagi, bunga efektif awal 10%. Nilai kini baru Rp96 juta dan selisih 4%. Jika perubahan kualitatif juga tidak substansial, debit liabilitas Rp4 juta dan kredit laba modifikasi Rp4 juta. [IFRIC, penerapan IFRS 9 B5.4.6](https://www.ifrs.org/content/dam/ifrs/meetings/2017/march/ifrs-ic/ifrs-9-financial-instruments/ap11-modification-of-financial-liabilities.pdf#page=2).",
+      "variant": "key"
     },
     {
       "kind": "h2",

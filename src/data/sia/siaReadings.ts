@@ -1,4 +1,6 @@
 import type { Reading } from '../../types';
+import { addWorkedExamples } from '../courses/workedExample';
+import { siaProcessCases } from './siaProcessCases';
 import { SIA_TM1 } from './modules/tm1';
 import { SIA_TM2 } from './modules/tm2';
 import { SIA_TM3 } from './modules/tm3';
@@ -15,7 +17,7 @@ import { SIA_TM13 } from './modules/tm13Uas';
 import { SIA_TM14 } from './modules/tm14Uas';
 import { SII306_REVIEW_UTS_READING } from './siaReviewReadings';
 
-export const SII306_READINGS: Record<number, Reading> = {
+export const SII306_READINGS = addWorkedExamples({
   1: SIA_TM1,
   2: SIA_TM2,
   3: SIA_TM3,
@@ -30,7 +32,7 @@ export const SII306_READINGS: Record<number, Reading> = {
   12: SIA_TM12,
   13: SIA_TM13,
   14: SIA_TM14,
-};
+}, siaProcessCases);
 
 // Review UTS uses an independent object and progress key. TM14 remains the UAS module pointer.
 export const SII306_REVIEW_READINGS: Partial<Record<'uts' | 'uas', Reading>> = {

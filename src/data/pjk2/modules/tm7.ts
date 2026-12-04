@@ -8,12 +8,12 @@ const OVERVIEW_PPH24_25_31E = {
       "title": "1. PPH PASAL 24 (KREDIT LN)",
       "subtitle": "Asas Worldwide Income & Ordinary Credit",
       "items": [
-        "Per-Country Limitation (dihitung per negara)",
+        "Dihitung per jenis penghasilan dan negara atau yurisdiksi",
         "BKMKPLN = (Penghasilan LN ÷ PKP) × PPh Terutang",
-        "Kredit Diakui = min(Pajak LN, BKMKPLN)",
+        "Kredit diakui = nilai terendah dari pajak sesuai P3B, pajak LN, dan batas PPh Indonesia",
         "Rugi LN dilarang digabung / diisolasi",
         "Kelebihan pajak LN hangus (tidak restitusi/biaya)",
-        "Rujukan utama: UU PPh Pasal 24"
+        "Rujukan utama: UU PPh Pasal 24 dan PMK 192/2018 Pasal 6"
       ],
       "takeaway": "Metode Batas Maksimum Terbatas"
     },
@@ -25,7 +25,7 @@ const OVERVIEW_PPH24_25_31E = {
         "Angsuran Normal = Dasar Angsuran ÷ 12 bulan",
         "Sebelum SPT dalam batas normal = Angsuran Des lalu",
         "WP OPPT = 0,75% × Omzet per Outlet bulanan",
-        "Sifat OPPT: TIDAK FINAL (Kredit PPh 1770)",
+        "Sifat OPPT: TIDAK FINAL (Kredit SPT Tahunan OP)",
         "Setor tgl 15 bulan berikut, lapor validasi SSP"
       ],
       "takeaway": "Pelunasan Pajak Berjalan Sendiri"
@@ -53,7 +53,7 @@ export const TM7_READING: Reading = {
   ref: 'UU PPh jo. UU HPP No. 7/2021 | PMK 81/2024 Pasal 226–237 (PPh 25 & OPPT) & Pasal 407–424 (Pasal 31A) | PP 78/2019 | SE-02/PJ/2015',
   intro: 'TM07 menutup paruh pertama semester sebelum UTS. Materinya menggabungkan pelunasan pajak tahun berjalan dan pemanfaatan insentif fiskal: Kredit Pajak Luar Negeri (PPh Pasal 24) dengan metode Ordinary Credit dan per-country limitation, cicilan bulanan Wajib Pajak Badan dan Orang Pribadi (PPh Pasal 25 normal, masa transisi, dan WP OPPT 0,75%), Tax Allowance penanaman modal (Pasal 31A UU PPh jo. PP 78/2019 jo. PMK 81/2024), serta pengurangan tarif 50% bagi perseroan dengan peredaran bruto sampai Rp50 Miliar (Pasal 31E UU PPh).',
   objectives: [
-    'Menghitung Batas Maksimum Kredit Pajak Luar Negeri (BKMKPLN) per negara (Ordinary Credit) dan mengisolasi kerugian luar negeri.',
+    'Menghitung Batas Maksimum Kredit Pajak Luar Negeri (BKMKPLN) per jenis penghasilan untuk tiap negara atau yurisdiksi dan mengisolasi kerugian luar negeri.',
     'Menghitung angsuran bulanan PPh Pasal 25 normal dan masa transisi sebelum SPT Tahunan disampaikan dalam batas waktu normal sesuai Pasal 25 ayat (2) UU PPh.',
     'Menghitung angsuran PPh Pasal 25 Wajib Pajak Orang Pribadi Pengusaha Tertentu (WP OPPT) 0,75% per tempat usaha dan status kreditnya.',
     'Menghitung fasilitas Tax Allowance Pasal 31A (pengurangan neto 5% per tahun selama 6 tahun).',
@@ -70,19 +70,19 @@ export const TM7_READING: Reading = {
       kind: 'callout',
       variant: 'key',
       title: 'Transparansi Asal Rujukan (Provenance Notice)',
-      text: 'Slide dosen TM07 Pasal 24 dan 25 (22 September 2026, 33 halaman) tersedia bersama RPS Pertemuan 7. Contoh kredit pajak luar negeri di bawah dicocokkan dengan slide 17-18. Dasar hukum utama adalah Pasal 24 dan 25 UU PPh jo. UU HPP, PP 78/2019, serta PMK 81/2024 sebagaimana diubah. Teks PMK 192/2018 belum tersedia dalam himpunan peraturan yang diperiksa; rincian yang hanya bertumpu pada slide tidak dinyatakan sebagai verifikasi peraturan tersebut.'
+      text: 'Slide dosen TM 7 (22 September 2026), hlm. 17–18, memberi contoh kredit Italia. Dasar hitung kredit adalah Pasal 24 UU PPh dan [PMK 192/PMK.03/2018 Pasal 6](https://pajak.go.id/id/peraturan/pelaksanaan-pengkreditan-pajak-atas-penghasilan-dari-luar-negeri). Angsuran dan insentif merujuk Pasal 25, 31A dan 31E UU PPh, PP 78/2019, serta PMK 81/2024 sebagaimana diubah.'
     },
     {
       kind: 'callout',
       variant: 'key',
-      title: 'Dasar Hukum Otentik: PPh Pasal 24 UU PPh & Ordinary Credit Per-Country Limitation',
-      text: '1. Asas Worldwide Income: Wajib Pajak Dalam Negeri dikenai pajak atas seluruh penghasilan dari dalam dan luar negeri.\n2. Penghindaran Pajak Berganda Yuridis: Pajak yang dibayar atau terutang di luar negeri boleh dikreditkan terhadap pajak terutang di Indonesia dalam tahun pajak yang sama (Pasal 24 ayat 1).\n3. Prinsip Ordinary Credit & Batas Maksimum: Besarnya kredit pajak paling tinggi sama dengan jumlah pajak yang dihitung menurut UU PPh (Pasal 24 ayat 2). Dihitung per masing-masing negara sumber (Per-Country Limitation).\n4. Isolasi Kerugian Luar Negeri: Kerugian yang diderita di luar negeri dilarang digabungkan atau dikompensasikan dengan laba dalam negeri.\n5. Kelebihan Pajak Luar Negeri: Apabila pajak yang dibayar di luar negeri melebihi BKMKPLN, selisih lebih tersebut hangus (tidak dapat direstitusi, tidak dapat dikompensasi ke tahun berikutnya, dan tidak boleh dibebankan sebagai biaya).'
+      title: 'Dasar hukum kredit PPh Pasal 24',
+      text: 'Hitung kredit per jenis penghasilan untuk tiap negara atau yurisdiksi. Bandingkan pajak yang seharusnya terutang, dibayar, atau dipotong dengan memperhatikan P3B yang berlaku, pajak luar negeri yang terutang, dibayar, atau dipotong, dan batas PPh Indonesia. Ambil nilai terendah sesuai Pasal 6 PMK 192/2018. Jika P3B memberi hak pemajakan hanya kepada Indonesia, pajak yang dipotong di luar negeri tidak dapat dikreditkan. Kerugian usaha di luar negeri tidak ikut digabungkan. Kelebihan pajak luar negeri di atas batas kredit tidak bisa diminta kembali, dikompensasikan, atau menjadi biaya fiskal.'
     },
     {
       kind: 'callout',
       variant: 'key',
       title: 'Dasar Hukum Otentik: Angsuran PPh Pasal 25 & WP OPPT (PMK 81/2024 BAB VI Bagian Keenam Pasal 226–237)',
-      text: '1. Pencabutan PMK 215/2018: Berdasarkan Pasal 483 angka 27 PMK 81/2024, ketentuan teknis angsuran PPh 25 dialihkan ke BAB VI Bagian Keenam Pasal 226 sampai dengan Pasal 237 PMK 81/2024.\n2. Rumus Normal (Pasal 226): Dasar angsuran adalah PPh Terutang menurut SPT Tahunan tahun pajak yang lalu dikurangi kredit pajak PPh 21, 22, 23, dan 24, kemudian dibagi 12 bulan.\n3. Masa Transisi Awal Tahun (Pasal 25 ayat (2) UU PPh): Sebelum SPT Tahunan disampaikan dalam batas waktu normal, angsuran PPh 25 sama dengan angsuran bulan terakhir tahun pajak sebelumnya. Bagi WP OP yang menyampaikan SPT pada Maret, ini umumnya Januari–Februari; bagi WP Badan yang menyampaikan SPT pada April, umumnya Januari–Maret.\n4. Pengurangan Angsuran (Pasal 232): WP dapat mengajukan permohonan pengurangan angsuran PPh 25 apabila proyeksi PPh terutang tahun berjalan turun hingga kurang dari 75% dari dasar penghitungan.\n5. WP Orang Pribadi Pengusaha Tertentu / OPPT (Pasal 235 & 236): WP OP yang melakukan kegiatan usaha perdagangan eceran atau penyerahan jasa melalui tempat usaha yang berbeda domisili wajib membayar angsuran PPh 25 sebesar 0,75% dari peredaran bruto per bulan untuk masing-masing tempat usaha. Pembayaran ini bersifat TIDAK FINAL dan merupakan kredit pajak pada Formulir SPT Tahunan 1770.'
+      text: '1. Pencabutan PMK 215/2018: Berdasarkan Pasal 483 angka 27 PMK 81/2024, ketentuan teknis angsuran PPh 25 dialihkan ke BAB VI Bagian Keenam Pasal 226 sampai dengan Pasal 237 PMK 81/2024.\n2. Rumus Normal (Pasal 226): Dasar angsuran adalah PPh Terutang menurut SPT Tahunan tahun pajak yang lalu dikurangi kredit pajak PPh 21, 22, 23, dan 24, kemudian dibagi 12 bulan.\n3. Masa Transisi Awal Tahun (Pasal 25 ayat (2) UU PPh): Sebelum SPT Tahunan disampaikan dalam batas waktu normal, angsuran PPh 25 sama dengan angsuran bulan terakhir tahun pajak sebelumnya. Bagi WP OP yang menyampaikan SPT pada Maret, ini umumnya Januari–Februari; bagi WP Badan yang menyampaikan SPT pada April, umumnya Januari–Maret.\n4. Pengurangan Angsuran (Pasal 232): WP dapat mengajukan permohonan pengurangan angsuran PPh 25 apabila proyeksi PPh terutang tahun berjalan turun hingga kurang dari 75% dari dasar penghitungan.\n5. WP Orang Pribadi Pengusaha Tertentu / OPPT (Pasal 235 & 236): WP OP yang melakukan kegiatan usaha perdagangan eceran atau penyerahan jasa melalui tempat usaha yang berbeda domisili wajib membayar angsuran PPh 25 sebesar 0,75% dari peredaran bruto per bulan untuk masing-masing tempat usaha. Pembayaran ini bersifat TIDAK FINAL dan merupakan kredit pajak pada SPT Tahunan OP.'
     },
     {
       kind: 'callout',
@@ -98,10 +98,10 @@ export const TM7_READING: Reading = {
       kind: 'table',
       headers: ['Instrumen Perpajakan', 'Dasar hukum / sumber', 'Objek / Target Subjek', 'Formula / Tarif Pokok', 'Sifat Pembayaran'],
       rows: [
-        ['PPh Pasal 24 (Kredit Pajak LN)', 'Pasal 24 UU PPh; contoh slide dosen hlm. 17-18', 'Penghasilan neto dari luar negeri (worldwide income)', 'Kredit = min(Pajak LN, BKMKPLN). BKMKPLN = (Penghasilan LN / PKP) × PPh Terutang', 'Kredit Pajak Luar Negeri'],
+        ['PPh Pasal 24 (Kredit Pajak LN)', 'Pasal 24 UU PPh dan PMK 192/2018 Pasal 6', 'Per jenis penghasilan untuk tiap negara atau yurisdiksi', 'Ambil yang terkecil antara pajak sesuai P3B, pajak luar negeri, dan batas PPh Indonesia. Batas = (Penghasilan LN / PKP) × PPh terutang, paling tinggi sebesar PPh terutang.', 'Kredit pajak luar negeri'],
         ['PPh Pasal 25 Badan Normal', 'Pasal 25 UU PPh jo. PMK 81/2024 Ps 226', 'Wajib Pajak Badan yang telah memiliki SPT Tahunan', 'Angsuran = [PPh Terutang Lalu - Kredit (21+22+23+24)] ÷ 12', 'Penyetoran Sendiri (Kredit PPh 28)'],
         ['PPh Pasal 25 Masa Transisi', 'Pasal 25 ayat (2) UU PPh', 'WP sebelum SPT Tahunan disampaikan dalam batas waktu normal', 'Besaran angsuran = Angsuran PPh 25 bulan terakhir tahun lalu', 'Penyetoran Sendiri (Kredit PPh 28)'],
-        ['PPh 25 WP OPPT', 'PMK 81/2024 Pasal 235 & 236', 'Pedagang eceran / jasa dengan gerai/outlet terpisah', '0,75% × Peredaran bruto bulanan per masing-masing tempat usaha', 'TIDAK FINAL (Kredit SPT OP 1770)'],
+        ['PPh 25 WP OPPT', 'PMK 81/2024 Pasal 235 & 236', 'Pedagang eceran / jasa dengan gerai/outlet terpisah', '0,75% × Peredaran bruto bulanan per masing-masing tempat usaha', 'TIDAK FINAL (Kredit SPT Tahunan OP)'],
         ['Tax Allowance (Pasal 31A)', 'PP 78/2019 jo. PMK 81/2024 Ps 407–424', 'WP Badan industri tertentu / daerah tertentu', 'Pengurangan neto fiskal 5% per tahun selama 6 tahun (total 30%)', 'Fasilitas Pengurang Penghasilan'],
         ['Pasal 31E (Omzet s.d. 4,8 M)', 'Pasal 31E UU PPh jo. SE-02/PJ/2015', 'WP Badan omzet tahunan s.d. Rp4.800.000.000', 'Diskon 50% atas seluruh PKP: PPh = 11% × PKP', 'Penetapan Beban Pajak Terutang'],
         ['Pasal 31E (Omzet 4,8 M - 50 M)', 'Pasal 31E UU PPh jo. SE-02/PJ/2015', 'WP Badan omzet > Rp4,8 Miliar s.d. Rp50 Miliar', 'PKP Fasilitas (tarif 11%) + PKP Non-Fasilitas (tarif 22%)', 'Penetapan Beban Pajak Terutang']
@@ -114,9 +114,10 @@ export const TM7_READING: Reading = {
       prompt: 'PT Alawafood memiliki penghasilan neto dalam negeri Rp2.000.000.000, Italia Rp1.800.000.000 (pajak Italia Rp540.000.000), dan bunga Swiss Rp100.000.000 (tanpa pajak Swiss). Omzet Rp48.000.000.000. Hitung batas kredit Italia menurut contoh dosen dengan tarif badan 22% dan fasilitas Pasal 31E.',
       blocks: [
         { kind: 'p', text: 'Penghasilan neto total = Rp3.900.000.000. Bagian PKP fasilitas = Rp4.800.000.000 / Rp48.000.000.000 x Rp3.900.000.000 = Rp390.000.000. PPh terutang = 11% x Rp390.000.000 + 22% x Rp3.510.000.000 = Rp42.900.000 + Rp772.200.000 = **Rp815.100.000**.' },
-        { kind: 'p', text: 'Batas kredit Italia = Rp1.800.000.000 / Rp3.900.000.000 x Rp815.100.000 = **Rp376.200.000**. Pajak yang dibayar di Italia Rp540.000.000, sehingga kredit PPh 24 yang boleh diambil adalah nilai lebih rendah, **Rp376.200.000**. Bunga Swiss tetap masuk penghasilan neto, tetapi tidak ada pajak Swiss untuk dikreditkan. Contoh ini mengikuti data dan asumsi slide dosen 22 September 2026, bukan verifikasi PMK 192/2018.' }
+        { kind: 'p', text: 'Batas kredit Italia = Rp1.800.000.000 / Rp3.900.000.000 × Rp815.100.000 = **Rp376.200.000**. Dengan asumsi P3B tidak memberi batas lebih rendah, kredit PPh 24 adalah **Rp376.200.000** dari Rp540.000.000 yang dibayar. Bunga Swiss tetap masuk penghasilan neto dan pajak Swiss yang dapat dikreditkan berjumlah nol.' }
       ]
     },
+    { kind: 'p', text: 'Pada latihan di bawah, setiap negara hanya memiliki satu jenis penghasilan dan diasumsikan P3B tidak menetapkan batas lebih rendah, kecuali disebut lain.' },
     {
       kind: 'h2',
       text: 'Formula Sheet Fondasi: PPh 24, PPh 25, OPPT, & Insentif 31A/31E'
@@ -124,7 +125,7 @@ export const TM7_READING: Reading = {
     {
       kind: 'formula',
       text: `\\text{BKMKPLN}_i = \\frac{\\text{Penghasilan LN}_i}{\\text{Penghasilan Kena Pajak Total}} \\times \\text{Total PPh Terutang di Indonesia}
-\\text{Kredit PPh 24 Diakui}_i = \\min(\\text{Pajak Dibayar di LN}_i, \\text{BKMKPLN}_i)
+\\text{Kredit PPh 24 Diakui}_i = \\min(\\text{Pajak sesuai P3B}_i, \\text{Pajak LN}_i, \\text{BKMKPLN}_i)
 \\text{Dasar Angsuran PPh 25} = \\text{PPh Terutang SPT Lalu} - (\\text{PPh 21} + \\text{PPh 22} + \\text{PPh 23} + \\text{PPh 24})
 \\text{Angsuran Bulanan PPh 25} = \\frac{\\text{Dasar Angsuran}}{12}
 \\text{PPh 25 OPPT}_k = 0,75\\% \\times \\text{Peredaran Bruto Bulanan Outlet}_k
@@ -212,7 +213,7 @@ export const TM7_READING: Reading = {
             '**1. Dasar Regulasi (Pasal 235 & 236 PMK 81/2024)**:\nWajib Pajak Orang Pribadi Pengusaha Tertentu (WP OPPT) dikenakan angsuran PPh Pasal 25 sebesar 0,75% dari peredaran bruto bulanan per masing-masing tempat usaha.',
             '**2. Penghitungan Angsuran per Tempat Usaha**:\n- Toko Pusat (Tanah Abang): 0,75% × Rp100.000.000 = **Rp750.000**\n- Gerai Cabang 1 (Mangga Dua): 0,75% × Rp60.000.000 = **Rp450.000**\n- Gerai Cabang 2 (Thamrin City): 0,75% × Rp40.000.000 = **Rp300.000**',
             '**3. Total Pembayaran Masa Januari 2026**:\nTotal PPh 25 OPPT = Rp750.000 + Rp450.000 + Rp300.000 = **Rp1.500.000**.',
-            '**4. Sifat Pembayaran & Rekonsiliasi SPT Tahunan**:\nPembayaran PPh 25 OPPT 0,75% bersifat **TIDAK FINAL**. Seluruh setoran bulanan di gerai pusat maupun cabang menjadi kredit pajak pelunasan pajak di muka (Kredit PPh 28) dalam Formulir 1770 SPT Tahunan PPh Orang Pribadi Tuan Heru untuk diperhitungkan terhadap PPh terutang tarif umum Pasal 17.'
+            '**4. Sifat Pembayaran & Rekonsiliasi SPT Tahunan**:\nPembayaran PPh 25 OPPT 0,75% bersifat **TIDAK FINAL**. Seluruh setoran bulanan di gerai pusat maupun cabang menjadi kredit pajak pelunasan pajak di muka (Kredit PPh 28) dalam SPT Tahunan PPh Orang Pribadi Tuan Heru untuk diperhitungkan terhadap PPh terutang tarif umum Pasal 17.'
           ]
         }
       ]
@@ -291,7 +292,7 @@ export const TM7_READING: Reading = {
       kind: 'callout',
       variant: 'warning',
       title: 'Exam Trap Tambahan: PPh 24, PPh 25, dan Pasal 31E',
-      text: '5. PPh 24 bukan tarif tetap: ini kredit atas pajak luar negeri yang dibatasi pajak Indonesia atas penghasilan luar negeri, dihitung per negara sesuai ketentuan; rugi luar negeri tidak mengurangi laba dalam negeri.\n6. PPh 25 normal = (PPh terutang SPT Tahunan lalu − kredit PPh 21, 22, 23, 24) / 12. Setoran PPh 25 tahun lalu dipakai untuk pelunasan PPh 29, bukan dikurangkan lagi dari dasar angsuran normal tahun berikutnya.\n7. Pasal 31E: batas Rp4,8 miliar dan Rp50 miliar diuji pada peredaran bruto/omzet, bukan PKP; PKP dipakai setelahnya untuk menghitung bagian fasilitas.'
+      text: '5. PPh 24 bukan tarif tetap: ini kredit atas pajak luar negeri yang dibatasi pajak Indonesia atas penghasilan luar negeri, dihitung per jenis penghasilan untuk tiap negara atau yurisdiksi; rugi luar negeri tidak mengurangi laba dalam negeri.\n6. PPh 25 normal = (PPh terutang SPT Tahunan lalu − kredit PPh 21, 22, 23, 24) / 12. Setoran PPh 25 tahun lalu dipakai untuk pelunasan PPh 29, bukan dikurangkan lagi dari dasar angsuran normal tahun berikutnya.\n7. Pasal 31E: batas Rp4,8 miliar dan Rp50 miliar diuji pada peredaran bruto/omzet, bukan PKP; PKP dipakai setelahnya untuk menghitung bagian fasilitas.'
     },
     {
       kind: 'h2',

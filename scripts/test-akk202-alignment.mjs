@@ -145,9 +145,10 @@ const flashcards = mod.AKK202_FC;
 const ids = flashcards.map((card) => card.id);
 assert.equal(new Set(ids).size, ids.length, 'flashcard ids are unique');
 for (const card of flashcards) {
-  const match = /^akk202-(?:v[23]-)?tm(\d{2})-(\d{2})$/.exec(card.id);
+  const match = /^akk202-(?:v[234]-)?tm(\d{2})-(\d{2})$/.exec(card.id);
   assert.ok(match, `flashcard id pattern: ${card.id}`);
-  assert.equal(Number(match[1]), card.tm, `flashcard id matches its tm: ${card.id} (tm ${card.tm})`);
+  if (card.id.startsWith('akk202-v2-tm07-')) assert.ok([9, 10].includes(card.tm), 'stars remain attached to the relocated bond card');
+  else assert.equal(Number(match[1]), card.tm);
   assert.equal(card.phase, card.tm <= 7 ? 'pra-uts' : 'pra-uas', `flashcard phase: ${card.id}`);
 }
 const praUtsCards = flashcards.filter((card) => card.tm <= 7);
@@ -164,11 +165,11 @@ assert.ok(/bukan Warranty Liability/.test(praUtsCards.find((card) => card.id ===
 for (const card of praUtsCards) assert.ok(card.back.length <= 281, `${card.id}: back has ${card.back.length} characters, over the 281 that fit the card face`);
 // The six stale TM8 cards were removed; TM9–TM15 cards are rebuilt from Kieso.
 assert.ok(flashcards.every((card) => card.tm !== 8), 'no TM8 flashcards');
-assert.equal(flashcards.length - praUtsCards.length, 42, 'TM9–TM15 flashcards covers seven post-UTS meetings');
+assert.equal(flashcards.length - praUtsCards.length, 48, 'TM9–TM15 flashcards covers seven post-UTS meetings');
 // Only the four cards whose content did not change keep their original ids; every other TM1–TM7 card is v2,
 // so old SRS/star entries never attach to different content.
 const keptIds = ['akk202-tm01-04', 'akk202-tm02-05', 'akk202-tm04-05', 'akk202-tm05-01'];
-assert.deepEqual(praUtsCards.filter((card) => !card.id.startsWith('akk202-v2-')).map((card) => card.id), keptIds);
+assert.deepEqual(praUtsCards.filter((card) => !/^akk202-v[24]-/.test(card.id)).map((card) => card.id), keptIds);
 assertNoOldTopics('flashcards TM1–TM7', praUtsCards);
 assert.equal(new Set(praUtsCards.map((card) => card.front)).size, praUtsCards.length, 'flashcard fronts are unique');
 const categories = new Set(['Definisi', 'Konsep', 'Mekanisme', 'Hukum', 'Klasifikasi', 'Prosedur', 'Contoh', 'Standar',
@@ -191,14 +192,23 @@ const BANK_UTS_CASES = [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6
 assert.equal(bank.length, BANK_UTS_CASES.length, 'bank soal UTS: one case per TM plus Studi Kasus 6B');
 assert.equal(mod.AKK202_BANK.length, bank.length + mod.AKK202_BANK_UAS.length);
 // The stale TM8 case was removed; the TM9–TM15 cases are rebuilt from Kieso.
-assert.equal(mod.AKK202_BANK_UAS.length, 14, 'TM9–TM15 bank soal covers seven post-UTS meetings');
-assert.deepEqual(mod.AKK202_BANK_UAS.map((item) => Number(/^TM (\d+):/.exec(item.scope)?.[1])), [9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15], 'UAS bank soal covers TM9–TM15 only');
+assert.equal(mod.AKK202_BANK_UAS.length, 15, 'TM9–TM15 bank soal covers seven post-UTS meetings');
+assert.deepEqual(mod.AKK202_BANK_UAS.map((item) => Number(/^TM (\d+):/.exec(item.scope)?.[1])), [9, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15], 'UAS bank soal covers TM9–TM15 only');
 assertNoOldTopics('bank soal UTS', bank);
 const plainTextFields = ['question', 'scope', 'difficulty', 'context', 'answerGuide'];
 const listFields = ['data', 'instructions', 'outputFormat', 'rubric'];
 bank.forEach((item, index) => {
   const [tm, caseNumber] = BANK_UTS_CASES[index];
   const label = `bank soal ${caseNumber} (TM${tm})`;
+  if (tm === 7) {
+    assert.equal(item.type, 'journal');
+    assert.match(item.scope, /^TM 7: Liabilitas Jangka Pendek/);
+    assert.equal(item.data.length, 3);
+    assert.equal(item.instructions.length, 3);
+    assert.match(item.answerGuide, /Dr Beban gaji Rp92 juta, Cr Utang gaji Rp80 juta, Cr Utang potongan Rp12 juta/);
+    assert.match(item.answerGuide, /Utang lancar/);
+    return;
+  }
   assert.equal(item.type, 'case', `${label}: type`);
   assert.ok(item.scope.startsWith(`TM ${tm}: `), `${label}: scope starts with "TM ${tm}: "`);
   assert.ok(item.question.startsWith(`Studi Kasus ${caseNumber}: `), `${label}: question numbering`);
@@ -232,7 +242,7 @@ bank.forEach((item, index) => {
 // The stale TM8 reading is not loaded until it is rebuilt after UTS; the catalog lists TM1–TM7 and TM9–TM15.
 assert.deepEqual(Object.keys(readings).map(Number), [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15], 'AKK202 readings skip TM8');
 assert.equal(readings[8], undefined, 'TM8 reading is not reachable');
-for (const tm of [9, 10, 11, 12, 13, 14, 15]) assert.equal(readings[tm], mod[`TM${tm}_READING`], `TM${tm} reading object unchanged`);
+for (const tm of [9, 10, 11, 12, 13, 14, 15]) assert.deepEqual(readings[tm].blocks.slice(0, -2), mod[`TM${tm}_READING`].blocks);
 
 // ---------------------------------------------------------------- UTS review
 const content = await mod.loadCourseContent('AKK202');

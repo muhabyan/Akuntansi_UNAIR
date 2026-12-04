@@ -2,6 +2,8 @@ import { useMemo, useState, useEffect } from 'react';
 import { BookOpenCheck, Filter, Layers3, Star } from 'lucide-react';
 import FlashcardDeck from './FlashcardDeck';
 import type { Course, FlashcardPhase, FlashcardCategory, AdvancedStudyCard } from '../types';
+import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
+import '../styles/semester-three-practice.css';
 
 const PHASE_OPTIONS: Array<{ value: 'all' | FlashcardPhase; label: string }> = [
   { value: 'all', label: 'Semua fase' },
@@ -10,6 +12,7 @@ const PHASE_OPTIONS: Array<{ value: 'all' | FlashcardPhase; label: string }> = [
 ];
 
 export default function AdvancedFlashcardTab({ course, cards }: { course: Course, cards: AdvancedStudyCard[] }) {
+  const semesterPractice = usesSemesterThreePractice(course.code);
   const [phase, setPhase] = useState<'all' | FlashcardPhase>('all');
   const [tm, setTm] = useState<'all' | number>('all');
   const [category, setCategory] = useState<'all' | FlashcardCategory>('all');
@@ -79,9 +82,13 @@ export default function AdvancedFlashcardTab({ course, cards }: { course: Course
   };
 
   return (
-    <div className="space-y-6">
-      <section className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
-        <div className="bg-surface px-5 py-5 md:px-6 md:py-6">
+    <div className={semesterPractice ? 'semester-practice semester-flashcards space-y-5' : 'space-y-6'}>
+      <section className={semesterPractice ? 'practice-panel' : 'overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm'}>
+        {semesterPractice ? (
+          <div className="practice-panel-heading">
+            <div><h3>Ulang materi</h3><p>Pilih pertemuan, lalu coba jawab sebelum membuka kartu.</p></div>
+          </div>
+        ) : <div className="bg-surface px-5 py-5 md:px-6 md:py-6">
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div className="max-w-3xl">
               <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Flashcard Terstruktur TM {tmRange}</div>
@@ -102,18 +109,19 @@ export default function AdvancedFlashcardTab({ course, cards }: { course: Course
               {phaseCounts['pra-uas'] > 0 && <div className="flex justify-between gap-8"><span className="text-gray-500 dark:text-gray-400">Pra-UAS</span><span className="font-bold text-emerald-600 dark:text-emerald-400">{phaseCounts['pra-uas']}</span></div>}
             </div>
           </div>
-        </div>
+        </div>}
 
-        <div className="border-t border-gray-200 dark:border-gray-800 p-4 md:px-5">
-          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+        <div className={semesterPractice ? 'practice-flash-filters' : 'border-t border-gray-200 dark:border-gray-800 p-4 md:px-5'}>
+          {!semesterPractice && <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <Filter size={14} className="text-blue-500" /> Filter deck
-          </div>
+          </div>}
 
           <div className="grid gap-3 md:grid-cols-3">
             <label className="grid gap-1.5 text-xs font-bold text-gray-500 dark:text-gray-400">
               Fase belajar
               <select
                 value={phase}
+                aria-label="Fase belajar"
                 onChange={(event) => handlePhaseChange(event.target.value as 'all' | FlashcardPhase)}
                 className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm font-semibold text-gray-900 dark:text-white outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               >
@@ -129,6 +137,7 @@ export default function AdvancedFlashcardTab({ course, cards }: { course: Course
               Pertemuan
               <select
                 value={tm}
+                aria-label="Pertemuan"
                 onChange={(event) => setTm(event.target.value === 'all' ? 'all' : Number(event.target.value))}
                 className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm font-semibold text-gray-900 dark:text-white outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               >
@@ -143,6 +152,7 @@ export default function AdvancedFlashcardTab({ course, cards }: { course: Course
               Kategori
               <select
                 value={category}
+                aria-label="Kategori"
                 onChange={(event) => setCategory(event.target.value as 'all' | FlashcardCategory)}
                 className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm font-semibold text-gray-900 dark:text-white outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
               >
@@ -156,11 +166,12 @@ export default function AdvancedFlashcardTab({ course, cards }: { course: Course
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 px-4 py-3 text-sm">
             <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
               <Layers3 size={16} className="text-blue-500" />
-              Deck aktif: <strong className="text-gray-900 dark:text-white">{filteredCards.length} kartu</strong>
+              <strong className="text-gray-900 dark:text-white" aria-live="polite">{filteredCards.length} kartu</strong>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                aria-pressed={showStarredOnly}
                 onClick={() => setShowStarredOnly(!showStarredOnly)}
                 className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
                   showStarredOnly
@@ -187,6 +198,7 @@ export default function AdvancedFlashcardTab({ course, cards }: { course: Course
         <FlashcardDeck
           key={`${phase}-${tm}-${category}-${showStarredOnly}`}
           courseCode={course.code}
+          variant={semesterPractice ? 'semester' : 'default'}
           cards={filteredCards.map(({ id, front, back }) => ({ id, front, back }))}
         />
       ) : (

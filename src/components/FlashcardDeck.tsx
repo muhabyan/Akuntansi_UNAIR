@@ -22,7 +22,7 @@ import { createFlashcardTimerRegistry } from './flashcardTimers';
 interface FlashcardDeckProps {
   courseCode?: string;
   cards: StudyCard[];
-  variant?: 'default' | 'akbi';
+  variant?: 'default' | 'akbi' | 'semester';
 }
 
 export function shouldUseAkbiReducedMotion(
@@ -57,6 +57,7 @@ export default function FlashcardDeck({ cards, courseCode, variant = 'default' }
     }
   });
   const isAkbiWorkspace = variant === 'akbi';
+  const isSemesterWorkspace = variant === 'semester';
   const [seenCards, setSeenCards] = useState<Record<number, boolean>>(() => (isAkbiWorkspace && cards.length > 0 ? { 0: true } : ({} as Record<number, boolean>)));
   const [masteredCards, setMasteredCards] = useState<Record<number, boolean>>({});
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => (
@@ -378,7 +379,7 @@ export default function FlashcardDeck({ cards, courseCode, variant = 'default' }
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
-      <section className="learning-surface overflow-hidden">
+      {!isSemesterWorkspace && <section className="learning-surface overflow-hidden">
         <div className="relative isolate overflow-hidden bg-calm-aurora px-5 py-5 md:px-6 md:py-6">
 
           <div className="relative flex flex-wrap items-start justify-between gap-5">
@@ -441,9 +442,30 @@ export default function FlashcardDeck({ cards, courseCode, variant = 'default' }
             </button>
           </div>
         </div>
-      </section>
+      </section>}
 
-      <section 
+      {isSemesterWorkspace && currentCard ? (
+        <section className="practice-flashcard" aria-label="Kartu belajar" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
+          <div className="practice-flashcard-tools">
+            <span>Kartu {activeIndex + 1} dari {totalCards}</span>
+            <div>
+              <button type="button" disabled={isSpinning || totalCards < 2} onClick={spinCards} aria-label="Acak kartu" title="Acak kartu"><Dices size={18} /></button>
+              {currentCard.id && <button type="button" aria-label="Tandai kartu sulit" title="Tandai kartu sulit" aria-pressed={Boolean(starredCards[currentCard.id])} onClick={event => toggleStar(event, currentCard.id)}><Star size={18} fill={starredCards[currentCard.id] ? 'currentColor' : 'none'} /></button>}
+            </div>
+          </div>
+          <div className="practice-flashcard-body">
+            <h4>{currentCard.front}</h4>
+            <p id={`${instructionId}-semester-answer`} className="practice-flashcard-answer" hidden={!flippedCards[activeIndex]}>{currentCard.back}</p>
+          </div>
+          <div className="practice-flashcard-controls">
+            <button type="button" onClick={handlePrev} disabled={isSpinning || totalCards < 2} aria-label="Kartu sebelumnya"><ChevronLeft size={22} /></button>
+            <button type="button" className="practice-primary" disabled={isSpinning} onClick={() => toggleFlip(activeIndex)} aria-expanded={Boolean(flippedCards[activeIndex])} aria-controls={`${instructionId}-semester-answer`}>
+              {flippedCards[activeIndex] ? 'Tutup jawaban' : 'Buka jawaban'}
+            </button>
+            <button type="button" onClick={handleNext} disabled={isSpinning || totalCards < 2} aria-label="Kartu berikutnya"><ChevronRight size={22} /></button>
+          </div>
+        </section>
+      ) : <section
         className="flashcard-gacha-stage relative isolate overflow-hidden rounded-[2rem] border border-line bg-elevated px-2 py-8 shadow-sm md:px-6 md:py-10"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
@@ -615,9 +637,9 @@ export default function FlashcardDeck({ cards, courseCode, variant = 'default' }
             <ChevronRight size={26} />
           </button>
         </div>
-      </section>
+      </section>}
 
-      {currentCard && (
+      {currentCard && (!isSemesterWorkspace || flippedCards[activeIndex]) && (
         <section className="learning-card rounded-[1.5rem] p-4 md:p-5">
           {isAkbiWorkspace ? (
             <div className="akbi-flashcard-mastery">
@@ -648,7 +670,7 @@ export default function FlashcardDeck({ cards, courseCode, variant = 'default' }
                       `Review Berikutnya: ${new Date(srsCards[currentCard.id].nextReviewDate).toLocaleDateString()}` : 
                       'Kartu Baru (Belum Direview)'}
                   </div>
-                  <h4 className="font-display text-lg font-bold text-[rgb(var(--color-text-title))]">{currentCard.front}</h4>
+                  {!isSemesterWorkspace && <h4 className="font-display text-lg font-bold text-[rgb(var(--color-text-title))]">{currentCard.front}</h4>}
                 </div>
               </div>
 

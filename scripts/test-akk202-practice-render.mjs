@@ -78,7 +78,7 @@ try {
   assert.ok(choice(questionCards()[0], quizzes[0].options[quizzes[0].answer]).textContent.endsWith('Jawaban benar'));
   assert.ok(questionCards()[0].textContent.includes(quizzes[0].explanation));
   await mount(React.createElement(EssayBank, { items: banks }));
-  assert.equal(container.querySelectorAll('.essay-question-card').length, 14);
+  assert.equal(container.querySelectorAll('.essay-question-card').length, 15);
   await React.act(async () => {
     [...container.querySelectorAll('.essay-question-card > button')].forEach(click);
   });
@@ -88,7 +88,7 @@ try {
       assert.ok(card.textContent.includes(text), 'All case fields remain visible and unchanged');
     }
   });
-  console.log('AKK202 practice render PASS: 360 text fields; 60 correct shuffled choices; wrong-answer feedback; 14 opened cases; currency regression rejected.');
+  console.log('AKK202 practice render PASS: 360 text fields; 60 correct shuffled choices; wrong-answer feedback; 15 opened cases; currency regression rejected.');
 } finally {
   if (mounted) await React.act(async () => mounted.unmount());
   await server.close(); dom.window.close();

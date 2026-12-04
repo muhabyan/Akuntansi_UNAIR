@@ -1,5 +1,5 @@
 // src/data/flashcards/akk202.ts
-// Flashcard komprehensif Akuntansi Keuangan Menengah II (AKK202) - 88 kartu (6 kartu per TM, TM 6 memuat 10 kartu; kartu TM 8 lama dihapus)
+// Flashcard komprehensif Akuntansi Keuangan Menengah II (AKK202) - kartu disusun berdasarkan RPP dan topik tiap pertemuan
 // Kartu TM 1-7 mengikuti bacaan kanonik src/data/akm2/modules/tm1.ts-tm7.ts; kartu yang isinya berubah memakai id akk202-v2-tmXX-YY.
 import type { AdvancedStudyCard } from '../../types';
 
@@ -365,58 +365,112 @@ export const AKK202_FC: AdvancedStudyCard[] = [
     "back": "Premium Liability = estimasi biaya neto penukaran − biaya penukaran yang sudah terjadi. Fluffy: 300.000 × 60% = 180.000 tutup; 180.000 ÷ 10 × (£2 − £1) = £18.000; dikurangi £6.000 = £12.000. Premium Expense 2025 £18.000 (Kieso p. 1047)."
   },
   {
-    "id": "akk202-v2-tm07-01",
+    "id": "akk202-v4-tm07-01",
     "phase": "pra-uts",
     "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "category": "Rumus",
+    "front": "Utang gaji bersih",
+    "back": "Gaji bruto dikurangi potongan pegawai. Potongan yang belum disetorkan menjadi utang yang tersendiri."
+  },
+  {
+    "id": "akk202-v4-tm07-02",
+    "phase": "pra-uts",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "category": "Mekanisme",
+    "front": "Pembayaran gaji yang sudah diakru",
+    "back": "Debit utang gaji, kredit kas. Beban sudah diakui pada saat gaji diakru."
+  },
+  {
+    "id": "akk202-v4-tm07-03",
+    "phase": "pra-uts",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "category": "Konsep",
+    "front": "Uang muka pelanggan",
+    "back": "Debit kas, kredit liabilitas kontrak. Akui pendapatan seiring pemenuhan kewajiban pelaksanaan."
+  },
+  {
+    "id": "akk202-v4-tm07-04",
+    "phase": "pra-uts",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "category": "Prosedur",
+    "front": "Pajak yang dipungut bagi pemerintah",
+    "back": "Catat jumlah yang dipungut sebagai utang. Penyetoran mendebit utang dan mengkredit kas."
+  },
+  {
+    "id": "akk202-v4-tm07-05",
+    "phase": "pra-uts",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "category": "Standar",
+    "front": "Refinancing diperoleh setelah tanggal pelaporan",
+    "back": "Hak yang baru timbul setelah tanggal pelaporan tidak mengubah klasifikasi saat itu. Pertimbangkan pengungkapan sesuai materialitas."
+  },
+  {
+    "id": "akk202-v4-tm07-06",
+    "phase": "pra-uts",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "category": "Standar",
+    "front": "Kovenan yang baru wajib dipenuhi sesudah tanggal pelaporan",
+    "back": "Tidak mengubah hak yang telah ada pada tanggal pelaporan, tetapi dapat memicu pengungkapan risiko pembayaran lebih awal."
+  },
+  {
+    "id": "akk202-v2-tm07-01",
+    "phase": "pra-uas",
+    "tm": 9,
+    "topic": "Liabilitas Jangka Panjang",
     "category": "Rumus",
     "front": "Harga Obligasi",
     "back": "Nilai kini pokok + nilai kini anuitas kupon, keduanya didiskontokan pada tarif efektif (pasar) per periode. Kupon = tarif efektif: pari; kupon di bawah tarif efektif: diskonto; kupon di atas tarif efektif: premi."
   },
   {
     "id": "akk202-v2-tm07-02",
-    "phase": "pra-uts",
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "phase": "pra-uas",
+    "tm": 9,
+    "topic": "Liabilitas Jangka Panjang",
     "category": "Mekanisme",
     "front": "Metode Bunga Efektif (IFRS 9)",
     "back": "Beban bunga = nilai tercatat awal periode × tarif efektif; kas = nominal × tarif kupon; selisihnya adalah amortisasi. Diskonto menambah dan premi mengurangi nilai tercatat sampai sama dengan nominal saat jatuh tempo; periode terakhir menyerap pembulatan."
   },
   {
     "id": "akk202-v2-tm07-03",
-    "phase": "pra-uts",
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "phase": "pra-uas",
+    "tm": 9,
+    "topic": "Liabilitas Jangka Panjang",
     "category": "Perbandingan",
     "front": "Pencatatan Diskonto/Premi: IFRS vs US GAAP",
     "back": "IFRS mencatat obligasi secara neto: diskonto atau premi langsung menambah/mengurangi Bonds Payable. US GAAP memakai akun terpisah Discount/Premium on Bonds Payable. Beban bunga dan nilai tercatat neto keduanya sama."
   },
   {
     "id": "akk202-v2-tm07-04",
-    "phase": "pra-uts",
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "phase": "pra-uas",
+    "tm": 9,
+    "topic": "Liabilitas Jangka Panjang",
     "category": "Prosedur",
     "front": "Penerbitan di Antara Tanggal Bunga dan Biaya Penerbitan",
     "back": "Di antara tanggal bunga, pembeli membayar harga ditambah bunga berjalan; bunga berjalan dikredit ke Interest Expense atau Interest Payable. Biaya penerbitan mengurangi kas bersih dan nilai tercatat awal Bonds Payable (bukan aset tangguhan) sehingga tarif efektif naik."
   },
   {
     "id": "akk202-v2-tm07-05",
-    "phase": "pra-uts",
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "phase": "pra-uas",
+    "tm": 10,
+    "topic": "Liabilitas Jangka Panjang",
     "category": "Hukum",
     "front": "Penghentian dan Modifikasi Utang",
-    "back": "Selisih tercatat − harga penebusan ke laba rugi. Utang ditukar saham (IFRIC 19): saham pada nilai wajar. Modifikasi substansial (selisih nilai kini ≥ 10% atau syarat berubah fundamental): utang lama dihentikan. Non-substansial: selisih ditangguhkan, diamortisasi."
+    "back": "Selisih antara nilai tercatat dan harga penebusan diakui dalam laba rugi. Uji kuantitatif 10% dan syarat kualitatif. Jika modifikasi non-substansial, hitung ulang nilai tercatat dari arus kas baru pada suku bunga efektif awal dan akui selisih penyesuaian dalam laba rugi (IFRS 9 B5.4.6)."
   },
   {
     "id": "akk202-v2-tm07-06",
-    "phase": "pra-uts",
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "phase": "pra-uas",
+    "tm": 10,
+    "topic": "Liabilitas Jangka Panjang",
     "category": "Standar",
     "front": "Opsi Nilai Wajar dan Penyajian Utang Jangka Panjang",
-    "back": "Dengan opsi nilai wajar, perubahan akibat risiko kredit entitas sendiri masuk OCI dan sisanya laba rugi. Bagian yang jatuh tempo dalam 12 bulan dipindahkan ke liabilitas jangka pendek. Solvabilitas: debt to assets dan times interest earned."
+    "back": "Untuk liabilitas yang ditetapkan pada FVTPL, porsi perubahan nilai wajar akibat risiko kredit sendiri umumnya ke OCI, kecuali menimbulkan atau memperbesar accounting mismatch dalam laba rugi."
   },
   {
     "id": "akk202-v3-tm09-01",

@@ -130,8 +130,9 @@ for (const tm of tms) {
   const reading = readings[tm];
   assert.equal(reading.tm, tm);
   const headings = reading.blocks.filter((block) => block.kind === 'h2');
-  assert.equal(headings.length, 7, `TM${tm}: five teaching sections, practice, toolkit`);
-  headings.forEach((heading, index) => assert.ok(heading.text.startsWith(`${index + 1}. `)));
+  assert.equal(headings.length, 8, `TM${tm}: five teaching sections, practice, toolkit, applied case`);
+  headings.slice(0, 7).forEach((heading, index) => assert.ok(heading.text.startsWith(`${index + 1}. `)));
+  assert.match(headings[7].text, /^Studi kasus:/);
   assert.equal(headings[5].text, '6. Worked Practice');
   assert.equal(headings[6].text, '7. Exam Toolkit');
   const text = JSON.stringify(reading);

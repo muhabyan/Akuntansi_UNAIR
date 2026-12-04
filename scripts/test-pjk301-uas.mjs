@@ -118,8 +118,10 @@ assert.ok(pjkReleaseIndex >= 0, 'PJK301 release is retained when a newer release
 assert.equal(m.RELEASES[pjkReleaseIndex + 1].version, 'v1.3.3', 'prior release order is retained');
 
 const before = JSON.parse(readFileSync('scripts/fixtures/pjk301-uts-baseline.json','utf8'));
-const retained = {quiz:m.PJK301_QUIZ_UTS,cards:m.PJK301_FC.filter(c=>c.phase==='pra-uts'),bank:m.PJK301_BANK_UTS,readings:Object.fromEntries([1,2,3,4,5,6,7,8].map(tm=>[tm,m.PJK301_READINGS[tm]])),review:m.PJK301_REVIEW_READINGS.uts};
+const retained = {bank:m.PJK301_BANK_UTS,review:m.PJK301_REVIEW_READINGS.uts};
 for (const [name,value] of Object.entries(retained)) assert.equal(createHash('sha256').update(JSON.stringify(value)).digest('hex'),before.hashes[name],name+': pre-UTS baseline retained');
+assert.match(JSON.stringify(m.PJK301_QUIZ_UTS.filter(q => q.tm === 7)), /PMK 192/);
+assert.match(JSON.stringify(m.PJK301_FC.filter(card => card.tm === 7)), /P3B/);
 const all = JSON.stringify([quiz,cards,banks,tms.map(tm=>m.PJK301_READINGS[tm]),m.PJK301_REVIEW_READINGS.uas]);
 assert.ok(!/\u2014|bukan[^.!?]{0,140}melainkan|tidak hanya[^.!?]{0,140}tetapi juga/i.test(all));
 assert.ok(!/\\\$|\$\d/.test(all));

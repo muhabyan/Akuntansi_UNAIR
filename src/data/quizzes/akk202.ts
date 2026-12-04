@@ -499,74 +499,84 @@ export const AKK202_QUIZ_UTS: QuizQuestion[] = [
     "explanation": "Estimasi tutup ditukar = 300.000 × 60% = 180.000; biaya estimasi penukaran = 180.000 ÷ 10 × (£2 − £1) = £18.000, karena pelanggan membayar £1 per mangkuk. Biaya penukaran yang sudah terjadi = 6.000 mangkuk × £1 = £6.000, sehingga Premium Liability = £18.000 − £6.000 = £12.000 dan Premium Expense 2025 = £18.000 (Kieso p. 1047)."
   },
   {
+    "id": "akk202-tm7-liability-1",
     "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
-    "difficulty": "advanced",
-    "q": "Foreman Cleaners menerbitkan obligasi €800.000, kupon 10% per tahun dibayar setiap 1 Juli dan 1 Januari, pada harga 84,95 untuk menghasilkan yield 12% (tanggal 1 Januari 2025). Berapa beban bunga pada 1 Juli 2025 dengan metode bunga efektif?",
-    "options": [
-      "€40.000",
-      "€40.776",
-      "€48.000",
-      "€81.552"
-    ],
-    "answer": 1,
-    "explanation": "Harga = 0,8495 × €800.000 = €679.600. Tarif efektif semesteran 12% ÷ 2 = 6%, sehingga beban bunga = €679.600 × 6% = €40.776. Kas kupon = €800.000 × 10% ÷ 2 = €40.000, dan selisih €776 menambah Bonds Payable."
-  },
-  {
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
-    "difficulty": "advanced",
-    "q": "Spencer plc menjual obligasi 10% bernilai jatuh tempo £3.000.000 seharga £2.783.724 pada 1 Januari 2025 (jatuh tempo 1 Januari 2030, bunga tahunan). Tarif efektifnya 12%. Berapa beban bunga tahun pertama?",
-    "options": [
-      "£300.000",
-      "£360.000",
-      "£334.047",
-      "£278.372"
-    ],
-    "answer": 2,
-    "explanation": "Beban bunga = nilai tercatat awal × tarif efektif = £2.783.724 × 12% = £334.046,88 ≈ £334.047. Kas kupon = £3.000.000 × 10% = £300.000, sehingga amortisasi diskonto £34.047 menaikkan nilai tercatat menjadi £2.817.771."
-  },
-  {
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
     "difficulty": "medium",
-    "q": "Jika tarif kupon obligasi lebih rendah dari tarif efektif (pasar), bagaimana harga penerbitan dan arah amortisasinya?",
+    "q": "Gaji bruto Rp80 juta dengan potongan pegawai Rp8 juta. Berapa utang gaji bersih?",
     "options": [
-      "Premi; amortisasi mengurangi nilai tercatat sampai nominal",
-      "Pari; tidak ada amortisasi",
-      "Diskonto; amortisasi mengurangi nilai tercatat",
-      "Diskonto; amortisasi menambah nilai tercatat sampai nominal"
-    ],
-    "answer": 3,
-    "explanation": "Kupon di bawah tarif efektif membuat obligasi dijual di bawah nominal (diskonto). Setiap periode beban bunga lebih besar dari kas kupon, dan selisihnya menambah nilai tercatat sampai sama dengan nominal saat jatuh tempo."
-  },
-  {
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
-    "difficulty": "medium",
-    "q": "Bagaimana perlakuan biaya penerbitan obligasi menurut IFRS?",
-    "options": [
-      "Dicatat sebagai aset Deferred Bond Issue Costs lalu diamortisasi",
-      "Mengurangi kas bersih dan nilai tercatat awal Bonds Payable, sehingga tarif efektif naik",
-      "Dibebankan seluruhnya pada tanggal penerbitan",
-      "Dikreditkan ke Interest Expense sepanjang umur obligasi"
-    ],
-    "answer": 1,
-    "explanation": "Biaya penerbitan mengurangi kas bersih dan nilai tercatat awal liabilitas; biaya itu tidak dicatat sebagai aset tangguhan (Kieso p. 1171, catatan kaki 3). Karena nilai tercatat awal lebih kecil, tarif efektif yang dipakai untuk amortisasi menjadi lebih tinggi."
-  },
-  {
-    "tm": 7,
-    "topic": "Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar",
-    "difficulty": "advanced",
-    "q": "Persyaratan utang dimodifikasi. Nilai kini arus kas baru, didiskontokan dengan tarif efektif awal, berbeda 10% atau lebih dari nilai tercatat utang lama. Bagaimana perlakuannya?",
-    "options": [
-      "Modifikasi substansial: utang lama dihentikan, utang baru dicatat pada nilai wajar, dan gain atau loss ke laba rugi",
-      "Utang lama tetap; hanya tarif bunga yang diubah secara prospektif",
-      "Selisih langsung dicatat ke OCI",
-      "Tidak ada jurnal sampai utang baru jatuh tempo"
+      "Rp72 juta",
+      "Rp80 juta",
+      "Rp88 juta",
+      "Rp8 juta"
     ],
     "answer": 0,
-    "explanation": "Selisih 10% atau lebih (atau perubahan fundamental syarat dan ketentuan) berarti modifikasi substansial: utang lama dihentikan dan utang baru dicatat pada nilai wajar, dengan gain atau loss di laba rugi. Bila selisihnya di bawah 10% dan syarat serta ketentuannya tidak berubah secara fundamental, utang lama tetap: selisihnya ditangguhkan lalu diamortisasi selama sisa umur utang pada tarif efektif historis (Kieso pp. 1129–1131 dan catatan kaki 14 di p. 1173)."
+    "explanation": "Utang gaji = Rp80 juta − Rp8 juta = Rp72 juta. Potongan Rp8 juta merupakan utang tersendiri.",
+    "sourceRef": "RPP AKM II pertemuan 6–7; Kieso IFRS 5e Bab 12; IAS 1, IAS 19 dan IFRS 15."
+  },
+  {
+    "id": "akk202-tm7-liability-2",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "difficulty": "medium",
+    "q": "Pelanggan membayar uang muka untuk barang yang belum diserahkan. Apa akun kredit saat menerima kas?",
+    "options": [
+      "Pendapatan penjualan",
+      "Liabilitas kontrak",
+      "Persediaan",
+      "Beban penjualan"
+    ],
+    "answer": 1,
+    "explanation": "Kas diakui saat diterima dan liabilitas kontrak diakui sampai perusahaan memenuhi kewajiban pelaksanaan.",
+    "sourceRef": "RPP AKM II pertemuan 6–7; Kieso IFRS 5e Bab 12; IAS 1, IAS 19 dan IFRS 15."
+  },
+  {
+    "id": "akk202-tm7-liability-3",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "difficulty": "medium",
+    "q": "Utang jangka pendek jatuh tempo tiga bulan setelah tanggal pelaporan. Perusahaan baru mendapatkan hak refinancing lebih dari 12 bulan sesudah tanggal pelaporan. Apa klasifikasinya?",
+    "options": [
+      "Ekuitas",
+      "Tidak lancar",
+      "Lancar",
+      "Aset lancar"
+    ],
+    "answer": 2,
+    "explanation": "Klasifikasi memakai hak yang sudah ada pada tanggal pelaporan. Perjanjian berikutnya dapat perlu diungkapkan.",
+    "sourceRef": "RPP AKM II pertemuan 6–7; Kieso IFRS 5e Bab 12; IAS 1, IAS 19 dan IFRS 15."
+  },
+  {
+    "id": "akk202-tm7-liability-4",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "difficulty": "medium",
+    "q": "Kapan kovenan utang memengaruhi hak menunda penyelesaian pada tanggal pelaporan?",
+    "options": [
+      "Setiap kovenan untuk tahun berikutnya",
+      "Hanya jika bank memeriksa sebelum tanggal pelaporan",
+      "Hanya saat debitur membayar bunga",
+      "Saat entitas wajib mematuhinya pada atau sebelum tanggal pelaporan"
+    ],
+    "answer": 3,
+    "explanation": "Kewajiban memenuhi kovenan pada atau sebelum tanggal pelaporan memengaruhi hak saat itu, meskipun verifikasi dilakukan kemudian.",
+    "sourceRef": "RPP AKM II pertemuan 6–7; Kieso IFRS 5e Bab 12; IAS 1, IAS 19 dan IFRS 15."
+  },
+  {
+    "id": "akk202-tm7-liability-5",
+    "tm": 7,
+    "topic": "Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "difficulty": "medium",
+    "q": "Perusahaan membayar potongan penggajian yang telah diakui sebagai utang. Apa jurnalnya?",
+    "options": [
+      "Dr Utang potongan penggajian, Cr Kas",
+      "Dr Beban gaji, Cr Kas",
+      "Dr Kas, Cr Utang potongan penggajian",
+      "Dr Beban gaji, Cr Pendapatan"
+    ],
+    "answer": 0,
+    "explanation": "Penyetoran menghapus liabilitas yang sudah tercatat, tanpa membebankan gaji untuk kedua kalinya.",
+    "sourceRef": "RPP AKM II pertemuan 6–7; Kieso IFRS 5e Bab 12; IAS 1, IAS 19 dan IFRS 15."
   }
 ];
 
