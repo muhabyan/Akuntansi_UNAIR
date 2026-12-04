@@ -8,6 +8,26 @@ const oauthKey = 'akuntansihub:google-sign-in';
 const accountEndpoint = import.meta.env.VITE_SUPABASE_URL;
 const publicKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+async function googleAvailable() {
+  if (!import.meta.env.DEV) {
+    try {
+      const response = await fetch('/api/auth-providers', { signal: AbortSignal.timeout(4500) });
+      if (response.ok) {
+        const { google } = await response.json();
+        if (typeof google === 'boolean') return google;
+      }
+    } catch { /* Try the auth service directly if the same-origin check is unavailable. */ }
+  }
+  const response = await fetch(new URL('/auth/v1/settings', accountEndpoint), {
+    headers: { apikey: publicKey },
+    signal: AbortSignal.timeout(4500),
+  });
+  if (!response.ok) throw new Error('Layanan akun sedang tidak dapat dijangkau.');
+  const { external } = await response.json();
+  if (typeof external?.google !== 'boolean') throw new Error('Status login Google belum bisa diperiksa.');
+  return external.google;
+}
+
 function GoogleMark() {
   return <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
     <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5.1h6.6c3.9-3.6 6.1-8.7 6.1-14.9Z" />
@@ -50,13 +70,7 @@ export default function AccountPage({ onReturn }: { onReturn: () => void }) {
     setBusy('google');
     try {
       if (!accountEndpoint || !publicKey) throw new Error('Layanan akun belum terhubung di lingkungan ini.');
-      const settings = await fetch(new URL('/auth/v1/settings', accountEndpoint), {
-        headers: { apikey: publicKey },
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!settings.ok) throw new Error('Layanan akun sedang tidak dapat dijangkau.');
-      const available = await settings.json();
-      if (available.external?.google !== true) throw new Error('Login Google belum aktif. Gunakan email untuk masuk.');
+      if (!await googleAvailable()) throw new Error('Login Google belum aktif untuk AkuntansiHub. Masuk dengan email sementara ini.');
       const redirectTo = new URL('/login', window.location.origin).href;
       const { data, error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: 'google', options: { redirectTo, skipBrowserRedirect: true },
