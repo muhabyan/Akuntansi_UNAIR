@@ -22,6 +22,8 @@ import { withTableTitles } from '../../data/courses/tableTitles';
 import { getPostUtsRange, inPostUtsRange, postUtsLabel, REVIEW_UAS_TM, REVIEW_UTS_TM } from '../../lib/postUts';
 import type { ContentBlock, Course, CourseTabId, Reading } from '../../types';
 import { getArsipFiles } from '../../data/arsipRegistry';
+import { SEMESTERS } from '../../data/courseData';
+import { semesterThreeCases } from '../../data/courses/semesterThreeCases';
 import ArsipViewerTab from '../ArsipViewerTab';
 
 import CourseSidebar from './CourseSidebar';
@@ -29,6 +31,7 @@ import LearningScope from './LearningScope';
 import QuickPractice, { QuickPracticeLink } from './QuickPractice';
 import { useLearningJournal } from '../../hooks/useLearningJournal';
 import CourseHeader from './CourseHeader';
+import { LessonDecision } from './SemesterReadingCover';
 import CourseBlockCard from './CourseBlockCard';
 import ReadingStudyPath, { studyBlockId } from './ReadingStudyPath';
 import { renderText } from './MarkdownContent';
@@ -178,6 +181,10 @@ function isWideLearningBlock(block: ContentBlock) {
   ].includes(block.kind);
 }
 
+const semesterThreeCourses = new Set(SEMESTERS.find(semester => semester.number === 3)?.groups.flatMap(
+  group => group.courses.map(course => course.code),
+));
+
 // ----------------- DETAIL BACAAN TATAP MUKA -----------------
 function ReadingPanel({
   reading: sourceReading,
@@ -207,6 +214,8 @@ function ReadingPanel({
   toggle: (key: string) => void;
 }) {
   const reading = useMemo(() => withTableTitles(sourceReading), [sourceReading]);
+  const semesterThree = semesterThreeCourses.has(courseCode);
+  const decision = semesterThreeCases[courseCode]?.[reading.tm];
   const readingDocumentRef = useRef<HTMLDivElement>(null);
   const key = materialKey(courseCode, reading.tm);
   useEscapeToBack(reading.layout === 'layered', onBack);
@@ -361,6 +370,7 @@ function ReadingPanel({
     <div
       className={`learning-reader reading-layout grid min-w-0 gap-6 lg:grid-cols-[minmax(0,64rem)_12.5rem] lg:justify-center${sharedFrame ? ` ${SHARED_FRAME_CLASS}` : ''}`}
       data-outline-expanded={desktopOutlineOpen}
+      data-semester-three={semesterThree || undefined}
     >
       <article
         data-learning-reading
@@ -415,12 +425,13 @@ function ReadingPanel({
           </button>
         </div>
 
-        <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} postUtsLabel={postLabel} reviewKind={reviewKind} />
-        <ReadingStudyPath reading={reading} courseCode={courseCode} />
+        <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} semesterThree={semesterThree} postUtsLabel={postLabel} reviewKind={reviewKind} />
+        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)} />
         <QuickPracticeLink />
+        {decision && <LessonDecision item={decision} conceptId="materi-utama" />}
 
         <SharedFrameContext.Provider value={sharedFrame}>
-          <div ref={readingDocumentRef} className={`reading-document akbi-reading-flow min-w-0${(courseCode === 'SII306') ? ' sia-reading-document' : ''}`}>
+          <div id={semesterThree ? 'materi-utama' : undefined} tabIndex={semesterThree ? -1 : undefined} ref={readingDocumentRef} className={`reading-document akbi-reading-flow min-w-0${(courseCode === 'SII306') ? ' sia-reading-document' : ''}`}>
             <div className="space-y-6 md:space-y-8">
               {reading.blocks.map((block, index) => {
                 const previousBlock = reading.blocks[index - 1];
@@ -690,7 +701,7 @@ function MaterialCard({
         type="button"
         onClick={onOpen}
         aria-label={`Buka TM ${tmNum}: ${reading.title}`}
-        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg text-xs font-bold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 dark:text-blue-400 dark:hover:bg-blue-950/40 dark:hover:text-blue-300 md:px-3"
+        className="course-meeting-open flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors md:px-3"
       >
         <BookOpen size={14} /> <span className="hidden sm:inline">Buka</span>
       </button>

@@ -8,12 +8,14 @@ import { renderText } from './MarkdownContent';
 import { BackToTopButton, estimateLayeredReading, InlineMarkdown, isSourceOnly, SourceLine } from './LayeredBlocks';
 import { getReadingBlockId } from './ReadingOutline';
 import { getReadingSubtitle } from './readingPresentation';
+import SemesterReadingCover from './SemesterReadingCover';
 
 interface CourseHeaderProps {
   courseName: string;
   reading: Reading;
   onBack: () => void;
   showZenControl?: boolean;
+  semesterThree?: boolean;
   /** Label blok kedua mata kuliah ini, mis. "TM 9–15" atau "TM 8–14" (mengikuti kontrak). */
   postUtsLabel?: string;
   /** Diisi bila halaman ini ulasan (Review UTS atau Review UAS), bukan TM biasa. */
@@ -141,7 +143,7 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
   );
 }
 
-export default function CourseHeader({ courseName, reading, onBack, showZenControl = true, postUtsLabel = 'TM 8–14', reviewKind }: CourseHeaderProps) {
+export default function CourseHeader({ courseName, reading, onBack, showZenControl = true, semesterThree = false, postUtsLabel = 'TM 8-14', reviewKind }: CourseHeaderProps) {
   const [zenMode, setZenMode] = useState(false);
   const context = getReadingContext(reading, postUtsLabel, reviewKind);
 
@@ -180,9 +182,10 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
   return (
     <>
       <ReadingProgress />
-      {layered && <LayeredEntry courseName={courseName} reading={reading} onBack={onBack} badge={context.badge} phase={context.phase} />}
+      {semesterThree && <SemesterReadingCover reading={reading} courseName={courseName} badge={context.badge} onBack={onBack} />}
+      {!semesterThree && layered && <LayeredEntry courseName={courseName} reading={reading} onBack={onBack} badge={context.badge} phase={context.phase} />}
       {layered && <BackToTopButton />}
-      {!layered && <header className="reading-header study-reading-cover mb-6 border-b border-gray-200 pb-6 dark:border-gray-800 md:mb-8 md:pb-8">
+      {!semesterThree && !layered && <header className="reading-header study-reading-cover mb-6 border-b border-gray-200 pb-6 dark:border-gray-800 md:mb-8 md:pb-8">
         <div className="study-reading-meta mb-5 flex items-center justify-between gap-3">
           <button type="button" onClick={onBack} className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-gray-100 hover:text-blue-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-blue-300" aria-label={`Kembali ke daftar materi ${courseName}`}>
             <ArrowLeft size={17} className="shrink-0" /> <span className="truncate">Daftar materi</span>

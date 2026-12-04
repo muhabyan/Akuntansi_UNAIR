@@ -210,7 +210,7 @@ body.zen-mode-active #main-content[data-study-workspace] .reading-toolbar { top:
 @media (max-width: 767px) {
   #main-content[data-study-workspace] { padding-top: calc(var(--site-header-h) + 13px); }
   [data-study-workspace] .study-path + div { padding-top: 0; }
-  #main-content[data-study-workspace]:has(.study-reading-cover) > :is(div,.reading-shell) { margin-top: 0; }
+  #main-content[data-study-workspace]:has(:is(.study-reading-cover,.semester-reading-cover)) > :is(div,.reading-shell) { margin-top: 0; }
   [data-study-workspace] .study-reading-cover { padding-inline: 16px; }
   [data-study-workspace] .reading-document { padding-inline: 10px; }
   [data-study-workspace] .reading-block-anchor { scroll-margin-top: max(6rem, calc(var(--site-header-h) + 52px)); }
@@ -340,8 +340,11 @@ body.zen-mode-active #main-content[data-study-workspace] .reading-toolbar { top:
 .course-meetings > article :is(button:not(:disabled):hover,button:focus-visible) { color: var(--study-accent); }
 .course-meetings > article > button:first-child:not(:disabled) { min-height: 44px; }
 .course-meetings > article button > div:first-child > span { color: var(--study-muted); }
-.course-meetings > article button[aria-label^="Buka TM"] { border-radius: 99px; background: var(--study-soft); }
-.course-meetings > article [aria-label^="Buka TM"]:hover { background: var(--study-action); color: var(--study-cover-ink); }
+.course-meetings > article button.course-meeting-open { border-radius: 99px; background: var(--study-soft); }
+.course-meetings > article button.course-meeting-open:is(:hover, :focus-visible) {
+  background: var(--study-action);
+  color: var(--study-cover-ink);
+}
 [data-study-workspace] .study-reading-cover :is(.reading-course-phase,.reading-meeting-badge) { font-size: .8rem; font-weight: 630; color: var(--study-accent); letter-spacing: normal; text-transform: none; }
 [data-study-workspace] .study-reading-cover .reading-meeting-badge { display: inline-flex; padding: 5px 10px; border-radius: 999px; background: var(--study-page); }
 [data-study-workspace] .reading-document { border-radius: 20px; }

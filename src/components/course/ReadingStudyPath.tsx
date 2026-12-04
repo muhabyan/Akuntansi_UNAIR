@@ -1,10 +1,20 @@
 import { ArrowDownRight } from 'lucide-react';
+import type { MouseEvent } from 'react';
 import type { ContentBlock, Reading } from '../../types';
 import { getReadingBlockId } from './ReadingOutline';
 import ReadingScheduleAction from './ReadingScheduleAction';
 
 export function studyBlockId(block: ContentBlock, index: number) {
   return getReadingBlockId(block, index) ?? `bagian-${index + 1}`;
+}
+
+export function jumpToReadingBlock(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const destination = document.getElementById(id);
+  if (!destination) return;
+  event.preventDefault();
+  destination.focus({ preventScroll: true });
+  destination.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 function containsStudyBlock(block: ContentBlock, kinds: ReadonlySet<ContentBlock['kind']>): boolean {
@@ -19,8 +29,9 @@ const exercises = new Set<ContentBlock['kind']>([
   'self-check', 'practice-box', 'solution-reveal', 'interactive-match', 'table-fill', 'journal-builder', 't-account-builder', 'builder',
 ]);
 
-export default function ReadingStudyPath({ reading, courseCode }: { reading: Reading; courseCode: string }) {
+export default function ReadingStudyPath({ reading, courseCode, hasDecision = false }: { reading: Reading; courseCode: string; hasDecision?: boolean }) {
   const targets = new Map<string, string>();
+  if (hasDecision) targets.set('uji-nalar', 'Uji nalar');
 
   function add(label: string, test: (block: ContentBlock) => boolean) {
     const index = reading.blocks.findIndex(test);
@@ -37,7 +48,7 @@ export default function ReadingStudyPath({ reading, courseCode }: { reading: Rea
   return (
     <nav className="reading-study-path" aria-label="Jalan pintas dalam materi">
       {targets.size > 1 && [...targets].map(([id, label]) => (
-        <a key={id} href={`#${id}`}><ArrowDownRight size={16} aria-hidden="true" />{label}</a>
+        <a key={id} href={`#${id}`} onClick={event => jumpToReadingBlock(event, id)}><ArrowDownRight size={16} aria-hidden="true" />{label}</a>
       ))}
       <ReadingScheduleAction courseCode={courseCode} tm={reading.tm} />
     </nav>
