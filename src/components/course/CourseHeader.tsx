@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowLeft, BookOpen, Check, Clock, Maximize, Minimize, Target } from 'lucide-react';
 import type { Reading } from '../../types';
+import { CourseToolsButton } from '../StudyUtilityDock';
 import { REVIEW_UAS_TM, REVIEW_UTS_TM } from '../../lib/postUts';
 import { renderText } from './MarkdownContent';
 import { BackToTopButton, estimateLayeredReading, InlineMarkdown, isSourceOnly, SourceLine } from './LayeredBlocks';
@@ -82,7 +83,7 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
       href={`#${fondasiId}`}
       onClick={(event) => {
         event.preventDefault();
-        document.getElementById(fondasiId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById(fondasiId)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
       }}
       className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 text-sm font-bold text-white transition-colors hover:bg-blue-700"
     >
@@ -95,11 +96,12 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
         <button type="button" onClick={onBack} className="-ml-2 inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-gray-100 hover:text-blue-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-blue-300" aria-label={`Kembali ke daftar materi ${courseName}`}>
           <ArrowLeft size={17} className="shrink-0" /> <span className="truncate">Daftar materi</span>
         </button>
-        <span className="hidden text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 sm:inline">
+        <CourseToolsButton />
+        <span className="reading-course-phase hidden text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 sm:inline">
           <span className="text-blue-600 dark:text-blue-400">{courseName}</span> / {phase}
         </span>
         <span className="ml-auto flex items-center gap-2 text-xs">
-          <span className="rounded-md bg-blue-50 px-2 py-1 font-bold text-blue-700 dark:bg-blue-950/45 dark:text-blue-300">{badge}</span>
+          <span className="reading-meeting-badge rounded-md bg-blue-50 px-2 py-1 font-bold text-blue-700 dark:bg-blue-950/45 dark:text-blue-300">{badge}</span>
           <span className="inline-flex items-center gap-1 text-gray-500 dark:text-gray-400" title={reading.coreReadingMinutes ? 'Estimasi Inti dari paket bacaan, termasuk visual dan self-check' : `${readingTime.words} kata di Fondasi dan isi utama, 180 kata per menit`}>
             <Clock size={13} aria-hidden="true" /> Sekitar {reading.coreReadingMinutes ?? readingTime.minutes} menit baca
           </span>
@@ -185,6 +187,7 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
           <button type="button" onClick={onBack} className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-gray-500 transition-colors hover:bg-gray-100 hover:text-blue-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-blue-300" aria-label={`Kembali ke daftar materi ${courseName}`}>
             <ArrowLeft size={17} className="shrink-0" /> <span className="truncate">Daftar materi</span>
           </button>
+          <CourseToolsButton />
           {showZenControl && !zenMode && (
             <button type="button" onClick={toggleZenMode} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-gray-200 px-3 text-sm font-bold text-gray-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-gray-700 dark:text-gray-300 dark:hover:border-blue-800 dark:hover:bg-blue-950/35 dark:hover:text-blue-300" title="Masuk ke Zen Mode">
               <Maximize size={16} />
@@ -193,20 +196,21 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em]">
+        <div className="reading-course-phase flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold uppercase tracking-[0.14em]">
           <span className="text-blue-600 dark:text-blue-400">{courseName}</span>
           <span className="text-gray-400 dark:text-gray-600" aria-hidden="true">/</span>
           <span className="text-gray-500 dark:text-gray-400">{context.phase}</span>
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-          <span className="rounded-md bg-blue-50 px-2 py-1 font-bold text-blue-700 dark:bg-blue-950/45 dark:text-blue-300">{context.badge}</span>
+          <span className="reading-meeting-badge rounded-md bg-blue-50 px-2 py-1 font-bold text-blue-700 dark:bg-blue-950/45 dark:text-blue-300">{context.badge}</span>
         </div>
-        {reading.ref && <div className="mt-1 max-w-[70ch]"><SourceLine text={`Sumber: ${reading.ref}`} /></div>}
+
 
         <h1 className="mt-4 max-w-[24ch] text-2xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-3xl sm:leading-[1.2] md:text-[42px] md:leading-[1.15]">
           {reading.title}
         </h1>
+        {reading.ref && <div className="mt-1 max-w-[70ch]"><SourceLine text={`Sumber: ${reading.ref}`} /></div>}
         <div className="mt-4 max-w-[720px] text-base leading-[1.65] text-secondary md:text-[18px]">
           {renderText(reading.intro)}
         </div>

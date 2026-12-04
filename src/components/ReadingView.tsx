@@ -14,7 +14,9 @@ import TTSPlayer from './TTSPlayer';
 import LearningScope from './course/LearningScope';
 import QuickPractice, { QuickPracticeLink } from './course/QuickPractice';
 import CourseHeader from './course/CourseHeader';
-import ReadingOutline, { buildReadingOutline, getReadingBlockId } from './course/ReadingOutline';
+import ReadingOutline, { buildReadingOutline } from './course/ReadingOutline';
+import ReadingStudyPath, { studyBlockId } from './course/ReadingStudyPath';
+import '../styles/learning-reader.css';
 
 interface ReadingViewProps {
   course: Course;
@@ -400,8 +402,8 @@ export default function ReadingView({ course, tm, onBack, onSelectTm }: ReadingV
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable) {
+      const target = e.target instanceof Element ? e.target : null;
+      if (e.defaultPrevented || target?.closest('input, textarea, select, button, a, [contenteditable="true"], [role="dialog"], [role="region"], .overflow-x-auto')) {
         return;
       }
       
@@ -436,9 +438,10 @@ export default function ReadingView({ course, tm, onBack, onSelectTm }: ReadingV
   return (
     <LearningScope key={`${course.code}:${tm}`} courseCode={course.code} tm={tm} reading={reading}>
     <div className="-mt-16 mx-auto max-w-7xl px-4 md:px-8">
-      <div className="reading-layout grid min-w-0 gap-8 lg:grid-cols-[minmax(0,48rem)_16.5rem] xl:grid-cols-[minmax(0,50rem)_17.5rem] lg:justify-center xl:gap-10">
+      <div className="learning-reader reading-layout grid min-w-0 gap-8 lg:grid-cols-[minmax(0,48rem)_16.5rem] xl:grid-cols-[minmax(0,50rem)_17.5rem] lg:justify-center xl:gap-10">
         <article data-learning-reading className="min-w-0 pb-6">
           <CourseHeader courseName={course.name} reading={reading} onBack={onBack} />
+          <ReadingStudyPath reading={reading} courseCode={course.code} />
           <QuickPracticeLink />
 
           <div className="mb-6"><TTSPlayer title={reading.title} intro={reading.intro} blocks={reading.blocks} /></div>
@@ -446,7 +449,7 @@ export default function ReadingView({ course, tm, onBack, onSelectTm }: ReadingV
 
           <div className="reading-document min-w-0">
             {reading.blocks.map((block: ContentBlock, index: number) => (
-              <div key={index} id={getReadingBlockId(block, index)} className="reading-block-anchor min-w-0 scroll-mt-24 md:scroll-mt-0">
+              <div key={index} id={studyBlockId(block, index)} tabIndex={-1} className={`reading-block-anchor min-w-0 scroll-mt-24 md:scroll-mt-0${block.kind === 'p' ? ' learning-narrative' : ''}`}>
                 <Block block={block} />
               </div>
             ))}

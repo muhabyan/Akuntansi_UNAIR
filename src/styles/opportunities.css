@@ -202,7 +202,7 @@
 .opportunity-content { padding-block: clamp(15px, 2.6vw, 36px) 57px; }
 .opportunity-filter {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem) minmax(8rem, 12rem);
   align-items: end;
   gap: 10px;
 }
@@ -265,7 +265,7 @@
   flex-wrap: wrap;
   gap: 3px 12px;
 }
-.opportunity-filter-status > div {
+.opportunity-filter-status > [role="group"] {
   gap: 0 2px;
   padding: 3px;
   border-radius: 27px;
@@ -282,6 +282,10 @@
 .opportunity-filter-status button:is(:hover, :focus-visible) { color: var(--opp-ink); background: var(--opp-surface); }
 .opportunity-filter-status button[aria-pressed=true] { color: var(--opp-action-ink); background: var(--opp-action); }
 .opportunity-result { padding-inline: 7px; color: var(--opp-muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.opportunity-filter-status .opportunity-result-controls { gap: 3px 5px; }
+.opportunity-result-controls .opportunity-reset { padding-inline: 9px; text-decoration: underline; text-underline-offset: .23em; }
+.opportunity-results { scroll-margin-top: calc(var(--site-header-h, 64px) + 12px); }
+.opportunity-results > .opportunity-empty { display: grid; justify-items: start; gap: 12px; margin-block: 22px; }
 .opportunity-watch-note { margin-top: 13px; color: var(--opp-muted); }
 .opportunity-last-check { color: var(--opp-muted); font-size: .85rem; }
 
@@ -483,7 +487,8 @@ body:has(.opportunity-dialog[open]) { overflow: hidden; }
   .opportunity-forms { top: 34%; right: -15%; width: 83%; height: 83%; opacity: .42; }
   .opportunity-hero-bottom { margin-top: 14px; }
   .opportunity-feature { margin-left: 0; }
-  .opportunity-filter { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .opportunity-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .opportunity-filter .opportunity-search { grid-column: 1 / -1; }
   .opportunity-topics { margin-block: 0 4px; gap: 1px 3px; }
   .opportunity-topics button { padding-inline: 6px; }
   .opportunity-rail { grid-auto-columns: min(83%, 21rem); }

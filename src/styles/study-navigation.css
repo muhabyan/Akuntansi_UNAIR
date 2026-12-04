@@ -49,6 +49,7 @@ nav[data-study-nav] .global-nav-link {
 }
 nav[data-study-nav] .global-nav-link::after { content: none; }
 nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link):is([aria-current], [aria-expanded="true"]) {
+  color: var(--nav-ink);
   background: var(--nav-wash);
 }
 nav[data-study-nav] .corporate-island-brand { color: var(--nav-ink); }
@@ -61,6 +62,36 @@ nav[data-study-nav] .ah-nav-account {
   border-radius: 999px;
   padding-inline: 15px;
 }
+.ah-nav-profile {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 11px;
+  border: 1px solid var(--nav-line, currentColor);
+  border-radius: 999px;
+  color: var(--nav-ink, inherit);
+  font-size: .81rem;
+  font-weight: 620;
+}
+.ah-nav-profile svg { flex: none; }
+.ah-nav-profile > span {
+  min-width: 0;
+  max-width: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+nav[data-study-nav] .ah-nav-profile:is(:hover, :focus-visible) {
+  color: var(--nav-ink);
+  background: var(--nav-wash);
+}
+nav[data-study-nav] .corporate-menu-account {
+  border-color: var(--nav-line);
+}
+nav[data-study-nav] .corporate-menu-account .ah-nav-profile { width: 100%; }
+nav[data-study-nav] .corporate-menu-account .ah-nav-profile > span { max-width: none; }
 nav[data-study-nav] .corporate-island-content :is(.ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger) {
   width: 44px;
   height: 44px;
@@ -96,6 +127,7 @@ nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ux-v2-theme-tog
 @media (hover: hover) and (pointer: fine) {
   nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link):hover,
   nav[data-study-nav] .corporate-island-content :is(.ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger):hover {
+    color: var(--nav-ink);
     background: var(--nav-wash);
   }
   nav[data-study-nav] .ah-nav-account:hover {
@@ -103,7 +135,7 @@ nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ux-v2-theme-tog
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ah-nav-account, .ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger) {
+  nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ah-nav-account, .ah-nav-profile, .ux-v2-theme-toggle, .notification-trigger, .navbar-compact-search-trigger) {
     transition: background-color 180ms var(--nav-ease), scale 140ms var(--nav-ease);
   }
   nav[data-study-nav] :is(.global-nav-link, .ah-nav-compact-link, .ah-nav-account):active { scale: .97; }
@@ -157,6 +189,13 @@ nav[data-study-nav] :is(.glass-menu-section .eyebrow, .ah-quiz-index h2) { font-
   }
   .ah-nav-study-sections > button:is(:hover, :focus-visible, [aria-pressed="true"]) {
     background: var(--nav-wash);
+  }
+  .ah-nav-study-sections .ah-nav-install {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-inline-start: auto;
+    color: var(--nav-muted);
   }
 }
 @media (width >= 80rem) {

@@ -1,0 +1,83 @@
+.learning-reader {
+  --learn-paper: var(--study-canvas, #f8f7f2);
+  --learn-panel: var(--study-page, #fff);
+  --learn-ink: var(--study-ink, #213c33);
+  --learn-muted: var(--study-muted, #53665b);
+  --learn-accent: var(--study-accent, #294f42);
+  --learn-border: var(--study-line, #ccd7cb);
+  font-family: var(--study-font, Inter, system-ui, sans-serif);
+}
+
+.learning-reader > article[data-learning-reading] {
+  background: var(--learn-panel);
+  border-color: var(--learn-border);
+  color: var(--learn-ink);
+  min-width: 0;
+}
+
+.learning-reader .reading-header h1 {
+  width: min(100%, 31ch);
+  max-width: none;
+  font: 590 clamp(1.9rem, 4.1vw, 3.65rem)/1.08 var(--study-font, Inter, sans-serif);
+  letter-spacing: -.027em;
+  color: var(--learn-ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.learning-reader .reading-header h1 + div,
+.learning-reader .learning-narrative {
+  max-width: 66ch;
+  font-size: clamp(1.0625rem, 1.65vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.learning-reader .learning-narrative :is(p, li) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.learning-reader .reading-layout,
+.learning-reader .reading-document { min-width: 0; }
+
+.learning-reader .reading-toolbar {
+  background: var(--learn-panel);
+  border-color: var(--learn-border);
+  box-shadow: 0 1px 4px rgb(7 18 22 / 10%);
+}
+
+.learning-reader .reading-study-path :focus-visible,
+.learning-reader .reading-block-anchor:focus-visible {
+  outline: 2px solid var(--learn-accent);
+  outline-offset: 3px;
+}
+
+.reading-study-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 18px;
+  margin: 0 0 clamp(18px, 4vw, 36px);
+}
+
+.reading-study-path :is(a, .reading-add-schedule) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-weight: 700;
+  font-size: .9375rem;
+  color: var(--learn-accent);
+}
+
+.reading-study-path :is(a, .reading-add-schedule):hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 639px) {
+  .learning-reader > article[data-learning-reading] { max-width: 100%; }
+  .learning-reader .reading-toolbar { margin-bottom: 12px; }
+  .learning-reader .reading-header { margin-bottom: 12px; padding-bottom: 14px; }
+  .learning-reader .reading-header > :first-child { margin-bottom: 12px; }
+  .learning-reader .reading-header h1 { font-size: clamp(1.75rem, 7.5vw, 2.2rem); }
+  .learning-reader .reading-header h1 + div, .learning-reader .learning-narrative { line-height: 1.6; }
+  .reading-study-path { column-gap: 13px; }
+}

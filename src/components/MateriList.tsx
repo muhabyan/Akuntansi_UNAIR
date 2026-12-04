@@ -56,7 +56,7 @@ export default function MateriList({ course, range, onOpenReading }: MateriListP
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white/75 dark:border-gray-700 dark:bg-gray-800/60">
+      <div className="course-meetings">
         {materials.map((material) => {
           const key = materialKey(course.code, material.tm);
           const checked = isDone(key);

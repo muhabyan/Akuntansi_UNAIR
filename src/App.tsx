@@ -730,6 +730,7 @@ export default function App() {
         </div>
       </header> : <Navbar
         isHome={isHomeLanding}
+        inCatalog={Boolean(studyRoute)}
         isGuide={isGuideView}
         isOpportunities={isOpportunitiesView}
         corporatePreview={isCorporatePreview}
@@ -818,7 +819,7 @@ export default function App() {
                 onOpenCourseDirectly={handleOpenCourseDirectly}
               />
             ) : (
-              <SemesterView semester={activeSemester} onBack={goHome} onCourseClick={openCourse} />
+              <SemesterView semester={activeSemester} onCourseClick={openCourse} />
             )}
           </Suspense>
         </ErrorBoundary>

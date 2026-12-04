@@ -29,6 +29,7 @@ interface NavbarProps {
   isHome?: boolean;
   isGuide?: boolean;
   isOpportunities?: boolean;
+  inCatalog?: boolean;
   corporatePreview?: boolean;
   onHome: () => void;
   onCatalog?: () => void;
@@ -49,6 +50,7 @@ function NavBtn({
   compact = false,
   controls,
   id,
+  current = 'page',
 }: {
   label: string;
   onClick: MouseEventHandler<HTMLButtonElement>;
@@ -56,13 +58,10 @@ function NavBtn({
   compact?: boolean;
   controls?: string;
   id?: string;
+  current?: 'page' | 'location';
 }) {
   const buttonClass = compact
-    ? `ah-nav-compact-link flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${
-        isActive
-          ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/35 dark:text-blue-300'
-          : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
-      }`
+    ? 'ah-nav-compact-link flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors'
     : `global-nav-link ${isActive ? 'is-active' : ''}`;
 
   return (
@@ -71,7 +70,7 @@ function NavBtn({
       id={id}
       onClick={onClick}
       aria-expanded={controls ? isActive : undefined}
-      aria-current={!controls && isActive ? 'page' : undefined}
+      aria-current={!controls && isActive ? current : undefined}
       aria-controls={isActive ? controls : undefined}
       className={buttonClass}
     >
@@ -81,7 +80,7 @@ function NavBtn({
   );
 }
 
-export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, onSelectOpportunities, isHome = false, isGuide = false, isOpportunities = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
+export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMaterial, theme, onToggleTheme, onSelectReport, onSelectGuide, onSelectOpportunities, isHome = false, isGuide = false, isOpportunities = false, inCatalog = false, corporatePreview = false, isQuietThemeControl = false }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<NavMenu>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -91,6 +90,8 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const { user, loading, signIn } = useAuth();
+  const nickname = typeof user?.user_metadata?.nickname === 'string' ? user.user_metadata.nickname.trim() : '';
+  const profileName = nickname || user?.email?.split('@')[0] || 'Profil';
   const navRef = useRef<HTMLElement>(null);
   const islandRow = useRef<HTMLDivElement>(null);
   const mobileSearchTrigger = useRef<HTMLButtonElement>(null);
@@ -346,7 +347,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
 
           <div className="corporate-island-content flex min-w-0 flex-1 items-center justify-end gap-2 lg:gap-3">
             <div className="corporate-island-links hidden shrink-0 items-center gap-0.5 lg:flex">
-              {isHome ? <a href={corporatePreview ? "#course-catalog" : "#katalog-semester"} className="global-nav-link" onClick={closeMenus}>Katalog</a> : <NavBtn label="Katalog" onClick={handleCatalog} />}
+              {isHome ? <a href={corporatePreview ? "#course-catalog" : "#katalog-semester"} className="global-nav-link" onClick={closeMenus}>Katalog</a> : <NavBtn label="Katalog" onClick={handleCatalog} isActive={inCatalog} current="location" />}
 
               <div className="relative" id="tour-materi">
                 <NavBtn
@@ -424,9 +425,9 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
               <div className="corporate-island-account hidden items-center lg:flex">
                 {!loading && (
                   user ? (
-                    <button onClick={() => setProfileModalOpen(true)} className="text-sm font-semibold text-gray-800 dark:text-white flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition shadow-sm" title="Profil & Nickname">
-                      <UserCircle2 size={16} className="text-blue-600 dark:text-blue-400" />
-                      <span className="truncate max-w-[100px]">{user.user_metadata?.nickname || user.email?.split('@')[0]}</span>
+                    <button type="button" onClick={() => { closeMenus(); setProfileModalOpen(true); }} className="ah-nav-profile" aria-label={`Buka profil ${profileName}`}>
+                      <UserCircle2 size={18} aria-hidden="true" />
+                      <span>{profileName}</span>
                     </button>
                   ) : (
                     <button onClick={() => { closeMenus(); signIn(); }} className="ah-nav-account text-sm font-semibold text-white bg-[#182632] hover:bg-[#263b4d] dark:bg-accent dark:text-gray-950 dark:hover:bg-blue-300 px-4 py-1.5 rounded-full transition shadow-sm">
@@ -435,7 +436,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                   )
                 )}
               </div>
-              {deferredPrompt && (
+              {deferredPrompt && corporatePreview && (
                 <button
                   onClick={handleInstallClick}
                   className="hidden items-center gap-1.5 rounded-full border border-accent bg-surface px-3 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10 md:flex"
@@ -478,7 +479,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
               ? <a href="#katalog-semester" onClick={closeMenus}>
                 <span className="ah-phone-icon"><LibraryBig size={21} aria-hidden="true" /></span> Katalog
               </a>
-              : <button type="button" onClick={handleCatalog}>
+              : <button type="button" onClick={handleCatalog} aria-current={inCatalog ? 'location' : undefined}>
                 <span className="ah-phone-icon"><LibraryBig size={21} aria-hidden="true" /></span> Katalog
               </button>}
             {onSelectOpportunities && (
@@ -512,7 +513,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
             </div>}
             {!mobileSearch && <>
             {deferredPrompt && (
-              <NavBtn label="Install Aplikasi (Offline)" onClick={handleInstallClick} compact />
+              <NavBtn label="Pasang aplikasi" onClick={handleInstallClick} compact />
             )}
             {corporatePreview && (isHome ? <a className="archive-mobile-link" href={corporatePreview ? "#course-catalog" : "#katalog-semester"} onClick={closeMenus}>
               Pilih semester {corporatePreview && <ArrowDownRight size={18} aria-hidden="true" />}
@@ -522,14 +523,14 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
             <NavBtn id="navbar-mobile-quiz" label="Kuis" isActive={activeMenu === 'quiz'} controls={megaPanelId} onClick={event => toggleMenu('quiz', event.currentTarget)} compact />
             <NavBtn id="navbar-mobile-laporan" label="Laporan" isActive={activeMenu === 'laporan'} controls={megaPanelId} onClick={event => toggleMenu('laporan', event.currentTarget)} compact />
             <NavBtn id="navbar-mobile-tools" label="Alat belajar" controls={megaPanelId} onClick={event => toggleMenu('tools', event.currentTarget)} compact />
-            {onSelectGuide && <NavBtn label="Panduan belajar" onClick={() => { closeMenus(); onSelectGuide(); }} compact />}
+            {onSelectGuide && <NavBtn label="Panduan belajar" onClick={() => { closeMenus(); onSelectGuide(); }} compact isActive={isGuide} />}
             
             <div className="corporate-menu-account mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
               {!loading && (
                 user ? (
-                  <button onClick={() => { setProfileModalOpen(true); setMobileOpen(false); }} className="w-full text-left text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-2 py-2 px-3 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg">
-                    <UserCircle2 size={18} />
-                    <span className="truncate">{user.user_metadata?.nickname || user.email}</span>
+                  <button type="button" onClick={() => { closeMenus(); setProfileModalOpen(true); }} className="ah-nav-profile" aria-label={`Buka profil ${profileName}`}>
+                    <UserCircle2 size={18} aria-hidden="true" />
+                    <span>{profileName}</span>
                   </button>
                 ) : (
                   <button onClick={() => { signIn(); setMobileOpen(false); }} className="ah-nav-account w-full text-center text-sm font-semibold text-white bg-[#182632] hover:bg-[#263b4d] dark:bg-accent dark:text-gray-950 dark:hover:bg-blue-300 px-4 py-2 rounded-lg transition shadow-sm">
@@ -562,6 +563,11 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                     {menuLabels[section]}
                   </button>
                 ))}
+                {deferredPrompt && (
+                  <button type="button" className="ah-nav-install" onClick={handleInstallClick}>
+                    <Download size={16} aria-hidden="true" /> Pasang aplikasi
+                  </button>
+                )}
               </section>
             )}
             {mobileOpen && (

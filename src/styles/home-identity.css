@@ -111,20 +111,17 @@ html:has(.ah-entrance)::-webkit-scrollbar { display: none; }
 }
 .ah-entrance-copy h1 > span { display: block; }
 .ah-entrance-copy .ah-subject-line {
-  display: grid;
-  width: max-content;
-  max-width: 100%;
-  grid-template-columns: minmax(0, 5.64em) auto;
+  display: flex;
+  justify-content: center;
   align-items: baseline;
-  column-gap: .17em;
+  column-gap: .2em;
   margin: .08em auto 0;
   white-space: nowrap;
 }
 .ah-typed-word {
-  min-width: 0;
-  color: var(--accent);
-  text-align: right;
+  color: #3e7052;
 }
+.dark .ah-typed-word { color: #9ed0a9; }
 .ah-typed-word::after {
   content: '';
   display: inline-block;

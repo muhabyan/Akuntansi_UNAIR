@@ -30,6 +30,7 @@ import QuickPractice, { QuickPracticeLink } from './QuickPractice';
 import { useLearningJournal } from '../../hooks/useLearningJournal';
 import CourseHeader from './CourseHeader';
 import CourseBlockCard from './CourseBlockCard';
+import ReadingStudyPath, { studyBlockId } from './ReadingStudyPath';
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
 import ProgressCheckbox from './ProgressCheckbox';
@@ -39,10 +40,14 @@ import FlashcardGrid from './FlashcardGrid';
 import BankQuestionList from './BankQuestionList';
 import PrepReadingList from './PrepReadingList';
 import { useEscapeToBack } from './escapeToBack';
+import { readingMeeting, readingPath } from '../../lib/readingLocation';
+import { keepStudioCourseContext } from '../studio/studio-course-link';
+import { courseHasDraftReadings } from '../../data/courses/readingPublication';
 import { SHARED_FRAME_CLASS, SharedFrameContext, usesSharedFrame } from './readingFrame';
-import ReadingOutline, { buildReadingOutline, DESKTOP_OUTLINE_STORAGE_KEY, getReadingBlockId, readingOutlineLabel, useReadingOutlineActive } from './ReadingOutline';
+import ReadingOutline, { buildReadingOutline, DESKTOP_OUTLINE_STORAGE_KEY, readingOutlineLabel, useReadingOutlineActive } from './ReadingOutline';
 import { type TabType } from './CourseTabs';
 import '../../styles/sia-reading.css';
+import '../../styles/learning-reader.css';
 
 interface CourseLayoutProps {
   course: Course;
@@ -343,7 +348,7 @@ function ReadingPanel({
   }, [isFirst, isLast, onPrev, onNext, onBack]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [reading.tm]);
 
   useEffect(() => {
@@ -354,7 +359,7 @@ function ReadingPanel({
   return (
     <LearningScope courseCode={courseCode} tm={reading.tm} reading={reading}>
     <div
-      className={`reading-layout grid min-w-0 gap-6 lg:grid-cols-[minmax(0,64rem)_12.5rem] lg:justify-center${sharedFrame ? ` ${SHARED_FRAME_CLASS}` : ''}`}
+      className={`learning-reader reading-layout grid min-w-0 gap-6 lg:grid-cols-[minmax(0,64rem)_12.5rem] lg:justify-center${sharedFrame ? ` ${SHARED_FRAME_CLASS}` : ''}`}
       data-outline-expanded={desktopOutlineOpen}
     >
       <article
@@ -411,6 +416,7 @@ function ReadingPanel({
         </div>
 
         <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} postUtsLabel={postLabel} reviewKind={reviewKind} />
+        <ReadingStudyPath reading={reading} courseCode={courseCode} />
         <QuickPracticeLink />
 
         <SharedFrameContext.Provider value={sharedFrame}>
@@ -438,6 +444,8 @@ function ReadingPanel({
                       {formulaRun.map(({ block: formulaBlock, index: originalIndex }) => (
                         <div
                           key={originalIndex}
+                          id={studyBlockId(formulaBlock, originalIndex)}
+                          tabIndex={-1}
                           className={`reading-block-anchor min-w-0 scroll-mt-40 md:scroll-mt-[3.75rem] ${formulaNeedsFullWidth(formulaBlock) ? 'reading-exam-formula--wide' : ''}`}
                         >
                           <CourseBlockCard block={formulaBlock} isSimulation={isSimulation} enableLegalStyling={courseCode === 'PJK201' || courseCode === 'PJK301'} enableEconomicStyling={courseCode === 'EKT109'} enableEditorialReading />
@@ -450,8 +458,9 @@ function ReadingPanel({
                 return (
                   <div
                     key={index}
-                    id={getReadingBlockId(block, index)}
-                    className={`reading-block-anchor min-w-0 scroll-mt-40 md:scroll-mt-[3.75rem] ${isWideLearningBlock(block) ? 'reading-wide-block' : 'reading-prose-block'}`}
+                    id={studyBlockId(block, index)}
+                    tabIndex={-1}
+                    className={`reading-block-anchor min-w-0 scroll-mt-40 md:scroll-mt-[3.75rem] ${isWideLearningBlock(block) ? 'reading-wide-block' : 'reading-prose-block'}${block.kind === 'p' ? ' learning-narrative' : ''}`}
                   >
                     <CourseBlockCard block={block} isSimulation={isSimulation} enableLegalStyling={courseCode === 'PJK201' || courseCode === 'PJK301'} enableEconomicStyling={courseCode === 'EKT109'} enableEditorialReading />
                   </div>
@@ -514,8 +523,7 @@ function UniversalCourseDashboard({
   if (nextTm === null) return null;
 
   return (
-    <section className="relative mb-6 overflow-hidden rounded-xl border border-line bg-surface px-5 py-5 md:flex md:items-center md:justify-between md:gap-6 md:px-6" aria-labelledby="course-next-step-title">
-      <div className="pointer-events-none absolute -right-10 -top-16 h-36 w-36 rounded-full bg-blue-400/10 blur-2xl" />
+    <section className="course-resume" aria-labelledby="course-next-step-title">
       <div className="relative min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
           {isComplete ? 'Tinjau kembali' : 'Titik belajar berikutnya'}
@@ -694,6 +702,7 @@ function MaterialCard({
 export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm = null, onBack }: CourseLayoutProps) {
   const isSiaCourse = course.code === 'SII306';
   const { isDone, toggle } = useStudyProgress();
+  const hasDraftReadings = courseHasDraftReadings(course.code);
   const [activeTab, setActiveTab] = useState<TabType>(() => mapInitialTab(initialTab));
   const learningJournal = useLearningJournal();
   const [searchQuery, setSearchQuery] = useState('');
@@ -711,9 +720,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     setSelectedReviewKey(null);
     // A TM opened from outside the course page (e.g. the home page's schedule) gets its own history entry like one
     // opened from the list, so Back returns to the course page instead of leaving it.
-    if (initialTm !== null && window.history.state?.akuntansihub_tm !== initialTm) {
+    if (initialTm !== null && readingMeeting(window.location.search) !== initialTm) {
       try {
-        window.history.pushState({ akuntansihub_tm: initialTm, akuntansihub_list_depth: isSiaCourse ? 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', window.location.pathname);
+        window.history.pushState({ akuntansihub_tm: initialTm, akuntansihub_list_depth: isSiaCourse ? 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', keepStudioCourseContext(readingPath(course.code, initialTm)));
       } catch {
         // ignore
       }
@@ -885,7 +894,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     setSelectedMeetingTm(tm);
     setSelectedReviewKey(null);
     try {
-      window.history.pushState({ akuntansihub_tm: tm, akuntansihub_list_depth: isSiaCourse ? (window.history.state?.akuntansihub_list_depth ?? 0) + 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', window.location.pathname);
+      window.history.pushState({ akuntansihub_tm: tm, akuntansihub_list_depth: isSiaCourse ? (window.history.state?.akuntansihub_list_depth ?? 0) + 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', keepStudioCourseContext(readingPath(course.code, tm)));
     } catch {
       // ignore
     }
@@ -896,7 +905,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     setSelectedMeetingTm(null);
     setSelectedReviewKey(key);
     try {
-      window.history.pushState({ akuntansihub_review: key, akuntansihub_list_depth: isSiaCourse ? (window.history.state?.akuntansihub_list_depth ?? 0) + 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', window.location.pathname);
+      window.history.pushState({ akuntansihub_review: key, akuntansihub_list_depth: isSiaCourse ? (window.history.state?.akuntansihub_list_depth ?? 0) + 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', keepStudioCourseContext(window.location.pathname));
     } catch {
       // ignore
     }
@@ -911,6 +920,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     if (window.history.state?.akuntansihub_tm || window.history.state?.akuntansihub_review) {
       window.history.back();
     } else {
+      if (readingMeeting(window.location.search) !== null) {
+        window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
+      }
       setSelectedMeetingTm(null);
       setSelectedReviewKey(null);
     }
@@ -918,8 +930,11 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
 
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
-      if (e.state?.akuntansihub_tm) {
-        setSelectedMeetingTm(e.state.akuntansihub_tm);
+      const previousMeeting = e.state?.akuntansihub_tm;
+      const meeting = readingMeeting(window.location.search) ??
+        (Number.isInteger(previousMeeting) && previousMeeting >= 1 && previousMeeting <= 40 ? previousMeeting : null);
+      if (meeting !== null) {
+        setSelectedMeetingTm(meeting);
         setSelectedReviewKey(null);
       } else if (e.state?.akuntansihub_review) {
         setSelectedMeetingTm(null);
@@ -938,9 +953,26 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     setSearchQuery('');
     setSelectedMeetingTm(null);
     setSelectedReviewKey(null);
+    if (readingMeeting(window.location.search) !== null) {
+      window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
+    }
   };
 
   const currentIdx = selectedMeetingTm !== null ? availableTms.indexOf(selectedMeetingTm) : -1;
+
+  if (hasDraftReadings) {
+    return (
+      <section className="learning-reader mx-auto max-w-3xl px-5 py-10" aria-labelledby="unpublished-course-title">
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary" onClick={onBack}>
+          <ChevronLeft size={17} aria-hidden="true" /> Kembali
+        </button>
+        <p className="mt-8 text-sm text-secondary">{course.code} · {course.sks} SKS</p>
+        <h1 id="unpublished-course-title" className="mt-2 text-3xl font-bold text-ink">{course.name}</h1>
+        <h2 className="mt-8 text-lg font-semibold text-ink">Materi sedang disiapkan</h2>
+        <p className="mt-2 max-w-prose text-secondary">Bacaan dan latihan mata kuliah ini akan dibuka setelah ditinjau.</p>
+      </section>
+    );
+  }
 
   if (isLoadingContent) {
     return (
@@ -963,8 +995,8 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
 
 
   return (
-    <div className={`mx-auto ${currentReading ? 'reading-shell -mt-16 max-w-[80rem] px-4 md:mt-0' : '-mt-12 max-w-5xl px-4 md:mt-0 md:px-8'}`}>
-      <div className="flex flex-col">
+    <div className={`mx-auto ${currentReading ? 'reading-shell -mt-16 max-w-[80rem] px-4 md:mt-0' : 'course-index-shell'}`}>
+      <div className={currentReading ? undefined : 'course-index'}>
         {!currentReading && (
           <CourseSidebar
             course={course}
@@ -975,7 +1007,6 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
               setSelectedMeetingTm(null);
               setSelectedReviewKey(null);
             }}
-            percent={stats.percent}
             completedCount={stats.completed}
             totalCount={stats.total}
             tabs={tabs}
@@ -984,7 +1015,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
           />
         )}
 
-        <main className="relative min-w-0 flex-1 pb-10">
+        <div className={currentReading ? 'min-w-0' : 'course-index-content'}>
           {currentReading ? (
             <ReadingPanel
               // Reset transient answers/drafts when the course, TM, or review changes.
@@ -1023,13 +1054,13 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
                 />
               )}
 
-              <div className="mb-6 border-b border-gray-200 dark:border-gray-700 pb-5">
+              <div className="course-section-heading">
                 {searchQuery ? (
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Hasil Pencarian Global</span>
-                    <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
-                      Mencari: &quot;{searchQuery}&quot;
-                    </h1>
+                    
+                    <h2 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
+                      Hasil untuk “{searchQuery}”
+                    </h2>
                     <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                       Menemukan {filteredTms.length + filteredSpecialReviewCount + filteredToolkitCount} materi yang cocok.
                     </p>
@@ -1037,10 +1068,10 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
                 ) : (
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Materi utama</span>
-                      <h1 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
+                      
+                      <h2 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
                         {tabs.find((t) => t.id === activeTab)?.label}
-                      </h1>
+                      </h2>
                     </div>
                     {(activeTab === 'pra_uts' || activeTab === 'pra_uas') && (
                       <div className="flex items-center gap-2">
@@ -1071,7 +1102,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
 
               {(activeTab === 'pra_uts' || activeTab === 'pra_uas' || searchQuery) && (
                 <div>
-                  <div className="overflow-hidden rounded-xl border border-gray-200 bg-white/70 dark:border-gray-700 dark:bg-gray-800/55">
+                  <div className="course-meetings">
                     {filteredTms.length === 0 && pendingTms.length === 0 && filteredSpecialReviewCount === 0 && filteredToolkitCount === 0 ? (
                       <div className="bg-gray-50 py-12 text-center text-sm text-gray-500 dark:bg-gray-800/50 dark:text-gray-400">Tidak ada materi yang cocok.</div>
                     ) : (
@@ -1179,7 +1210,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
               {activeTab === 'arsip' && !searchQuery && <ArsipViewerTab files={getArsipFiles(course.code)} />}
             </>
           )}
-        </main>
+        </div>
       </div>
     </div>
   );

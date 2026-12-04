@@ -85,13 +85,20 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
     <div className="study-guide">
       <header className="guide-opening">
         <div className="guide-intro-grid">
-          <div>
+          <div className="guide-book" aria-hidden="true">
+            <div className="guide-book-motion">
+              <span className="guide-book-cover" />
+              <span className="guide-book-page guide-book-page-left" />
+              <span className="guide-book-page guide-book-page-right" />
+            </div>
+          </div>
+          <div className="guide-intro-copy">
             <h1>Panduan belajar</h1>
             <p>Pilih kegiatan untuk menemukan langkah dan pintasan yang kamu perlukan.</p>
+            <a className="guide-primary" href="/#course-catalog" onClick={openHomeSection('course-catalog')}>
+              Buka katalog <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
-          <a className="guide-primary" href="/#course-catalog" onClick={openHomeSection('course-catalog')}>
-            Buka katalog <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
         </div>
       </header>
 
