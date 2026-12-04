@@ -3,7 +3,7 @@ import { ArrowDown, ArrowLeft, CheckCircle2, Clock, RotateCcw } from 'lucide-rea
 import type { Reading } from '../../types';
 import type { LessonCase } from '../../data/courses/semesterThreeCases';
 import { CourseToolsButton } from '../StudyUtilityDock';
-import { estimateLayeredReading, InlineMarkdown, isSourceOnly } from './LayeredBlocks';
+import { estimateLayeredReading, estimateReadingTime, InlineMarkdown, isSourceOnly } from './LayeredBlocks';
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
 import { jumpToReadingBlock } from './ReadingStudyPath';
@@ -11,7 +11,8 @@ import { jumpToReadingBlock } from './ReadingStudyPath';
 export default function SemesterReadingCover({ reading, courseName, badge, onBack }: {
   reading: Reading; courseName: string; badge: string; onBack: () => void;
 }) {
-  const minutes = reading.coreReadingMinutes ?? estimateLayeredReading(reading.blocks).minutes;
+  const estimate = reading.layout === 'layered' ? estimateLayeredReading : estimateReadingTime;
+  const minutes = reading.coreReadingMinutes ?? estimate(reading.blocks).minutes;
   const sourceOnly = isSourceOnly(reading.intro);
   const reference = reading.ref ?? (sourceOnly ? reading.intro : '');
   return <header className="semester-reading-cover">

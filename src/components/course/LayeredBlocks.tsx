@@ -316,9 +316,11 @@ function countWords(block: ContentBlock): number {
 
 /** Reading time from layers 2 (Fondasi) and 3 (main sections) only, at 180 words per minute. */
 export function estimateLayeredReading(blocks: ContentBlock[]) {
-  const words = blocks
-    .filter((block) => block.kind === 'section' && block.layer !== 'latihan')
-    .reduce((sum, block) => sum + countWords(block), 0);
+  return estimateReadingTime(blocks.filter(block => block.kind === 'section' && block.layer !== 'latihan'));
+}
+
+export function estimateReadingTime(blocks: ContentBlock[]) {
+  const words = blocks.reduce((sum, block) => sum + countWords(block), 0);
   return { words, minutes: Math.max(1, Math.round(words / 180)) };
 }
 
