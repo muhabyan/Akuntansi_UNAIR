@@ -32,6 +32,7 @@ import QuickPractice, { QuickPracticeLink } from './QuickPractice';
 import { useLearningJournal } from '../../hooks/useLearningJournal';
 import CourseHeader from './CourseHeader';
 import { LessonDecision } from './SemesterReadingCover';
+import Pph21Workshop, { PPH21_EXAMPLE_ID, PPH21_PRACTICE_ID } from './Pph21Workshop';
 import CourseBlockCard from './CourseBlockCard';
 import ReadingStudyPath, { studyBlockId } from './ReadingStudyPath';
 import { renderText } from './MarkdownContent';
@@ -220,6 +221,7 @@ function ReadingPanel({
   const reading = useMemo(() => withTableTitles(sourceReading), [sourceReading]);
   const semesterThree = semesterThreeCourses.has(courseCode);
   const decision = semesterThreeCases[courseCode]?.[reading.tm];
+  const hasPph21Workshop = courseCode === 'PJK301' && reading.tm === 9;
   const readingDocumentRef = useRef<HTMLDivElement>(null);
   const key = materialKey(courseCode, reading.tm);
   useEscapeToBack(reading.layout === 'layered', onBack);
@@ -430,7 +432,8 @@ function ReadingPanel({
         </div>
 
         <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} semesterThree={semesterThree} postUtsLabel={postLabel} reviewKind={reviewKind} />
-        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)} />
+        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)}
+          workshop={hasPph21Workshop ? { exampleId: PPH21_EXAMPLE_ID, practiceId: PPH21_PRACTICE_ID } : undefined} />
         <QuickPracticeLink />
         {decision && <LessonDecision item={decision} conceptId="materi-utama" />}
 
@@ -485,6 +488,7 @@ function ReadingPanel({
           </div>
         </SharedFrameContext.Provider>
 
+        {hasPph21Workshop && <Pph21Workshop />}
         <QuickPractice reading={reading} />
         <footer className="reading-completion reading-prose-block mt-14 border-t border-gray-200 pt-7 dark:border-gray-800 md:mt-16 md:pt-8">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">Selesai membaca?</p>
