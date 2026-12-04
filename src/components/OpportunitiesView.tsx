@@ -308,6 +308,53 @@ function OpportunityDetails({ item, today, viaPointer, onClose }: { item: Opport
 
 type StatusFilter = OpportunityStatus | 'all';
 
+interface CampusAnnouncementFeed {
+  checkedAt: string | null;
+  items: { title: string; url: string; source: string }[];
+  availableSources: number;
+  totalSources: number;
+}
+
+function CampusAnnouncements() {
+  const [feed, setFeed] = useState<CampusAnnouncementFeed | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/opportunity-announcements', { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Sumber sedang tidak tersedia');
+        const data: CampusAnnouncementFeed = await response.json();
+        if (!controller.signal.aborted) setFeed(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setUnavailable(true);
+      });
+    return () => controller.abort();
+  }, []);
+
+  return <aside className="opportunity-campus" aria-labelledby="opportunity-campus-title">
+    <h2 id="opportunity-campus-title">Pengumuman kampus</h2>
+    <p>Diambil dari FEB dan HIMA Akuntansi UNAIR. Buka pengumuman untuk mengecek edisi, tenggat, dan syarat peserta.</p>
+    {feed?.checkedAt && <p className="opportunity-last-check">
+      Sumber dibaca <DateLabel day={todayInJakarta(new Date(feed.checkedAt))} />
+      {feed.availableSources < feed.totalSources && ` · ${feed.availableSources} dari ${feed.totalSources} sumber tersedia`}
+    </p>}
+    {feed && <ul className="opportunity-campus-list">
+      {feed.items.map(item => <li key={item.url}>
+        <a href={item.url} target="_blank" rel="noopener noreferrer">
+          <span>{item.source}</span>
+          <strong>{item.title}</strong>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </li>)}
+    </ul>}
+    {unavailable && <p className="opportunity-last-check">
+      Pembaruan sumber sedang tidak tersedia. Buka arsip resmi lewat tautan di bawah.
+    </p>}
+  </aside>;
+}
+
 export default function OpportunitiesView() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('all');
@@ -448,9 +495,11 @@ export default function OpportunitiesView() {
             </div>
           )}
         </div>
+        <CampusAnnouncements />
         <aside className="opportunity-sources" aria-labelledby="opportunity-sources-title">
           <h2 id="opportunity-sources-title">Jelajahi sumber</h2>
           {lastOpportunityCheck && <p className="opportunity-last-check">Verifikasi terbaru <DateLabel day={lastOpportunityCheck} /></p>}
+          <a href="https://feb.unair.ac.id/category/mahasiswa/beasiswa/">Arsip beasiswa FEB UNAIR</a>
           <a href="https://feb.unair.ac.id/category/agenda-ormawa/agenda-hima-s1-akuntansi/">Agenda HIMA Akuntansi UNAIR</a>
           <a href="https://kemahasiswaan.unair.ac.id/tentang-beasiswa/">Kemahasiswaan UNAIR</a>
           <a href="https://satubeasiswa.kemdiktisaintek.go.id/beasiswa">SatuBeasiswa</a>
