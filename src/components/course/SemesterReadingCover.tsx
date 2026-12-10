@@ -3,7 +3,7 @@ import { ArrowDown, ArrowLeft, CheckCircle2, Clock, RotateCcw } from 'lucide-rea
 import type { Reading } from '../../types';
 import type { LessonCase } from '../../data/courses/semesterThreeCases';
 import { CourseToolsButton } from '../StudyUtilityDock';
-import { estimateLayeredReading, estimateReadingTime, InlineMarkdown, isSourceOnly } from './LayeredBlocks';
+import { estimateLayeredReading, estimateReadingTime, isSourceOnly } from './LayeredBlocks';
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
 import { getReadingBlockId } from './ReadingOutline';
@@ -46,11 +46,11 @@ export default function SemesterReadingCover({ reading, courseName, courseCode, 
         </a>}
         {objectives.length > 0 && <details>
           <summary>Tujuan belajar</summary>
-          <ul>{objectives.map((objective, index) => <li key={index}><InlineMarkdown text={objective} /></li>)}</ul>
+          <ul>{objectives.map((objective, index) => <li key={index}>{renderText(objective, { unwrapParagraph: true })}</li>)}</ul>
         </details>}
         {(reference || primarySources.length > 0) && <details className="academic-reading-sources">
           <summary>{primarySources.length > 0 ? 'Sumber bacaan dan rujukan resmi' : 'Sumber bacaan'}</summary>
-          {reference && <p><InlineMarkdown text={reference} /></p>}
+          {reference && <div className="academic-reading-reference">{renderText(reference)}</div>}
           {primarySources.length > 0 && <ul>{primarySources.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>}
         </details>}
       </div>

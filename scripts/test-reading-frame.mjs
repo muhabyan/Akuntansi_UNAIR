@@ -97,9 +97,11 @@ try {
       frame: layout?.classList.contains(frame.SHARED_FRAME_CLASS) ?? false,
       tables: tables.length,
       desktopHiddenBelowLg: tables.filter((t) => t.closest('.hidden.lg\\:block')).length,
-      retainedColumns: tables.filter((t) => !t.closest('.hidden.lg\\:block') && (t.classList.contains('min-w-[520px]') || t.classList.contains('min-w-[840px]')) && t.closest('.akbi-table-scroll')).length,
+      desktopHiddenBelowSm: tables.filter((t) => t.closest('.hidden.sm\\:block')).length,
+      retainedColumns: tables.filter((t) => !t.closest('.hidden.lg\\:block, .hidden.sm\\:block') && (t.classList.contains('min-w-[520px]') || t.classList.contains('min-w-[840px]')) && t.closest('.akbi-table-scroll')).length,
       stacked: document.querySelectorAll('.layered-stacked-table').length,
       stackedHiddenFromLg: [...document.querySelectorAll('.layered-stacked-table')].filter((s) => s.closest('.lg\\:hidden')).length,
+      stackedHiddenFromSm: [...document.querySelectorAll('.layered-stacked-table')].filter((s) => s.closest('.sm\\:hidden')).length,
     };
   };
   for (const [code, tm] of [['AKA201', 1], ['PJK301', 1], ['PJK301', 9], ['PJK301', 14]]) {
@@ -109,8 +111,13 @@ try {
     const at = `${code} TM${tm}`;
     check(state.frame, `${at}: reading layout carries the shared frame class`);
     check(state.tables > 0 || code === 'PJK301', `${at}: has tables to check`, JSON.stringify(state));
-    check(state.desktopHiddenBelowLg + state.retainedColumns === state.tables, `${at}: every table has prose cards or retained columns in a local scroll region`, JSON.stringify(state));
-    check(state.stacked === state.desktopHiddenBelowLg && state.stackedHiddenFromLg === state.stacked, `${at}: every hidden desktop table has phone cards, hidden from 1024px`, JSON.stringify(state));
+    check(state.desktopHiddenBelowLg + state.desktopHiddenBelowSm + state.retainedColumns === state.tables, `${at}: every table has prose cards or retained columns in a local scroll region`, JSON.stringify(state));
+    check(
+      state.stacked === state.desktopHiddenBelowLg + state.desktopHiddenBelowSm &&
+      state.desktopHiddenBelowLg === state.stackedHiddenFromLg && state.desktopHiddenBelowSm === state.stackedHiddenFromSm,
+      `${at}: every responsive table has matching cards at the same breakpoint`,
+      JSON.stringify(state),
+    );
     // Stacked cards: labels shaped differently from values, a bolder title, values and prose marked as ink text.
     const has = (el, ...classes) => classes.every((c) => el.classList.contains(c));
     const labels = [...document.querySelectorAll('.layered-stacked-table dt')];

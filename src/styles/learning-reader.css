@@ -166,6 +166,18 @@
 }
 .learning-reader .reading-document :is(figcaption, .course-journal-note) { color: var(--learn-muted); }
 .learning-reader .reading-document .katex { color: inherit; }
+.learning-reader .reading-document pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: .75rem;
+  border: 1px solid var(--learn-border);
+  border-radius: .5rem;
+  background: var(--study-soft);
+  color: var(--learn-ink);
+  font-size: .875rem;
+  line-height: 1.55;
+}
 
 [data-editorial-reading] .reading-study-path {
   gap: 5px;
