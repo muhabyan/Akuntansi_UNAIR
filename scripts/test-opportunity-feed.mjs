@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectFeed, findRegistrationDeadline, parseSourceIndex, readBounded, SOURCES, validFeed } from '../lib/opportunity-feed.mjs';
+import { collectFeed, findPublicationDay, findRegistrationDeadline, parseSourceIndex, readBounded, SOURCES, validFeed } from '../lib/opportunity-feed.mjs';
 
 const now = new Date('2026-12-10T22:17:00Z');
 const [scholarship, competition] = SOURCES;
@@ -26,6 +26,9 @@ test('ambiguous, impossible, and unrelated dates never become deadlines', () => 
   assert.equal(findRegistrationDeadline('<article>Pengumuman dipublikasikan 18 Desember 2026.</article>'), null);
   assert.equal(findRegistrationDeadline(detail.replace('</article>', 'Pendaftaran ditutup 19 Desember 2026.</article>')), null);
   assert.equal(findRegistrationDeadline('<footer>Batas akhir pendaftaran 18 Desember 2026.</footer>'), null);
+  assert.equal(findPublicationDay('<meta content="2026-12-09T10:00:00+07:00" property="article:published_time"/>'), '2026-12-09');
+  assert.equal(findPublicationDay('<article><time datetime="2026-12-10">10 Desember</time></article>'), '2026-12-10');
+  assert.equal(findPublicationDay(detail), null);
 });
 
 test('collect, retain snapshots per source on errors, and keep a changed deadline', async () => {

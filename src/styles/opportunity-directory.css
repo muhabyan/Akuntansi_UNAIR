@@ -1,0 +1,136 @@
+.opportunities .directory-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(22px, 6vw, 100px);
+  padding-block: calc(var(--site-header-h, 64px) + clamp(26px, 5vw, 80px)) clamp(24px, 5vw, 70px);
+}
+
+.directory-heading h1 {
+  font: 640 clamp(3rem, 8vw, 8rem)/.9 var(--opp-font);
+  letter-spacing: -.076em;
+  margin: 0;
+}
+
+.directory-heading h1 span {
+  font-weight: 500;
+  color: var(--opp-action);
+}
+
+.directory-heading p {
+  max-width: 40ch;
+  margin-block: 1.2rem;
+  color: var(--opp-muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.directory-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.directory-header-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid var(--opp-line);
+  border-radius: .7rem;
+  color: var(--opp-ink);
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.directory-header-actions a:first-child {
+  background: var(--opp-action);
+  border-color: var(--opp-action);
+  color: var(--opp-action-ink);
+}
+
+.directory-deadlines {
+  background: var(--opp-surface);
+  border: 1px solid var(--opp-line);
+  border-radius: 1.4rem;
+  padding: clamp(.8rem, 3vw, 2rem);
+}
+
+.directory-deadlines h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.95rem);
+  letter-spacing: -.035em;
+  margin-bottom: .7rem;
+}
+
+.directory-deadlines li {
+  border-top: 1px solid var(--opp-line);
+}
+
+.directory-deadlines li button {
+  display: grid;
+  grid-template-columns: 7.1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem .7rem;
+  width: 100%;
+  min-height: 56px;
+  padding: .55rem .15rem;
+  color: var(--opp-ink);
+  text-align: left;
+}
+
+.directory-deadlines time,
+.directory-open-filter {
+  font-size: .84rem;
+  color: var(--opp-muted);
+}
+
+.directory-deadlines button svg {
+  color: var(--opp-action);
+}
+
+.directory-deadlines li button:hover strong,
+.directory-header-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.directory-open-filter {
+  min-height: 44px;
+  margin-top: .25rem;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.directory-header-actions :focus-visible,
+.directory-deadlines :focus-visible {
+  outline: 2px solid var(--opp-action);
+  outline-offset: 3px;
+}
+
+.opportunity-directory :is(#cari-peluang, #pantauan-kampus) {
+  scroll-margin-top: calc(var(--site-header-h, 64px) + 14px);
+}
+
+.opportunity-directory .opportunity-campus-list small {
+  color: var(--opp-muted);
+  font-size: .82rem;
+  font-weight: 550;
+}
+
+@media (max-width: 800px) {
+  .opportunities .directory-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 450px) {
+  .directory-deadlines li button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .directory-deadlines li button time {
+    grid-column: 1 / -1;
+  }
+}
