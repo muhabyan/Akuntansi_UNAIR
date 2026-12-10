@@ -10,27 +10,32 @@
         {
           "title": "INFORMASI PROGRAM BEASISWA ESTI",
           "url": "https://feb.unair.ac.id/pengumuman/informasi-program-beasiswa-esti/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": "2026-08-21"
         },
         {
           "title": "INFORMASI BEASISWA UNGGULAN 2026",
           "url": "https://feb.unair.ac.id/pengumuman/informasi-beasiswa-unggulan-2026/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": "2026-08-20"
         },
         {
           "title": "PARAGON SCHOLARSHIP PROGRAM 2026",
           "url": "https://feb.unair.ac.id/pengumuman/paragon-scholarship-program-2026/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": null
         },
         {
           "title": "BEASISWA PERTAMINA SOBAT BUMI 2026",
           "url": "https://feb.unair.ac.id/pengumuman/beasiswa-pertamina-sobat-bumi-2026/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": "2026-05-08"
         },
         {
           "title": "BEASISWA MERATUS",
           "url": "https://feb.unair.ac.id/pengumuman/beasiswa-meratus-2/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": "2026-05-06"
         }
       ]
     },
@@ -42,12 +47,14 @@
         {
           "title": "Airlangga Accounting Competition(AAC) 2026 dan Teenage Accounting Competition (TAC)",
           "url": "https://feb.unair.ac.id/agenda-ormawa/agenda-hima-s1-akuntansi/airlangga-accounting-competitionaac-2026-dan-teenage-accounting-competition-tac/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": "2026-10-16"
         },
         {
           "title": "Accounting Internal Competition (AIC) 2026",
           "url": "https://feb.unair.ac.id/agenda-ormawa/agenda-hima-s1-akuntansi/accounting-internal-competition-aic-2026/",
-          "deadline": null
+          "deadline": null,
+          "publishedOn": "2026-09-16"
         }
       ]
     }
