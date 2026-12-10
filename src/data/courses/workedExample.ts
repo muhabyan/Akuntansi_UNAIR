@@ -1,11 +1,13 @@
 import type { ContentBlock, Reading } from '../../types';
 
-export function workedExample(title: string, situation: string, steps: string[], source: string, journal?: ContentBlock): ContentBlock[] {
+export function workedExample(title: string, situation: string, steps: string[], source: string, ...exhibits: ContentBlock[]): ContentBlock[] {
   return [
     { kind: 'h2', text: title },
-    { kind: 'example', title: situation, blocks: [
+    { kind: 'example', title: '', blocks: [
+      { kind: 'p', text: situation },
+      { kind: 'h3', text: 'Pembahasan langkah demi langkah' },
       { kind: 'ol', items: steps },
-      ...(journal ? [journal] : []),
+      ...exhibits,
       { kind: 'p', text: source },
     ] },
   ];

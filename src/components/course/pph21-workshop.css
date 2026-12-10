@@ -28,6 +28,20 @@
   line-height: 1.6;
 }
 
+.pph21-workshop .pph21-reconciliation {
+  margin-top: 1rem;
+}
+
+.pph21-reconciliation table {
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .pph21-reconciliation :is(th, td) {
+    padding-inline: .7rem;
+  }
+}
+
 .pph21-worked {
   margin-top: .75rem;
 }

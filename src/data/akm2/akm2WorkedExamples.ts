@@ -1,8 +1,8 @@
 import type { ContentBlock, JournalLine } from '../../types';
 import { workedExample as example } from '../courses/workedExample';
 
-function journal(lines: JournalLine[], title = 'Jurnal (dalam juta rupiah)'): ContentBlock {
-  return { kind: 'journal', title, lines: lines.map(line => ({ ...line, isCredit: Boolean(line.credit) })) };
+function journal(lines: JournalLine[], title = 'Jurnal (dalam juta rupiah)', compactOnMobile = false): ContentBlock {
+  return { kind: 'journal', title, compactOnMobile, lines: lines.map(line => ({ ...line, isCredit: Boolean(line.credit) })) };
 }
 
 const source = (chapter: number, standard: string) =>
@@ -104,15 +104,43 @@ export const akm2WorkedExamples = {
     'Metode saham treasuri: hasil hipotetis pelaksanaan Rp160 juta membeli kembali 16.000 saham. Tambahan bersih = 4.000 saham.',
     'EPS dilusian = Rp240 juta ÷ 124.000 ≈ Rp1.935,48. Masukkan opsi karena menurunkan EPS. Perhitungan dilusi bersifat hipotetis sehingga tidak memicu jurnal.',
   ], source(15, 'IAS 33')),
-  14: example('Contoh hitung: amortised cost investasi utang', 'Obligasi nominal Rp100 juta dibeli Rp96,529 juta, kupon tahunan 8%, yield 10%, sisa umur 2 tahun. Business model hold to collect dan arus kas memenuhi SPPI.', [
-    'Klasifikasikan sebagai amortised cost. Nilai tercatat bruto awal Rp96,529 juta sebelum cadangan ECL.',
-    'Tahun 1: pendapatan bunga = 10% × Rp96,529 juta ≈ Rp9,653 juta. Kupon diterima Rp8 juta. Rp1,653 juta menambah aset.',
-    'Nilai tercatat bruto akhir Rp98,182 juta. Hitung ECL secara terpisah sesuai data risiko kredit.',
-  ], source(16, 'IFRS 9'), journal([
+  14: example('Contoh hitung: amortised cost investasi utang', 'Investor membeli obligasi nominal Rp100 juta. Kupon 8% dibayar tiap akhir tahun, yield efektif 10%, dan pokok dilunasi pada akhir tahun kedua. Tidak ada biaya transaksi dan aset tidak mengalami penurunan nilai kredit dalam ilustrasi bunga ini.', [
+    'Karena model bisnisnya **hold to collect** dan arus kas kontraktual hanya pokok dan bunga (SPPI), ukur dengan amortised cost. Harga beli = 8 ÷ 1,10 + 108 ÷ 1,10² = Rp96,529 juta.',
+    'Kalikan saldo bruto awal periode dengan 10% untuk memperoleh pendapatan bunga. Kupon kas tetap 8% × nominal, yaitu Rp8 juta. Selisih bunga efektif dan kupon menambah aset karena obligasi dibeli pada harga diskonto.',
+    'Pisahkan pengukuran kerugian kredit ekspektasian (ECL). Tabel dan jurnal di sini melacak nilai bruto. Data risiko kredit dan pencatatan cadangan dibahas di bagian ECL pada TM yang sama.',
+  ], `${source(16, 'IFRS 9, par. 4.1.2, 5.1.1, 5.4.1 dan 5.5')} [IFRS Foundation, IFRS 9 Financial Instruments](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/).`, {
+    kind: 'table',
+    title: 'Tabel amortisasi investasi utang (Rp juta)',
+    headers: ['Periode', 'Saldo awal bruto', 'Bunga efektif', 'Kupon kas', 'Amortisasi', 'Saldo akhir bruto'],
+    align: ['left', 'right', 'right', 'right', 'right', 'right'],
+    stackOnMobile: 'always',
+    rows: [
+      ['Tahun 1', '96,529', '9,653', '8,000', '1,653', '98,182'],
+      ['Tahun 2', '98,182', '9,818', '8,000', '1,818', '100,000'],
+    ],
+    caption: 'Angka disajikan tiga desimal. Saldo tahun kedua ditunjukkan sesudah kupon dan sebelum penerimaan pokok.',
+  }, journal([
     { date: 'Pembelian', account: 'Investasi utang', debit: '96,529' }, { account: 'Kas', credit: '96,529' },
     { date: 'Tahun 1', account: 'Kas', debit: '8,000' }, { account: 'Investasi utang', debit: '1,653' },
     { account: 'Pendapatan bunga', credit: '9,653' },
-  ])),
+    { date: 'Tahun 2', account: 'Kas', debit: '8,000' }, { account: 'Investasi utang', debit: '1,818' },
+    { account: 'Pendapatan bunga', credit: '9,818' },
+    { date: 'Pelunasan pokok', account: 'Kas', debit: '100,000' },
+    { account: 'Investasi utang', credit: '100,000' },
+  ], 'Jurnal investasi utang dari pembelian sampai pelunasan (Rp juta)', true), {
+    kind: 'self-check',
+    question: 'Variasi kasus. Saldo bruto awal Rp97 juta, nominal Rp100 juta, kupon tahunan 8%, dan bunga efektif 9%. Berapa pendapatan bunga, saldo akhir bruto, serta jurnal untuk periode ini?',
+    answer: [
+      { kind: 'ol', items: [
+        'Bunga efektif = 9% × Rp97 juta = **Rp8,730 juta**.',
+        'Kupon kas Rp8 juta. Selisih Rp0,730 juta menambah nilai tercatat bruto menjadi **Rp97,730 juta**.',
+      ] },
+      journal([
+        { account: 'Kas', debit: '8,000' }, { account: 'Investasi utang', debit: '0,730' },
+        { account: 'Pendapatan bunga', credit: '8,730' },
+      ], 'Jurnal pendapatan bunga untuk variasi kasus (Rp juta)'),
+    ],
+  }),
   15: example('Contoh hitung: metode ekuitas dan dividen', 'Investor membayar Rp300 juta untuk 30% saham entitas dengan pengaruh signifikan. Investee memperoleh laba Rp100 juta dan membagikan dividen Rp20 juta. Abaikan penyesuaian nilai wajar, OCI dan impairment.', [
     'Akui investasi awal Rp300 juta. Bagian laba = 30% × Rp100 juta = Rp30 juta dan menambah nilai tercatat.',
     'Dividen diterima = 30% × Rp20 juta = Rp6 juta dan mengurangi nilai tercatat investasi.',

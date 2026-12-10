@@ -1,9 +1,11 @@
 import { useId, useState, type FormEvent } from 'react';
+import CourseBlockCard from './CourseBlockCard';
 import { jumpToReadingBlock } from './ReadingStudyPath';
 import './pph21-workshop.css';
 
 export const PPH21_EXAMPLE_ID = 'contoh-hitung-pph21';
 export const PPH21_PRACTICE_ID = 'latihan-hitung-pph21';
+export const PPH21_TABLE_ID = 'rekonsiliasi-pph21';
 
 const grossMonthly = 9_000_000;
 const ptkp = 54_000_000;
@@ -78,24 +80,36 @@ export default function Pph21Workshop() {
       <h2 id="pph21-example-heading">Dari potongan bulanan ke PPh 21 Desember</h2>
       <p>Contoh Tahun Pajak 2025. Rani, pegawai tetap TK/0, bekerja Januari hingga Desember pada satu pemberi kerja.
         Gaji bruto {rp(grossMonthly)} per bulan, tanpa bonus, iuran pengurang, atau fasilitas PPh 21 ditanggung pemerintah.</p>
+      <div id={PPH21_TABLE_ID} tabIndex={-1} className="reading-material-anchor pph21-reconciliation">
+        <CourseBlockCard enableEditorialReading block={{
+          kind: 'table', title: 'Rekonsiliasi PPh 21 setahun dan Desember',
+          headers: ['Komponen', 'Jumlah'],
+          align: ['left', 'right'],
+          rows: [
+            ['Potongan per bulan, Januari–November', rp(monthlyWithholding)],
+            ['Total yang sudah dipotong', rp(withheldThroughNovember)],
+            ['PPh 21 setahun', rp(sample.annualTax)],
+            ['Potongan Desember', rp(sample.decemberTax)],
+          ],
+        }} />
+      </div>
       <details className="pph21-worked">
         <summary>Lihat langkah dan dasar hukum</summary>
         <ol>
           <li><strong>Januari sampai November</strong>
             <p>TK/0 masuk TER kategori A. Untuk bruto {rp(grossMonthly)}, tarifnya 1,75%.
-              Per bulan dipotong {rp(grossMonthly)} × 1,75% = <b>{rp(monthlyWithholding)}</b>.
-              Total 11 bulan {rp(withheldThroughNovember)}. <a href="https://jdih.kemenkeu.go.id/dok/pp-58-tahun-2023">PP 58/2023, Pasal 2 dan Lampiran A</a></p>
+              Kalikan bruto dengan tarif untuk satu bulan, lalu kalikan potongan bulanan dengan 11.
+              {' '}<a href="https://jdih.kemenkeu.go.id/dok/pp-58-tahun-2023">PP 58/2023, Pasal 2 dan Lampiran</a></p>
           </li>
           <li><strong>Hitung PPh 21 setahun</strong>
             <p>Bruto {rp(sample.grossYear)} dikurangi biaya jabatan {rp(sample.jobExpense)} (5% dari bruto, batas {rp(6_000_000)} setahun)
               menghasilkan neto {rp(sample.netYear)}. Setelah PTKP TK/0 {rp(ptkp)}, PKP menjadi {rp(sample.taxableIncome)}.
-              Tarif lapisan pertama 5% menghasilkan <b>{rp(sample.annualTax)}</b>.
+              Karena PKP ada di lapisan pertama, gunakan tarif 5%.
               {' '}<a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023">PMK 168/2023, Pasal 9–10</a>
               {' · '}<a href="https://jdih.kemenkeu.go.id/dok/uu-7-tahun-2021">UU PPh, Pasal 17 sebagaimana diubah UU HPP</a></p>
           </li>
           <li><strong>Hitung potongan Desember</strong>
-            <p>Desember adalah masa pajak terakhir. Kurangi pajak setahun dengan pemotongan Januari sampai November,
-              yaitu {rp(sample.annualTax)} − {rp(withheldThroughNovember)} = <b>{rp(sample.decemberTax)}</b>.
+            <p>Desember adalah masa pajak terakhir. Bandingkan pajak setahun dengan total pemotongan sebelumnya untuk menentukan selisih yang harus dipotong.
               {' '}<a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023">PMK 168/2023, Pasal 15 ayat (1)–(2)</a></p>
           </li>
         </ol>

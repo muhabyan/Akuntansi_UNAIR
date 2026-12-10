@@ -34,11 +34,36 @@ export const siaProcessCases = {
     'Billing mencocokkan surat pesanan dengan konfirmasi pengiriman. Terbitkan tagihan untuk 6 unit dan sisakan 4 unit sebagai pesanan terbuka.',
     'Setelah pembayaran, cocokkan mutasi bank dan informasi pembayaran ke piutang faktur. Rekonsiliasi bank oleh petugas independen mendeteksi penerimaan yang belum dicatat.',
   ], source(7, 282)),
-  7: example('Studi kasus: menangani faktur pemasok yang berbeda', 'PO menyebut 100 unit @Rp50.000. Gudang menerima 90 unit. Faktur pemasok menagih 100 unit.', [
-    'Cocokkan PO yang disetujui, laporan penerimaan aktual, dan faktur. Selisih 10 unit bernilai Rp500.000.',
-    'Tahan faktur sebagai pengecualian. Cocokkan pengiriman berikutnya, minta koreksi faktur, atau bayar bagian yang sah bila proses dan kontrak mengizinkan persetujuan parsial.',
-    'Bagian utang menyiapkan pembayaran, pejabat lain menyetujui, dan petugas rekonsiliasi memeriksa debit bank serta jejak persetujuannya.',
-  ], source(8, 322)),
+  7: example('Studi kasus: menangani faktur pemasok yang berbeda', 'Pemasok menagih seluruh pesanan. Baru 90 dari 100 unit yang diterima dan lolos pemeriksaan gudang. Harga yang disetujui Rp50.000 per unit, sebelum pajak.', [
+    'Periksa nomor PO dan item pada tiga dokumen. Harga satuan sesuai. Faktur menagih 10 unit lebih banyak dari yang lolos pemeriksaan. Selisihnya 10 × Rp50.000 = **Rp500.000**.',
+    'Tahan faktur dan minta bukti pengiriman susulan atau koreksi faktur. Jika kontrak serta prosedur mengizinkan persetujuan parsial, Rp4.500.000 adalah nilai 90 unit yang didukung bukti penerimaan. Persetujuan parsial tetap perlu didokumentasikan.',
+    'Jejak pemeriksaan harus memperlihatkan tiga dokumen, alasan pengecualian, siapa yang menyetujui penyelesaiannya, dan pembayaran yang benar-benar keluar.',
+  ], `${source(8, 322)} [GAO/CIGIE Financial Audit Manual, Volume 1](https://www.gao.gov/assets/gao-25-107705.pdf#page=231) memberi contoh pencocokan ketiga dokumen sebelum faktur disetujui.`, {
+    kind: 'table',
+    title: 'Tiga dokumen yang diperiksa',
+    headers: ['Dokumen', 'Kuantitas', 'Apa yang dibuktikan'],
+    stackOnMobile: true,
+    rows: [
+      ['Purchase order (PO)', '100 unit', 'Barang, harga, dan jumlah yang diotorisasi.'],
+      ['Laporan penerimaan', '90 unit diterima baik', 'Kuantitas yang benar-benar diterima dan lolos pemeriksaan.'],
+      ['Faktur pemasok', '100 unit', 'Jumlah yang ditagih pemasok.'],
+    ],
+  }, {
+    kind: 'figure',
+    overview: {
+      heading: 'Alur persetujuan faktur',
+      cards: [
+        { title: '1. Kumpulkan bukti', subtitle: 'Pengadaan, gudang, dan bagian utang', items: ['Gunakan nomor PO yang sama untuk menautkan dokumen.'], takeaway: '' },
+        { title: '2. Cocokkan dokumen', subtitle: 'Bagian utang', items: ['Periksa barang, kuantitas yang diterima baik, harga satuan, dan faktur ganda.'], takeaway: '' },
+        { title: '3A. Data cocok', subtitle: 'Pejabat berwenang', items: ['Setujui pembayaran. Petugas lain mencocokkan pembayaran dengan mutasi bank.'], takeaway: '' },
+        { title: '3B. Ada selisih', subtitle: 'Bagian utang dan penelaah', items: ['Tahan faktur. Catat pengecualian dan minta bukti sebelum melepas pembayaran.'], takeaway: '' },
+      ],
+    },
+  }, {
+    kind: 'self-check',
+    question: 'Variasi kasus. Gudang menerima 10 unit susulan, tetapi 5 unit ditolak saat inspeksi. Berapa nilai yang bisa didukung oleh bukti, dan apa status faktur awal?',
+    answer: [{ kind: 'p', text: 'Total yang diterima baik 95 unit, senilai **Rp4.750.000** sebelum pajak. Faktur awal untuk 100 unit masih berselisih Rp250.000. Tahan sampai koreksi atau selesaikan bagian yang sah melalui persetujuan parsial sesuai prosedur.' }],
+  }),
   8: example('Studi kasus: menelusuri bahan ke barang jadi', 'BOM mensyaratkan 200 kg bahan untuk 100 unit. Produksi memakai 212 kg untuk 100 unit yang lolos uji mutu.', [
     'Rencana produksi memicu perintah kerja. Gudang menyerahkan bahan dengan bukti pengeluaran yang menyebut ID perintah kerja.',
     'Catat penggunaan 212 kg ke barang dalam proses. Selisih pemakaian fisik = 212 − 200 = 12 kg. Cari bukti scrap, cacat, atau penggantian bahan sebelum menyimpulkan penyebab.',

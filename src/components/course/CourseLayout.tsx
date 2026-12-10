@@ -32,9 +32,10 @@ import QuickPractice, { QuickPracticeLink } from './QuickPractice';
 import { useLearningJournal } from '../../hooks/useLearningJournal';
 import CourseHeader from './CourseHeader';
 import { LessonDecision } from './SemesterReadingCover';
-import Pph21Workshop, { PPH21_EXAMPLE_ID, PPH21_PRACTICE_ID } from './Pph21Workshop';
+import Pph21Workshop, { PPH21_EXAMPLE_ID, PPH21_PRACTICE_ID, PPH21_TABLE_ID } from './Pph21Workshop';
 import CourseBlockCard from './CourseBlockCard';
 import ReadingStudyPath, { studyBlockId } from './ReadingStudyPath';
+import ReadingMaterialIndex from './ReadingMaterialIndex';
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
 import ProgressCheckbox from './ProgressCheckbox';
@@ -222,6 +223,7 @@ function ReadingPanel({
   const semesterThree = semesterThreeCourses.has(courseCode);
   const decision = semesterThreeCases[courseCode]?.[reading.tm];
   const hasPph21Workshop = courseCode === 'PJK301' && reading.tm === 9;
+  const showMaterialIndex = usesSemesterThreePractice(courseCode) && !reviewKind;
   const readingDocumentRef = useRef<HTMLDivElement>(null);
   const key = materialKey(courseCode, reading.tm);
   useEscapeToBack(reading.layout === 'layered', onBack);
@@ -434,6 +436,11 @@ function ReadingPanel({
         <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} semesterThree={semesterThree} postUtsLabel={postLabel} reviewKind={reviewKind} />
         <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)}
           workshop={hasPph21Workshop ? { exampleId: PPH21_EXAMPLE_ID, practiceId: PPH21_PRACTICE_ID } : undefined} />
+        {showMaterialIndex && !isSimulation && (
+          <ReadingMaterialIndex reading={reading} extraTable={hasPph21Workshop
+            ? { id: PPH21_TABLE_ID, title: 'Rekonsiliasi PPh 21 setahun dan Desember' }
+            : undefined} />
+        )}
         <QuickPracticeLink />
         {decision && <LessonDecision item={decision} conceptId="materi-utama" />}
 
@@ -480,7 +487,8 @@ function ReadingPanel({
                     tabIndex={-1}
                     className={`reading-block-anchor min-w-0 scroll-mt-40 md:scroll-mt-[3.75rem] ${isWideLearningBlock(block) ? 'reading-wide-block' : 'reading-prose-block'}${block.kind === 'p' ? ' learning-narrative' : ''}`}
                   >
-                    <CourseBlockCard block={block} isSimulation={isSimulation} enableLegalStyling={courseCode === 'PJK201' || courseCode === 'PJK301'} enableEconomicStyling={courseCode === 'EKT109'} enableEditorialReading />
+                    <CourseBlockCard block={block} isSimulation={isSimulation} enableLegalStyling={courseCode === 'PJK201' || courseCode === 'PJK301'} enableEconomicStyling={courseCode === 'EKT109'} enableEditorialReading
+                      readingAnchorId={showMaterialIndex && !isSimulation ? studyBlockId(block, index) : undefined} />
                   </div>
                 );
               })}

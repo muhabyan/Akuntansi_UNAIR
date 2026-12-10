@@ -52,6 +52,9 @@ for (const code of ['PJK301', 'SII306', 'AKK202']) {
     const [heading, example] = readings[tm].blocks.slice(-2);
     assert.equal(heading.kind, 'h2', context);
     assert.equal(example.kind, 'example', context);
+    assert.equal(example.title, '', context + ' case facts belong in the body');
+    assert.equal(example.blocks[0].kind, 'p', context + ' case facts');
+    assert.ok(example.blocks[0].text.trim(), context + ' case facts');
     assert.ok(example.blocks.find(block => block.kind === 'ol')?.items.length >= 2, context);
     assert.match(example.blocks.at(-1).text, /Dasar hukum|Rujukan/, context);
     example.blocks.filter(block => block.kind === 'journal').forEach(assertBalanced);
@@ -69,4 +72,26 @@ assert.doesNotMatch(JSON.stringify(data.AKM2_REVIEW_READINGS.uts), /Foreman|Spen
 assert.match(JSON.stringify(data.AKK202_READINGS[9]), /Foreman Cleaners.*Spencer plc/s);
 assert.match(JSON.stringify(akmBank.find(set => set.id === 'uas').items), /Foreman Cleaners.*Spencer plc/s);
 assert.match(JSON.stringify(data.PJK301_READINGS[7]), /PMK 192\/2018.*per jenis penghasilan/s);
+
+const purchaseCase = data.SII306_READINGS[7].blocks.at(-1).blocks;
+const receivingTable = purchaseCase.find(block => block.kind === 'table');
+assert.deepEqual(receivingTable.rows.map(row => Number.parseInt(row[1], 10)), [100, 90, 100]);
+assert.match(purchaseCase.find(block => block.kind === 'self-check').answer[0].text, /Rp4\.750\.000.*Rp250\.000/);
+
+const bondCase = data.AKK202_READINGS[14].blocks.at(-1).blocks;
+const amortisationTable = bondCase.find(block => block.kind === 'table');
+const principal = 100;
+const cashCoupon = 8;
+const effectiveRate = 0.10;
+const round = amount => Math.round(amount * 1_000);
+let opening = cashCoupon / (1 + effectiveRate) + (principal + cashCoupon) / (1 + effectiveRate) ** 2;
+for (const row of amortisationTable.rows) {
+  const interest = opening * effectiveRate;
+  const increase = interest - cashCoupon;
+  const closing = opening + increase;
+  assert.deepEqual(row.slice(1).map(amount), [opening, interest, cashCoupon, increase, closing].map(round));
+  opening = closing;
+}
+assert.equal(round(opening), round(principal));
+bondCase.find(block => block.kind === 'self-check').answer.filter(block => block.kind === 'journal').forEach(assertBalanced);
 console.log('PASS: 42 worked examples, balanced journals by entry, all practice modes, and corrected syllabus alignment.');
