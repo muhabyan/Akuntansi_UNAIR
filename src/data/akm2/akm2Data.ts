@@ -5,6 +5,8 @@
 //         PSAK 16, 13, 26, 48, 19, 57, 71, 50, 56, 15, 65.
 // =============================================================
 import type { Reading } from '../../types';
+import { addWorkedExamples } from '../courses/workedExample';
+import { akm2WorkedExamples } from './akm2WorkedExamples';
 import { TM1_READING } from './modules/tm1';
 import { TM2_READING } from './modules/tm2';
 import { TM3_READING } from './modules/tm3';
@@ -21,7 +23,7 @@ import { TM14_READING } from './modules/tm14';
 import { TM15_READING } from './modules/tm15';
 import { AKK202_REVIEW_UTS_READING } from './akm2ReviewReadings';
 
-export const AKK202_READINGS: Record<number, Reading> = {
+export const AKK202_READINGS = addWorkedExamples({
   1: TM1_READING,
   2: TM2_READING,
   3: TM3_READING,
@@ -37,7 +39,7 @@ export const AKK202_READINGS: Record<number, Reading> = {
   13: TM13_READING,
   14: TM14_READING,
   15: TM15_READING,
-};
+}, akm2WorkedExamples);
 
 // Review UTS berdiri sendiri (tm 0) agar tidak berbagi objek maupun progress key dengan TM08.
 export const AKM2_REVIEW_READINGS: Record<string, Reading> = {

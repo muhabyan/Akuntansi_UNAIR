@@ -1,11 +1,15 @@
 // Wrapper lazy: bank soal esai/kasus. AKBI dan AKM I memakai paket praktik UTS/UAS terpisah.
 import EssayBank from './EssayBank';
+import { useState } from 'react';
 import { getBankSoal, getBankSoalSets } from '../data/banksoal/nonPte';
 import { hasQuiz } from '../data/quizzes';
 import QuizView from './QuizView';
 import type { Course } from '../types';
+import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
+import '../styles/semester-three-practice.css';
 
 export default function BankSoalTab({ course }: { course: Course }) {
+  const [practiceKind, setPracticeKind] = useState<'cases' | 'choice'>('cases');
   if (course.code === 'AKM201' || course.code === 'AKK201' || course.code === 'PJK201') {
     const sets = getBankSoalSets(course.code);
     const total = sets.reduce((sum, set) => sum + set.items.length, 0);
@@ -31,6 +35,18 @@ export default function BankSoalTab({ course }: { course: Course }) {
   const mcq = hasQuiz(course.code);
   if (!mcq && bank.length === 0) {
     return <div className="text-center py-16 text-slate-500 animate-fade-in-up">Bank soal untuk mata kuliah ini belum tersedia.</div>;
+  }
+  if (usesSemesterThreePractice(course.code) && mcq && bank.length > 0) {
+    return (
+      <div className="semester-practice semester-bank space-y-5">
+        <div className="practice-toggle" role="group" aria-label="Jenis latihan">
+          <button type="button" aria-pressed={practiceKind === 'cases'} onClick={() => setPracticeKind('cases')}>Esai dan kasus</button>
+          <button type="button" aria-pressed={practiceKind === 'choice'} onClick={() => setPracticeKind('choice')}>Pilihan dan isian</button>
+        </div>
+        <div hidden={practiceKind !== 'cases'}><EssayBank items={bank} compact /></div>
+        <div hidden={practiceKind !== 'choice'}><QuizView course={course} mode="practice" /></div>
+      </div>
+    );
   }
   return (
     <div className="space-y-12">

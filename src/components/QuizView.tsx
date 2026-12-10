@@ -12,6 +12,8 @@ import type { Course, QuizQuestion } from '../types';
 import { getQuizDatasetFingerprint, isQuizResponseCorrect, normalizeQuizNumber } from '../lib/quizExamIntegrity';
 import { getExamSessionKey, readStoredExamSession, saveStoredExamSession } from '../data/quizSession';
 import { renderText } from './course/MarkdownContent';
+import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
+import '../styles/semester-three-practice.css';
 
 interface QuizViewProps {
   course: Course;
@@ -40,6 +42,7 @@ function formatTimeLeft(totalSeconds: number): string {
 }
 
 function getExamDurationSeconds(courseCode: string, setId: string): number {
+  if (usesSemesterThreePractice(courseCode) && /^tm-\d+$/.test(setId)) return 20 * 60;
   if (courseCode === 'AKM201' && ['uts', 'uas'].includes(setId)) return AKBI_EXAM_DURATION_SECONDS;
   return DEFAULT_EXAM_DURATION_SECONDS;
 }
@@ -152,7 +155,7 @@ function QuestionFrame({
       : 'border-line bg-surface';
 
   return (
-    <article id={`quiz-question-${index + 1}`} data-testid="quiz-question-card" data-question-id={question.id ?? ''} className={`quiz-question-card scroll-mt-24 md:scroll-mt-0 overflow-hidden rounded-[1.35rem] border ${statusClass} shadow-sm`}>
+    <article id={`quiz-question-${index + 1}`} tabIndex={-1} data-testid="quiz-question-card" data-question-id={question.id ?? ''} className={`quiz-question-card scroll-mt-24 md:scroll-mt-0 overflow-hidden rounded-[1.35rem] border ${statusClass} shadow-sm`}>
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-elevated px-4 py-3 md:px-5">
           <div className="flex min-w-0 items-start gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 text-sm font-black text-accent">{index + 1}</div>
@@ -218,7 +221,24 @@ export default function QuizView({
   onSelectedSetIdChange,
 }: QuizViewProps) {
   const registeredQuizSets = useMemo(() => getQuizSets(course.code), [course.code]);
-  const quizSets = quizSetsOverride ?? registeredQuizSets;
+  const semesterPractice = usesSemesterThreePractice(course.code) && !quizSetsOverride;
+  const meetingSets = useMemo(() => {
+    if (!semesterPractice) return [];
+    const groups = new Map<number, QuizQuestion[]>();
+    const questions = registeredQuizSets.find(set => set.id === 'all')?.items ?? [];
+    for (const question of questions) {
+      if (question.tm === undefined) continue;
+      const group = groups.get(question.tm) ?? [];
+      group.push(question);
+      groups.set(question.tm, group);
+    }
+    return [...groups.entries()].sort(([a], [b]) => a - b).map(([tm, items]) => ({
+      id: `tm-${tm}`,
+      label: `TM ${tm}`,
+      items,
+    }));
+  }, [registeredQuizSets, semesterPractice]);
+  const quizSets = useMemo(() => quizSetsOverride ?? [...registeredQuizSets, ...meetingSets], [quizSetsOverride, registeredQuizSets, meetingSets]);
   const defaultSetId = quizSets[0]?.id ?? 'all';
   const [activeSetId, setActiveSetId] = useState<string>(defaultSetId);
   const validControlledSetId = selectedSetId !== undefined && quizSets.some((set) => set.id === selectedSetId)
@@ -241,10 +261,17 @@ export default function QuizView({
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'correct'>('all');
   const [isNavOpen, setIsNavOpen] = useState(false);
   const skipNextSessionPersist = useRef(false);
+  const resultRef = useRef<HTMLDivElement>(null);
   const examDurationSeconds = getExamDurationSeconds(course.code, effectiveSetId);
   const examDurationLabel = formatExamDurationLabel(examDurationSeconds);
   const examDurationText = formatExamDurationText(examDurationSeconds);
 
+  useEffect(() => {
+    if (!semesterPractice || (!submitted && !examStarted)) return;
+    const target = submitted ? resultRef.current : document.getElementById('quiz-question-1');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [semesterPractice, submitted, examStarted, effectiveSetId]);
 
   useEffect(() => {
     setActiveSetId(defaultSetId);
@@ -257,12 +284,12 @@ export default function QuizView({
     setOrderingAnswers({});
     setMarkedForReview({});
     setSubmitted(false);
-    setTimeLeftSeconds(examDurationSeconds);
+    setTimeLeftSeconds(getExamDurationSeconds(course.code, defaultSetId));
     setAutoSubmitted(false);
     setExamStarted(false);
     setExamDeadlineMs(null);
     setReviewFilter('all');
-  }, [course.code, quizSets, defaultSetId, examDurationSeconds]);
+  }, [course.code, quizSets, defaultSetId]);
 
   const activeSet = quizSets.find((set) => set.id === effectiveSetId) ?? quizSets[0];
   const questions = useMemo(() => activeSet?.items ?? [], [activeSet]);
@@ -281,12 +308,13 @@ export default function QuizView({
     : 'Pilih jawaban untuk melihat koreksi dan pembahasan tiap soal. Gunakan mode ini untuk mengulang konsep sebelum masuk simulasi.';
   const examSessionKey = getExamSessionKey(course.code, effectiveSetId, examDurationSeconds);
   const timeProgressPct = Math.round((timeLeftSeconds / examDurationSeconds) * 100);
-  const isTimeWarning = isTimedExam && timeLeftSeconds <= 30 * 60;
-  const isTimeUrgent = isTimedExam && timeLeftSeconds <= 10 * 60;
+  const shortSession = examDurationSeconds < DEFAULT_EXAM_DURATION_SECONDS;
+  const isTimeWarning = isTimedExam && timeLeftSeconds <= (shortSession ? 5 : 30) * 60;
+  const isTimeUrgent = isTimedExam && timeLeftSeconds <= (shortSession ? 2 : 10) * 60;
   const timerPanelClass = isTimeUrgent
-    ? 'border-red-500/45 bg-red-500/10 text-red-200'
+    ? 'border-red-500/45 bg-red-500/10 text-red-800 dark:text-red-200'
     : isTimeWarning
-      ? 'border-amber-500/45 bg-amber-500/10 text-amber-200'
+      ? 'border-amber-500/45 bg-amber-500/10 text-amber-900 dark:text-amber-200'
       : 'border-accent/25 bg-accent/10 text-accent';
 
   useEffect(() => {
@@ -542,11 +570,16 @@ export default function QuizView({
     setExamDeadlineMs(Date.now() + examDurationSeconds * 1000);
     setExamStarted(true);
     setReviewFilter('all');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!semesterPractice) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goToQuestion = (index: number) => {
-    document.getElementById(`quiz-question-${index + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const destination = document.getElementById(`quiz-question-${index + 1}`);
+    if (semesterPractice) {
+      setIsNavOpen(false);
+      destination?.focus({ preventScroll: true });
+    }
+    destination?.scrollIntoView({ behavior: semesterPractice ? 'instant' : 'smooth', block: 'start' });
   };
 
   const submitExam = () => {
@@ -562,13 +595,42 @@ export default function QuizView({
     setAutoSubmitted(false);
     setSubmitted(true);
     setReviewFilter('all');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (semesterPractice) setIsNavOpen(false);
+    if (!semesterPractice) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
-      <div className="phase2-quiz animate-fade-in-up">
-      <section className="learning-surface mb-6 overflow-hidden">
+      <div className={`phase2-quiz animate-fade-in-up${semesterPractice ? ' semester-practice semester-quiz' : ''}`}>
+      {semesterPractice ? (
+        <section className="practice-panel mb-6" aria-label="Pengaturan kuis">
+          <div className="practice-panel-heading">
+            <div>
+              <h3>{mode === 'exam' ? 'Simulasi kuis' : 'Latihan pilihan'}</h3>
+              <p>{mode === 'exam' ? 'Pilih paket, lalu mulai saat siap.' : 'Periksa jawaban dan pembahasan setiap soal.'}</p>
+            </div>
+            {mode === 'exam' && <span className="practice-time"><Clock size={16} aria-hidden="true" />{submitted ? 'Selesai' : examStarted ? formatTimeLeft(timeLeftSeconds) : examDurationText}</span>}
+          </div>
+          <label className="practice-field">
+            <span>Paket soal</span>
+            <select value={activeSet?.id ?? ''} onChange={event => switchSet(event.target.value)}>
+              <optgroup label="Paket gabungan">
+                {registeredQuizSets.map(set => <option key={set.id} value={set.id}>{set.label}</option>)}
+              </optgroup>
+              <optgroup label="Per pertemuan">
+                {meetingSets.map(set => <option key={set.id} value={set.id}>{set.label} · {set.items.length} soal</option>)}
+              </optgroup>
+            </select>
+          </label>
+          <div className="practice-progress">
+            <span aria-live="polite">{answeredCount} dari {questions.length} soal terjawab</span>
+            <progress max={questions.length || 1} value={answeredCount} aria-label="Progres kuis" />
+          </div>
+          {mode === 'exam' && !examStarted && !submitted && (
+            <button type="button" data-testid="quiz-start-exam" className="practice-primary" onClick={startExam}>Mulai Ujian</button>
+          )}
+        </section>
+      ) : <section className="learning-surface mb-6 overflow-hidden">
         <div className="bg-elevated px-5 py-5 md:px-6 md:py-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
@@ -616,9 +678,9 @@ export default function QuizView({
             </div>
           </div>
         )}
-      </section>
+      </section>}
 
-      {mode === 'exam' && (
+      {mode === 'exam' && !semesterPractice && (
         <div className={`mb-6 rounded-[1.25rem] border p-4 text-sm leading-7 ${timerPanelClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -638,7 +700,7 @@ export default function QuizView({
         </div>
       )}
 
-      {mode === 'exam' && !examStarted && !submitted && (
+      {mode === 'exam' && !semesterPractice && !examStarted && !submitted && (
         <div className="mb-6 rounded-[1.25rem] border border-sky-500/30 bg-sky-500/10 p-4 text-sm leading-7 text-sky-800 dark:text-sky-100">
           <p className="font-black">Soal dikunci sampai ujian dimulai.</p>
           <p>Gunakan waktu sebelum mulai untuk memastikan jaringan, kalkulator, dan catatan latihan sudah siap. Setelah menekan Mulai Ujian, timer {examDurationText} berjalan.</p>
@@ -683,7 +745,7 @@ export default function QuizView({
       )}
 
       {mode === 'exam' && submitted && (
-        <div data-testid="quiz-result" className={`mb-6 overflow-hidden rounded-[1.35rem] border text-center shadow-sm ${pct >= 70 ? 'border-success/40 bg-success/10' : 'border-warning/40 bg-warning/10'}`}>
+        <div ref={resultRef} tabIndex={semesterPractice ? -1 : undefined} data-testid="quiz-result" className={`mb-6 overflow-hidden rounded-[1.35rem] border text-center shadow-sm ${pct >= 70 ? 'border-success/40 bg-success/10' : 'border-warning/40 bg-warning/10'}`}>
           <div className="p-5">
             <p className="font-display text-4xl font-black text-ink">{score} / {questions.length}</p>
             <p className={`mt-1 text-sm font-bold ${pct >= 70 ? 'text-success' : 'text-warning'}`}>
@@ -998,7 +1060,7 @@ export default function QuizView({
         </div>
       )}
 
-      {mode === 'exam' && (
+      {mode === 'exam' && (!semesterPractice || examStarted || submitted) && (
         // Solid in both themes: the bar floats over the questions while scrolling, so text must not show through it.
         <div data-testid="quiz-exam-summary" className="glass-sticky-action sticky bottom-4 z-20 mt-7 rounded-[1.35rem] border border-gray-200 bg-white p-3 shadow-lg shadow-slate-900/10 dark:border-gray-700 dark:bg-gray-900 dark:shadow-black/40">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1006,12 +1068,17 @@ export default function QuizView({
               <span>Terjawab <span className="text-accent">{answeredCount}</span> dari {questions.length} soal</span>
               {supportsReviewMarking && isTimedExam && markedCount > 0 && <span className="ml-0 mt-1 block text-violet-200 md:ml-4 md:mt-0 md:inline">Ditandai {markedCount}</span>}
               {isTimedExam && (
-                <span className={`ml-0 mt-1 block font-mono text-base font-black md:ml-4 md:mt-0 md:inline ${isTimeUrgent ? 'text-red-300' : isTimeWarning ? 'text-amber-300' : 'text-accent'}`}>
+                <span className={`ml-0 mt-1 block font-mono text-base font-black md:ml-4 md:mt-0 md:inline ${isTimeUrgent ? 'text-red-800 dark:text-red-300' : isTimeWarning ? 'text-amber-900 dark:text-amber-300' : 'text-accent'}`}>
                   Sisa waktu {formatTimeLeft(timeLeftSeconds)}
                 </span>
               )}
             </div>
             <div className="flex flex-wrap gap-2">
+              {semesterPractice && (
+                <button type="button" aria-expanded={isNavOpen} aria-controls="semester-quiz-navigation" className="practice-toolbar-button" onClick={() => setIsNavOpen(!isNavOpen)}>
+                  <ListChecks size={16} aria-hidden="true" /> Nomor soal
+                </button>
+              )}
               {isTimedExam && !examStarted && !submitted && (
                 <button data-testid="quiz-start-exam-sticky" onClick={startExam} className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-gray-800">
                   <Clock size={15} /> Mulai Ujian
@@ -1042,10 +1109,11 @@ export default function QuizView({
     {mode === 'exam' && examContentVisible && typeof document !== 'undefined' && createPortal(
         <>
           {/* Floating Navigation Button */}
-          <button
+          {!semesterPractice && <button
             onClick={() => setIsNavOpen(!isNavOpen)}
             className={`fixed bottom-6 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full border border-line shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2 md:bottom-12 md:right-8 ${isNavOpen ? 'bg-gray-900 text-white hover:bg-gray-800' : 'bg-surface text-accent hover:bg-elevated'}`}
             aria-label="Toggle Navigation"
+            aria-expanded={isNavOpen}
             title="Navigasi Soal"
           >
             {isNavOpen ? <X size={24} /> : <ListChecks size={24} />}
@@ -1055,15 +1123,16 @@ export default function QuizView({
                 {questions.length - answeredCount}
               </span>
             )}
-          </button>
+          </button>}
 
           {/* Floating Navigation Panel */}
           <div
-            className={`fixed bottom-24 right-4 z-[50] w-[calc(100vw-2rem)] max-w-sm transform transition-all duration-300 ease-in-out md:bottom-32 md:right-8 ${
+            hidden={!isNavOpen}
+            className={`fixed bottom-24 right-4 z-[50] w-[calc(100vw-2rem)] max-w-sm transform transition-all duration-300 ease-in-out md:bottom-32 md:right-8 ${semesterPractice ? 'semester-quiz-nav-panel ' : ''}${
               isNavOpen ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-8 opacity-0'
             }`}
           >
-            <section data-testid="quiz-navigation" className="overflow-hidden rounded-[1.25rem] border border-line/70 bg-surface/95 shadow-2xl backdrop-blur-xl">
+            <section id={semesterPractice ? 'semester-quiz-navigation' : undefined} data-testid="quiz-navigation" className="overflow-hidden rounded-[1.25rem] border border-line/70 bg-surface/95 shadow-2xl backdrop-blur-xl">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/60 px-4 py-3 bg-white/[0.02]">
                 <p className="flex items-center gap-2 text-sm font-black text-ink"><ListChecks size={16} className="text-accent" /> Navigasi Soal</p>
                 <p className="text-[10px] font-semibold text-muted">{supportsReviewMarking ? 'Emas=dijawab, ungu=ditandai.' : 'Emas=dijawab, abu=kosong.'}</p>

@@ -1,0 +1,91 @@
+.reading-material-index {
+  margin-block: -.55rem 1.35rem;
+  border: 1px solid var(--learn-border);
+  border-radius: .85rem;
+  background: var(--learn-paper);
+  color: var(--learn-ink);
+}
+
+.reading-material-index summary {
+  min-height: 44px;
+  padding: .7rem .95rem;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.reading-material-index > summary svg {
+  display: inline-block;
+  vertical-align: -.19em;
+  margin-inline: .25rem .3rem;
+}
+
+.reading-material-index nav {
+  display: grid;
+  gap: .45rem;
+  padding: 0 .7rem .7rem;
+}
+
+.reading-material-index nav details {
+  min-width: 0;
+  background: var(--learn-panel);
+  border-radius: .5rem;
+}
+
+.reading-material-index summary span {
+  margin-inline-start: .3rem;
+  font-weight: 500;
+  color: var(--learn-muted);
+}
+
+.reading-material-index ul {
+  margin: 0 .9rem .55rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.reading-material-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--learn-accent);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.reading-material-anchor {
+  min-width: 0;
+  scroll-margin-top: 9rem;
+}
+
+.reading-material-index :focus-visible,
+.reading-material-anchor:focus-visible {
+  outline: 2px solid var(--learn-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .learning-reader .reading-compact-journal table {
+    table-layout: fixed;
+  }
+
+  .learning-reader .reading-compact-journal :is(th, td) {
+    padding-inline: .28rem;
+    overflow-wrap: anywhere;
+  }
+
+  .learning-reader .reading-compact-journal :is(th, td):nth-last-child(-n + 2):not([colspan]) {
+    width: 24%;
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+
+  .learning-reader .reading-journal-period td {
+    border-top: 1px solid var(--learn-border);
+    padding-block: .5rem;
+    background: var(--learn-paper);
+  }
+}

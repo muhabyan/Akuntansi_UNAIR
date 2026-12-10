@@ -32,8 +32,10 @@ import QuickPractice, { QuickPracticeLink } from './QuickPractice';
 import { useLearningJournal } from '../../hooks/useLearningJournal';
 import CourseHeader from './CourseHeader';
 import { LessonDecision } from './SemesterReadingCover';
+import Pph21Workshop, { PPH21_EXAMPLE_ID, PPH21_PRACTICE_ID, PPH21_TABLE_ID } from './Pph21Workshop';
 import CourseBlockCard from './CourseBlockCard';
 import ReadingStudyPath, { studyBlockId } from './ReadingStudyPath';
+import ReadingMaterialIndex from './ReadingMaterialIndex';
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
 import ProgressCheckbox from './ProgressCheckbox';
@@ -44,6 +46,7 @@ import BankQuestionList from './BankQuestionList';
 import PrepReadingList from './PrepReadingList';
 import { useEscapeToBack } from './escapeToBack';
 import { readingMeeting, readingPath } from '../../lib/readingLocation';
+import { usesSemesterThreePractice } from '../../lib/semesterThreePractice';
 import { keepStudioCourseContext } from '../studio/studio-course-link';
 import { courseHasDraftReadings } from '../../data/courses/readingPublication';
 import { SHARED_FRAME_CLASS, SharedFrameContext, usesSharedFrame } from './readingFrame';
@@ -75,6 +78,9 @@ function mapInitialTab(tab?: CourseTabId): TabType {
   }
 }
 
+function isPracticeTab(tab: TabType) {
+  return tab === 'quiz' || tab === 'flashcards' || tab === 'bank_soal';
+}
 
 function blockContainsQuery(block: ContentBlock, query: string): boolean {
   switch (block.kind) {
@@ -181,9 +187,11 @@ function isWideLearningBlock(block: ContentBlock) {
   ].includes(block.kind);
 }
 
-const semesterThreeCourses = new Set(SEMESTERS.find(semester => semester.number === 3)?.groups.flatMap(
-  group => group.courses.map(course => course.code),
-));
+const editorialReadingCourses = new Set(
+  SEMESTERS.filter(semester => semester.number === 2 || semester.number === 3)
+    .flatMap(semester => semester.groups)
+    .flatMap(group => group.courses.map(course => course.code)),
+);
 
 // ----------------- DETAIL BACAAN TATAP MUKA -----------------
 function ReadingPanel({
@@ -214,8 +222,10 @@ function ReadingPanel({
   toggle: (key: string) => void;
 }) {
   const reading = useMemo(() => withTableTitles(sourceReading), [sourceReading]);
-  const semesterThree = semesterThreeCourses.has(courseCode);
+  const editorialReading = editorialReadingCourses.has(courseCode);
   const decision = semesterThreeCases[courseCode]?.[reading.tm];
+  const hasPph21Workshop = courseCode === 'PJK301' && reading.tm === 9;
+  const showMaterialIndex = usesSemesterThreePractice(courseCode) && !reviewKind;
   const readingDocumentRef = useRef<HTMLDivElement>(null);
   const key = materialKey(courseCode, reading.tm);
   useEscapeToBack(reading.layout === 'layered', onBack);
@@ -370,7 +380,7 @@ function ReadingPanel({
     <div
       className={`learning-reader reading-layout grid min-w-0 gap-6 lg:grid-cols-[minmax(0,64rem)_12.5rem] lg:justify-center${sharedFrame ? ` ${SHARED_FRAME_CLASS}` : ''}`}
       data-outline-expanded={desktopOutlineOpen}
-      data-semester-three={semesterThree || undefined}
+      data-editorial-reading={editorialReading || undefined}
     >
       <article
         data-learning-reading
@@ -425,13 +435,19 @@ function ReadingPanel({
           </button>
         </div>
 
-        <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} semesterThree={semesterThree} postUtsLabel={postLabel} reviewKind={reviewKind} />
-        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)} />
+        <CourseHeader courseName={courseName} courseCode={courseCode} reading={reading} onBack={onBack} showZenControl={false} editorialReading={editorialReading} postUtsLabel={postLabel} reviewKind={reviewKind} />
+        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)}
+          workshop={hasPph21Workshop ? { exampleId: PPH21_EXAMPLE_ID, practiceId: PPH21_PRACTICE_ID } : undefined} />
+        {showMaterialIndex && !isSimulation && (
+          <ReadingMaterialIndex reading={reading} extraTable={hasPph21Workshop
+            ? { id: PPH21_TABLE_ID, title: 'Rekonsiliasi PPh 21 setahun dan Desember' }
+            : undefined} />
+        )}
         <QuickPracticeLink />
         {decision && <LessonDecision item={decision} conceptId="materi-utama" />}
 
         <SharedFrameContext.Provider value={sharedFrame}>
-          <div id={semesterThree ? 'materi-utama' : undefined} tabIndex={semesterThree ? -1 : undefined} ref={readingDocumentRef} className={`reading-document akbi-reading-flow min-w-0${(courseCode === 'SII306') ? ' sia-reading-document' : ''}`}>
+          <div id={editorialReading ? 'materi-utama' : undefined} tabIndex={editorialReading ? -1 : undefined} ref={readingDocumentRef} className={`reading-document akbi-reading-flow min-w-0${(courseCode === 'SII306') ? ' sia-reading-document' : ''}`}>
             <div className="space-y-6 md:space-y-8">
               {reading.blocks.map((block, index) => {
                 const previousBlock = reading.blocks[index - 1];
@@ -473,7 +489,8 @@ function ReadingPanel({
                     tabIndex={-1}
                     className={`reading-block-anchor min-w-0 scroll-mt-40 md:scroll-mt-[3.75rem] ${isWideLearningBlock(block) ? 'reading-wide-block' : 'reading-prose-block'}${block.kind === 'p' ? ' learning-narrative' : ''}`}
                   >
-                    <CourseBlockCard block={block} isSimulation={isSimulation} enableLegalStyling={courseCode === 'PJK201' || courseCode === 'PJK301'} enableEconomicStyling={courseCode === 'EKT109'} enableEditorialReading />
+                    <CourseBlockCard block={block} isSimulation={isSimulation} enableLegalStyling={courseCode === 'PJK201' || courseCode === 'PJK301'} enableEconomicStyling={courseCode === 'EKT109'} enableEditorialReading
+                      readingAnchorId={showMaterialIndex && !isSimulation ? studyBlockId(block, index) : undefined} />
                   </div>
                 );
               })}
@@ -481,6 +498,7 @@ function ReadingPanel({
           </div>
         </SharedFrameContext.Provider>
 
+        {hasPph21Workshop && <Pph21Workshop />}
         <QuickPractice reading={reading} />
         <footer className="reading-completion reading-prose-block mt-14 border-t border-gray-200 pt-7 dark:border-gray-800 md:mt-16 md:pt-8">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">Selesai membaca?</p>
@@ -967,6 +985,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     if (readingMeeting(window.location.search) !== null) {
       window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
     }
+    if (usesSemesterThreePractice(course.code) && isPracticeTab(id)) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   };
 
   const currentIdx = selectedMeetingTm !== null ? availableTms.indexOf(selectedMeetingTm) : -1;
@@ -1052,7 +1073,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
             />
           ) : (
             <>
-              {!searchQuery && (
+              {!searchQuery && !(usesSemesterThreePractice(course.code) && isPracticeTab(activeTab)) && (
                 <UniversalCourseDashboard
                   nextTm={nextTm}
                   nextTitle={nextTm === null ? undefined : courseContent.readings[nextTm]?.title}

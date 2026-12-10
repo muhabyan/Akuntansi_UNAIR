@@ -119,9 +119,9 @@ export const PJK301_QUIZ_UTS: QuizQuestion[] = [
     1, 'Penerbangan dalam negeri carter memakai tarif efektif 1,8% × Rp100.000.000 = Rp1.800.000. Berbeda dari pelayaran domestik, pemotongannya tidak final dan dapat dikreditkan.'),
 
   // TM07 — kredit LN, angsuran, OPPT, 31A, dan 31E terintegrasi.
-  uts(7, 'advanced', 'PT Global Nusantara memiliki laba dari Negara A dan B masing-masing Rp1.000.000.000; pajak luar negeri Rp300.000.000 dan Rp150.000.000. Batas kredit per negara Rp220.000.000. Berapa total PPh 24 yang diakui?',
+  uts(7, 'advanced', 'PT Global Nusantara memiliki masing-masing satu jenis laba dari Negara A dan B, senilai Rp1.000.000.000 di tiap negara. Pajak luar negeri masing-masing Rp300.000.000 dan Rp150.000.000. Batas PPh Indonesia Rp220.000.000 per negara dan P3B tidak memberi batas lebih rendah. Berapa total kredit PPh 24?',
     ['Rp300.000.000', 'Rp370.000.000', 'Rp440.000.000', 'Rp450.000.000'],
-    1, 'Ordinary credit dihitung per negara: A min(Rp300.000.000, Rp220.000.000) = Rp220.000.000; B min(Rp150.000.000, Rp220.000.000) = Rp150.000.000. Total Rp370.000.000.'),
+    1, 'PMK 192/PMK.03/2018 Pasal 6 mengatur perhitungan per jenis penghasilan untuk tiap negara atau yurisdiksi. Dengan asumsi P3B pada soal, kredit A Rp220.000.000 dan B Rp150.000.000. Total Rp370.000.000.'),
   uts(7, 'advanced', 'PPh terutang SPT PT Sumber Rezeki Rp600.000.000; kredit PPh 22 Rp50.000.000, PPh 23 Rp70.000.000, PPh 24 Rp120.000.000. Berapa angsuran PPh 25 bulanan berikutnya?',
     ['Rp20.000.000', 'Rp25.000.000', 'Rp30.000.000', 'Rp50.000.000'],
     2, 'Dasar angsuran = Rp600.000.000 − (Rp50.000.000 + Rp70.000.000 + Rp120.000.000) = Rp360.000.000; dibagi 12 menjadi Rp30.000.000 per bulan.'),

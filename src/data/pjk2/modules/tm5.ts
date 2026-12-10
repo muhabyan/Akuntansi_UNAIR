@@ -55,7 +55,7 @@ const OVERVIEW_WITHHOLDING_SYSTEM = {
 export const TM5_READING: Reading = {
   tm: 5,
   title: 'Pemungutan PPh Pasal 22, Pemotongan PPh Pasal 23/26, Pemungut Marketplace, dan Skema PPh Final UMKM',
-  ref: 'UU No. 7/2021 (UU HPP) · PMK No. 81/2024 s.t.d.t.d. PMK 54/2025 · PMK No. 51/2025 · PMK No. 37/2025 · PP No. 20/2026',
+  ref: 'UU No. 7/2021 (UU HPP) · PMK No. 81/2024 sebagaimana diubah dengan PMK 1/2026 · PMK No. 51/2025 · PMK No. 37/2025 · PP No. 20/2026',
   intro: 'Membahas arsitektur withholding tax dalam pelunasan pajak tahun berjalan: pemungutan PPh Pasal 22 (impor, bendahara, industri tertentu, migas, tambang, marketplace), pemotongan PPh Pasal 23 atas modal dan jasa, PPh Pasal 26 atas Wajib Pajak Luar Negeri, serta skema PPh Final UMKM 0,5% tanpa batas waktu bagi Wajib Pajak Orang Pribadi berdasarkan PP 20/2026.',
   objectives: [
     'Membedakan konsep yuridis pemungutan (PPh Pasal 22) versus pemotongan (PPh Pasal 23 dan Pasal 26).',

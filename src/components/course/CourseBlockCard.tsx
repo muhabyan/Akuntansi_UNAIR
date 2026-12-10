@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { AlertTriangle, BookOpen, ChevronDown, ChevronUp, Eye, FileText, GitBranch, Gavel, Lightbulb, Scale, Sigma, Sparkles, Square, Table2, Calculator, PencilLine, LineChart } from 'lucide-react';
 import ReportTable from './ReportTable';
 import TableHeading from './TableHeading';
@@ -11,6 +11,7 @@ import EconDiagram from './EconDiagrams';
 import { AgencyMobileOverview, MobileParticipantFlow, SmlMobileOverview } from './MobileDiagramOverviews';
 import { InsideBoxContext, LayeredContext, useInsideBox, useLayered } from './layeredContext';
 import { useSharedFrame } from './readingFrame';
+import { materialFormatByKind, readingMaterialChildId } from './readingMaterial';
 import { LayeredCallout, LayeredSection, PendalamanBlock, SelfCheckCard, SourceLine, StackedTable, InlineMarkdown, isSourceOnly, literalLeadingMarker } from './LayeredBlocks';
 
 interface CourseBlockCardProps {
@@ -27,6 +28,7 @@ interface CourseBlockCardProps {
   enableEconomicStyling?: boolean;
   /** Aktifkan affordance tabel/formula dan propagasi surface untuk reading shell editorial AKBI. */
   enableEditorialReading?: boolean;
+  readingAnchorId?: string;
 }
 
 /**
@@ -269,20 +271,25 @@ function ChartGuideBox({ block }: any) {
   );
 }
 
-export default function CourseBlockCard({ block, isSimulation = false, enableLegalStyling = false, enableEconomicStyling = false, enableEditorialReading = false }: CourseBlockCardProps) {
+export default function CourseBlockCard({ block, isSimulation = false, enableLegalStyling = false, enableEconomicStyling = false, enableEditorialReading = false, readingAnchorId }: CourseBlockCardProps) {
   const blockId = useId();
   const layered = useLayered();
   const insideBox = useInsideBox();
   const sharedFrame = useSharedFrame();
-  const nestedBlocks = (blocks: ContentBlock[]) =>
-    blocks.map((nested, index) => (
-      <CourseBlockCard key={index} block={nested} isSimulation={isSimulation} enableLegalStyling={enableLegalStyling} enableEconomicStyling={enableEconomicStyling} enableEditorialReading={enableEditorialReading} />
-    ));
+  const nestedBlocks = (blocks: ContentBlock[], linkToMaterials = false) =>
+    blocks.map((nested, index) => {
+      const id = linkToMaterials && readingAnchorId ? readingMaterialChildId(readingAnchorId, index) : undefined;
+      const child = <CourseBlockCard key={index} block={nested} isSimulation={isSimulation} enableLegalStyling={enableLegalStyling}
+        enableEconomicStyling={enableEconomicStyling} enableEditorialReading={enableEditorialReading} readingAnchorId={id} />;
+      return id && materialFormatByKind.has(nested.kind)
+        ? <div key={index} id={id} tabIndex={-1} className="reading-material-anchor">{child}</div>
+        : child;
+    });
   switch (block.kind) {
     case 'section':
       return (
         <LayeredContext.Provider value>
-          <LayeredSection title={block.title} layer={block.layer} source={block.source}>{nestedBlocks(block.blocks)}</LayeredSection>
+          <LayeredSection title={block.title} layer={block.layer} source={block.source}>{nestedBlocks(block.blocks, true)}</LayeredSection>
         </LayeredContext.Provider>
       );
     case 'pendalaman':
@@ -495,7 +502,9 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
         // - numeric and comparison tables keep their columns in a local scroll region;
         // - any other reading opts a single table in with stackOnMobile, and only phones get the stacked view. A table
         //   that fits a phone stays a table, so the reader still sees the comparison side by side.
-        const stackBelow = keepColumns || isFinancialGlossary ? null : sharedFrame ? 'lg' : block.stackOnMobile ? 'sm' : null;
+        const stackBelow = block.stackOnMobile === 'always'
+          ? 'sm'
+          : keepColumns || isFinancialGlossary ? null : sharedFrame ? 'lg' : block.stackOnMobile ? 'sm' : null;
         if (!stackBelow) return tableCard;
         return (
           <>
@@ -572,8 +581,10 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
       const journalTitle = block.title ?? (block.caption && block.caption.length <= 160 && !block.caption.includes('\n') ? block.caption : undefined);
       const journalNote = block.caption && block.caption !== journalTitle ? block.caption : undefined;
       const journalLabel = (journalTitle ?? 'Jurnal akuntansi').replace(/[*_`]/g, '');
+      const hasDates = block.lines.some(line => line.date !== undefined);
+      const dateColumnClass = block.compactOnMobile ? 'hidden sm:table-cell' : '';
       return (
-        <div className="course-journal-card mb-7 overflow-hidden rounded-2xl border border-emerald-500/30 dark:border-emerald-500/25">
+        <div className={`course-journal-card mb-7 overflow-hidden rounded-2xl border border-emerald-500/30 dark:border-emerald-500/25${block.compactOnMobile ? ' reading-compact-journal' : ''}`}>
           <div className="flex items-center justify-between gap-3 border-b border-emerald-500/20 dark:border-emerald-500/15 bg-emerald-500/10 px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-emerald-800 dark:text-emerald-300">
             <span className="flex items-center gap-2"><FileText size={15} /> Jurnal Akuntansi</span>
           </div>
@@ -591,7 +602,7 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
               <caption className="sr-only">{journalLabel}</caption>
               <thead>
                 <tr className="bg-slate-50 dark:bg-navy-800/70 text-[11px] uppercase tracking-wider text-slate-700 dark:text-slate-400">
-                  {block.lines.some((line) => line.date !== undefined) && <th className="px-4 py-3 text-left">Tanggal</th>}
+                  {hasDates && <th className={`px-4 py-3 text-left ${dateColumnClass}`}>Tanggal</th>}
                   <th className="px-4 py-3 text-left">Akun</th>
                   <th className="w-36 px-4 py-3 text-right">Debit</th>
                   <th className="w-36 px-4 py-3 text-right">Kredit</th>
@@ -599,20 +610,25 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
               </thead>
               <tbody>
                 {block.lines.map((l, i) => (
-                  <tr key={i} className="border-t border-navy-500/15 dark:border-navy-500/35">
-                    {block.lines.some((line) => line.date !== undefined) && <td className="px-4 py-2.5 text-slate-800 dark:text-slate-300">{l.date ?? ''}</td>}
-                    <td className={`px-4 py-2.5 text-slate-800 dark:text-slate-300 ${l.isCredit ? 'pl-10 font-medium text-slate-600 dark:text-slate-400' : 'font-semibold text-slate-900 dark:text-slate-100'}`}>
-                      {l.account}
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700 dark:text-emerald-300">{l.debit ?? ''}</td>
-                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-gold-700 dark:text-gold">{l.credit ?? ''}</td>
-                  </tr>
+                  <Fragment key={i}>
+                    {block.compactOnMobile && l.date && <tr className="reading-journal-period sm:hidden">
+                      <td colSpan={3}><strong>{l.date}</strong></td>
+                    </tr>}
+                    <tr className="border-t border-navy-500/15 dark:border-navy-500/35">
+                      {hasDates && <td className={`px-4 py-2.5 text-slate-800 dark:text-slate-300 ${dateColumnClass}`}>{l.date ?? ''}</td>}
+                      <td className={`px-4 py-2.5 text-slate-800 dark:text-slate-300 ${l.isCredit ? 'pl-10 font-medium text-slate-600 dark:text-slate-400' : 'font-semibold text-slate-900 dark:text-slate-100'}`}>
+                        {l.account}
+                      </td>
+                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700 dark:text-emerald-300">{l.debit ?? ''}</td>
+                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-gold-700 dark:text-gold">{l.credit ?? ''}</td>
+                    </tr>
+                  </Fragment>
                 ))}
               </tbody>
             </table>
           </div>
           {journalNote && (
-            <div className="border-t border-emerald-500/10 dark:border-emerald-500/15 px-4 py-3 text-xs italic leading-relaxed text-slate-600 dark:text-slate-500">{renderText(journalNote)}</div>
+            <div className="course-journal-note border-t border-emerald-500/10 dark:border-emerald-500/15 px-4 py-3 text-xs italic leading-relaxed text-slate-600 dark:text-slate-500">{renderText(journalNote)}</div>
           )}
         </div>
       );
@@ -891,13 +907,11 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
     case 'example':
       return (
         <div className="course-example-surface mb-8 overflow-hidden rounded-[1.7rem] border border-gold-500/30 dark:border-gold/25">
-          <div className="flex items-center gap-2 border-b border-gold-500/20 dark:border-gold/15 bg-gold-500/10 dark:bg-gold/10 px-5 py-3 text-sm font-black text-gold-800 dark:text-gold">
+          {block.title && <div className="flex items-center gap-2 border-b border-gold-500/20 dark:border-gold/15 bg-gold-500/10 dark:bg-gold/10 px-5 py-3 text-sm font-black text-gold-800 dark:text-gold">
             <BookOpen size={17} /> Contoh Kasus — {block.title}
-          </div>
+          </div>}
           <div className="p-4 md:p-6 bg-slate-50/50 dark:bg-transparent">
-            {block.blocks.map((b, i) => (
-              <CourseBlockCard key={i} block={b} isSimulation={isSimulation} enableLegalStyling={enableLegalStyling} enableEconomicStyling={enableEconomicStyling} enableEditorialReading={enableEditorialReading} />
-            ))}
+            {nestedBlocks(block.blocks, true)}
           </div>
         </div>
       );

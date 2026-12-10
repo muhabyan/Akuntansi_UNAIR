@@ -2,7 +2,7 @@
 // src/data/banksoal/akk202.ts
 // Bank Soal Esai & Kasus Komprehensif Akuntansi Keuangan Menengah II (AKK202)
 // Berdasarkan Kieso Intermediate Accounting IFRS 5e & PSAK/ISAK IAI.
-// 15 kasus: 8 Pra-UTS dan 7 Pra-UAS TM09-TM15; sumber pasca-UTS Kieso IFRS 5e dan RPP lokal.
+// Kasus disusun menurut pertemuan pada RPP AKM II dan Kieso IFRS 5e.
 // Pra-UTS (TM 1-7) hanya memakai bacaan kanonik src/data/akm2/modules/tm1.ts-tm7.ts.
 // =============================================================
 import type { BankSoal } from '../../types';
@@ -239,11 +239,32 @@ export const AKK202_BANK_UTS: BankSoal[] = [
     "answerGuide": "1. Rantai PPN (Kieso p. 1028): Hill Farms Wheat Dr Cash €1.100, Cr Sales Revenue €1.000, Cr VAT Taxes Payable €100. Sunshine Baking Dr Cash €2.200, Cr Sales Revenue €2.000, Cr VAT Taxes Payable €200. Halo Supermarket Dr Cash €2.640, Cr Sales Revenue €2.400, Cr VAT Taxes Payable €240. Kieso menamai akun ini Value-Added Taxes Payable. PPN disetor = PPN keluaran − PPN masukan: Hill Farms €100 − €0 = €100; Sunshine €200 − €100 = €100; Halo €240 − €200 = €40. Total dipungut €540, dikreditkan €300, disetor €240, yang ditanggung konsumen akhir (Kieso Illustration 12.2, p. 1029). Interpretasi (Kieso pp. 1028–1029): Sunshine membeli gandum Dr Inventory €1.000, Dr VAT Taxes Recoverable €100, Cr Cash €1.100; Halo membeli roti Dr Inventory €2.000, Dr VAT Taxes Recoverable €200, Cr Cash €2.200. Penyetoran: Hill Farms Dr VAT Taxes Payable €100, Cr Cash €100; Sunshine Dr VAT Taxes Payable €200, Cr VAT Taxes Recoverable €100, Cr Cash €100; Halo Dr VAT Taxes Payable €240, Cr VAT Taxes Recoverable €200, Cr Cash €40. Hill Farms tidak memiliki PPN masukan karena menanam sendiri gandumnya. Kieso p. 1029 hanya menyebut bahwa entitas melacak kredit PPN dan menyesuaikan Inventory (atau Cost of Goods Sold) saat menyetor PPN, tanpa menampilkan jurnalnya; berapa pun akun yang dipakai, kas yang disetor tetap sama. 2. Denson (Kieso pp. 1041–1042): estimasi total = 100 × $200 = $20.000. Juli–Desember 2025: Dr Cash $500.000, Cr Sales Revenue $500.000; biaya aktual Dr Warranty Expense $4.000, Cr Cash, Inventory, Accrued Payroll $4.000, bukan ke Warranty Liability. 31 Desember 2025: Dr Warranty Expense $16.000, Cr Warranty Liability $16.000 ($20.000 − $4.000). Warranty Expense 2025 $20.000; Warranty Liability 31 Desember 2025 $16.000 (lancar). 2026: Dr Warranty Liability $16.000, Cr Cash, Inventory, Accrued Payroll $16.000; saldo 31 Desember 2026 $0. 3. Hamlin (Kieso p. 1044): 2 Januari 2025 Dr Cash €30.900, Cr Unearned Warranty Revenue €900, Cr Sales Revenue €30.000; kas dipisah berdasarkan harga yang dinyatakan terpisah, sedangkan alokasi berdasarkan harga jual berdiri sendiri relatif adalah materi pengakuan pendapatan dari bab lain. 2025: Dr Warranty Expense €500, Cr Cash, Inventory, Accrued Payroll €500. 31 Desember 2025: Dr Warranty Expense €200, Cr Warranty Liability €200; Warranty Expense 2025 €700 dan Warranty Liability €200. 31 Desember 2028: Dr Unearned Warranty Revenue €300, Cr Warranty Revenue €300 (€900 ÷ 3); biaya garansi jasa dibebankan saat terjadi selama 2028–2030. Interpretasi (Kieso p. 1044), dengan membaca biaya €100 sebagai €100 untuk masing-masing tahun 2026 dan 2027: 2026 dan 2027 masing-masing Dr Warranty Liability €100, Cr Cash, Inventory, Accrued Payroll €100; 31 Desember 2029 dan 31 Desember 2030 masing-masing Dr Unearned Warranty Revenue €300, Cr Warranty Revenue €300. Skedul 31 Desember: Warranty Liability €200 (2025), €100 (2026), €0 (2027–2030); Unearned Warranty Revenue €900 (2025–2027), €600 (2028), €300 (2029), €0 (2030). 4. Fluffy (Kieso pp. 1046–1047): Dr Inventory of Premiums £40.000, Cr Cash £40.000; Dr Cash £900.000, Cr Sales Revenue £900.000; penukaran 60.000 tutup kotak (6.000 mangkuk): Dr Cash £6.000, Dr Premium Expense £6.000, Cr Inventory of Premiums £12.000. Estimasi tutup ditukar = 300.000 × 60% = 180.000; biaya estimasi = 180.000 ÷ 10 × (£2 − £1) = £18.000; Premium Liability = £18.000 − £6.000 = £12.000: Dr Premium Expense £12.000, Cr Premium Liability £12.000. Penyajian 31 Desember 2025: Inventory of Premiums £28.000 (£40.000 − £12.000) sebagai aset lancar, Premium Liability £12.000 sebagai liabilitas jangka pendek, Premium Expense £18.000 sebagai beban penjualan. Mangkuk diasumsikan tidak material sehingga tidak dicatat sebagai kewajiban pelaksanaan terpisah."
   },
   {
+    "type": "journal",
+    "scope": "TM 7: Liabilitas Jangka Pendek: Penggajian, Uang Muka, dan Refinancing",
+    "difficulty": "Menengah",
+    "estimatedTime": "15–20 menit",
+    "question": "Catat penggajian, uang muka pelanggan, dan klasifikasikan utang yang akan dibiayai ulang.",
+    "data": [
+      "Gaji bruto Rp92 juta dengan potongan Rp12 juta belum dibayar.",
+      "Kas Rp30 juta diterima untuk barang yang akan diserahkan bulan depan.",
+      "Utang jatuh tempo empat bulan setelah tanggal pelaporan. Hak refinancing dua tahun baru diperoleh sebulan setelah tanggal pelaporan."
+    ],
+    "instructions": [
+      "Susun jurnal penggajian dan uang muka.",
+      "Jelaskan kapan liabilitas kontrak beralih menjadi pendapatan.",
+      "Tentukan klasifikasi utang pada akhir periode."
+    ],
+    "answerGuide": "1. Dr Beban gaji Rp92 juta, Cr Utang gaji Rp80 juta, Cr Utang potongan Rp12 juta.\n2. Dr Kas Rp30 juta, Cr Liabilitas kontrak Rp30 juta. Akui pendapatan saat kewajiban pelaksanaan terpenuhi.\n3. Utang lancar karena hak menunda penyelesaian belum ada pada tanggal pelaporan. Pertimbangkan pengungkapan refinancing jika material.\nRPP AKM II pertemuan 6–7; Kieso IFRS 5e Bab 12; IAS 1, IAS 19 dan IFRS 15."
+  }
+];
+
+export const AKK202_BANK_UAS: BankSoal[] = [
+  {
     "type": "case",
-    "scope": "TM 7: Penilaian Obligasi & Metode Bunga Efektif",
+    "scope": "TM 9: Penilaian Obligasi & Metode Bunga Efektif",
     "difficulty": "Komprehensif",
     "estimatedTime": "40–50 menit",
-    "question": "Studi Kasus 7: Obligasi Semesteran Foreman Cleaners (E13.5) dan Skedul Amortisasi Spencer plc (E13.6)",
+    "question": "Obligasi Semesteran Foreman Cleaners (E13.5) dan Skedul Amortisasi Spencer plc (E13.6)",
     "context": "Foreman Cleaners menerbitkan obligasi diskonto dengan bunga semesteran, sedangkan Spencer plc menjual obligasi di bawah nominal tanpa menyebut tarif efektifnya. Di bawah IFRS, diskonto dicatat neto langsung di Bonds Payable dan diamortisasi dengan metode bunga efektif.",
     "data": [
       "Foreman Cleaners: obligasi €800.000, kupon 10% per tahun dibayar setiap 1 Juli dan 1 Januari, jangka waktu 20 tahun, tertanggal 1 Januari 2025, dijual pada harga 84,95 untuk menghasilkan yield 12%.",
@@ -269,10 +290,7 @@ export const AKK202_BANK_UTS: BankSoal[] = [
       "Pembulatan tahun terakhir diserap sehingga nilai tercatat tepat sama dengan nominal"
     ],
     "answerGuide": "1. Foreman: harga = 0,8495 × €800.000 = €679.600 (diskonto awal €120.400). Kupon semesteran = €800.000 × 10% ÷ 2 = €40.000; tarif efektif semesteran 6%. (a) 1 Januari 2025: Dr Cash €679.600, Cr Bonds Payable €679.600. (b) 1 Juli 2025: beban bunga €679.600 × 6% = €40.776; Dr Interest Expense €40.776, Cr Bonds Payable €776, Cr Cash €40.000; nilai tercatat €680.376. (c) 31 Desember 2025: beban bunga €680.376 × 6% = €40.822,56 ≈ €40.823; Dr Interest Expense €40.823, Cr Interest Payable €40.000, Cr Bonds Payable €823; nilai tercatat €681.199. 2. Pada 12%: £3.000.000 × 0,56743 + £300.000 × 3,60478 = £1.702.290 + £1.081.434 = £2.783.724 (faktor tabel 5 desimal), sama dengan harga jual; harga di bawah nominal konsisten dengan tarif efektif di atas kupon 10%. 3. Skedul (kas £300.000 per tahun; beban = nilai tercatat awal × 12%): 1/1/2026 beban £334.047, amortisasi £34.047, nilai tercatat £2.817.771; 1/1/2027 £338.133, £38.133, £2.855.904; 1/1/2028 £342.708, £42.708, £2.898.612; 1/1/2029 £347.833, £47.833, £2.946.445; 1/1/2030 £353.555, £53.555, £3.000.000. Total kas £1.500.000, beban bunga £1.716.276, amortisasi £216.276; amortisasi terakhir menyerap pembulatan. 4. Jurnal: 1 Januari 2025 Dr Cash £2.783.724, Cr Bonds Payable £2.783.724. 31 Desember 2025 Dr Interest Expense £334.047, Cr Interest Payable £300.000, Cr Bonds Payable £34.047. 1 Januari 2026 Dr Interest Payable £300.000, Cr Cash £300.000. 1 Januari 2030 (jatuh tempo): Dr Bonds Payable £3.000.000, Dr Interest Payable £300.000 (kupon terakhir dari akrual 31 Desember 2029), Cr Cash £3.300.000."
-  }
-];
-
-export const AKK202_BANK_UAS: BankSoal[] = [
+  },
   {
     "type": "case",
     "scope": "TM 9: Liabilitas Jangka Panjang: Harga Obligasi dan Suku Bunga Efektif",

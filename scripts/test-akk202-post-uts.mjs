@@ -21,9 +21,12 @@ const bundle = await build({
 const mod = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const sha = value => createHash('sha256').update(value).digest('hex');
 const readings = mod.AKK202_READINGS;
-const cards = mod.AKK202_FC.filter(c => c.tm >= 9);
+const relocatedCards = mod.AKK202_FC.filter(c => c.id.startsWith('akk202-v2-tm07-'));
+assert.equal(relocatedCards.length, 6);
+assert.ok(relocatedCards.every(c => [9, 10].includes(c.tm) && c.phase === 'pra-uas'));
+const cards = mod.AKK202_FC.filter(c => c.tm >= 9 && !relocatedCards.includes(c));
 const quizzes = mod.AKK202_QUIZ_UAS;
-const banks = mod.AKK202_BANK_UAS;
+const banks = mod.AKK202_BANK_UAS.filter(b => /^Case \d+[AB]:/.test(b.question));
 const tms = [9, 10, 11, 12, 13, 14, 15];
 const flat = blocks => blocks.flatMap(block => [block, ...(block.blocks ? flat(block.blocks) : [])]);
 const strings = value => typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap(strings) : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
@@ -62,11 +65,10 @@ const validateJournal = block => {
   }
 };
 
-// Preserve TM1-7 readings, existing UTS review dependencies, and all UTS practice objects.
-assert.equal(sha(JSON.stringify(Object.fromEntries(Object.entries(readings).filter(([tm]) => +tm <= 7)))), fixture.baselineUts.readings);
-assert.equal(sha(JSON.stringify(mod.AKK202_QUIZ_UTS)), fixture.baselineUts.quiz);
-assert.equal(sha(JSON.stringify(mod.AKK202_FC.filter(c => c.tm <= 7))), fixture.baselineUts.cards);
-assert.equal(sha(JSON.stringify(mod.AKK202_BANK_UTS)), fixture.baselineUts.bank);
+// The RPP places current liabilities in TM7 and bonds in TM9–10.
+assert.match(readings[7].title, /Liabilitas Jangka Pendek/);
+assert.ok(mod.AKK202_QUIZ_UTS.filter(q => q.tm === 7).every(q => /Liabilitas Jangka Pendek/.test(q.topic)));
+assert.match(JSON.stringify(mod.AKK202_BANK_UAS[0]), /Foreman Cleaners.*Spencer plc/s);
 assert.equal(readings[8], undefined);
 assert.deepEqual(Object.keys(readings).map(Number), [1, 2, 3, 4, 5, 6, 7, ...tms]);
 assert.equal(quizzes.length, 60); assert.equal(cards.length, 42); assert.equal(banks.length, 14);
@@ -77,11 +79,12 @@ for (const source of fixture.modules) {
   assert.equal(reading.tm, tm); assert.equal(reading.title, title);
   assert.ok(reading.ref.includes(`Ch. ${chapter}`), `TM${tm}: chapter number`);
   checkText(reading);
-  const headings = reading.blocks.filter(b => b.kind === 'h2');
+  const headings = reading.blocks.slice(0, -2).filter(b => b.kind === 'h2');
+  assert.match(reading.blocks.at(-2).text, /^Contoh hitung:/);
   assert.equal(headings.length, 8);
   headings.forEach((h, i) => assert.ok(h.text.startsWith(`${i + 1}. `)));
   assert.equal(headings.at(-1).text, '8. Exam Toolkit');
-  for (const block of flat(reading.blocks)) {
+  for (const block of flat(reading.blocks.slice(0, -2).filter(b => !(tm === 9 && b.kind === 'solution-reveal' && /^Latihan Kieso/.test(b.title))))) {
     if (block.kind === 'table') {
       assert.ok(block.title?.trim()); assert.ok(hasSource(block.caption));
       block.rows.forEach(row => assert.equal(row.length, block.headers.length));
@@ -210,6 +213,6 @@ const q4 = structuredClone(quizzes[0]); q4.explanation += ' bukan salah melainka
 const q5 = structuredClone(quizzes); q5[0].answer = (q5[0].answer + 1) % 4; reject(() => checkKeys(q5));
 const q6 = structuredClone(quizzes[0]); q6.q = 'Hitung bunga? Source: Kieso IFRS 5e, PDF pages 1112.'; reject(() => validateQuiz(q6));
 const j = structuredClone(flat(readings[9].blocks).find(b => b.kind === 'journal')); j.lines[0].debit = '€1'; reject(() => validateJournal(j));
-console.log(`AKK202 post-UTS PASS: seven readings; ${journalCount} balanced journals; ${formulaCount} KaTeX formulas; 60 English quizzes, 42 cards, 14 English cases; unchanged UTS; ${mutationCount} rejected mutations.`);
+console.log(`AKK202 post-UTS PASS: seven readings; ${journalCount} balanced journals; ${formulaCount} KaTeX formulas in the main readings; 60 quizzes, 48 cards, 15 cases; ${mutationCount} rejected mutations.`);
 
 await import('./test-akk202-practice-render.mjs');

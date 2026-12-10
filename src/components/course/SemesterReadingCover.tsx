@@ -6,38 +6,55 @@ import { CourseToolsButton } from '../StudyUtilityDock';
 import { estimateLayeredReading, estimateReadingTime, InlineMarkdown, isSourceOnly } from './LayeredBlocks';
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
+import { getReadingBlockId } from './ReadingOutline';
 import { jumpToReadingBlock } from './ReadingStudyPath';
+import { courseReferenceLinks } from '../../data/courses/referenceLinks';
 
-export default function SemesterReadingCover({ reading, courseName, badge, onBack }: {
-  reading: Reading; courseName: string; badge: string; onBack: () => void;
+export default function SemesterReadingCover({ reading, courseName, courseCode, badge, onBack }: {
+  reading: Reading; courseName: string; courseCode?: string; badge: string; onBack: () => void;
 }) {
   const estimate = reading.layout === 'layered' ? estimateLayeredReading : estimateReadingTime;
   const minutes = reading.coreReadingMinutes ?? estimate(reading.blocks).minutes;
   const sourceOnly = isSourceOnly(reading.intro);
-  const reference = reading.ref ?? (sourceOnly ? reading.intro : '');
-  return <header className="semester-reading-cover">
+  const reference = reading.ref || (sourceOnly ? reading.intro : '');
+  const primarySources = courseCode ? courseReferenceLinks[courseCode] ?? [] : [];
+  const objectives = reading.objectives.filter(objective => objective.trim());
+  const foundationIndex = reading.blocks.findIndex(block => block.kind === 'section' && block.layer === 'fondasi');
+  const foundationId = foundationIndex >= 0 ? getReadingBlockId(reading.blocks[foundationIndex], foundationIndex) : undefined;
+
+  return <header className="semester-reading-cover academic-reading-cover">
     <div className="semester-reading-tools">
       <button type="button" onClick={onBack} aria-label={`Kembali ke daftar materi ${courseName}`}>
         <ArrowLeft size={17} aria-hidden="true" /> Daftar materi
       </button>
       <CourseToolsButton />
     </div>
-    <div className="semester-reading-title">
-      <p className="semester-reading-context"><span>{courseName}</span><span>{badge}</span></p>
+
+    <div className="academic-reading-title">
+      <p className="academic-reading-meta">
+        <span>{courseName}</span><span>{badge}</span>
+        <span><Clock size={14} aria-hidden="true" /> {minutes} menit baca</span>
+      </p>
       <h1>{reading.title}</h1>
-      <p className="semester-reading-time"><Clock size={15} aria-hidden="true" /> Sekitar {minutes} menit baca</p>
+      {!sourceOnly && <div className="academic-reading-summary">{renderText(getReadingSubtitle(reading))}</div>}
     </div>
-    <div className="semester-reading-summary">
-      {!sourceOnly && <div>{renderText(getReadingSubtitle(reading))}</div>}
-      {reading.objectives.length > 0 && <details>
-        <summary>Tujuan pembelajaran</summary>
-        <ul>{reading.objectives.map((objective, index) => <li key={index}><InlineMarkdown text={objective} /></li>)}</ul>
-      </details>}
-      {reference && <details>
-        <summary>Sumber bacaan</summary>
-        <p><InlineMarkdown text={reference} /></p>
-      </details>}
-    </div>
+
+    {(objectives.length > 0 || reference || primarySources.length > 0 || foundationId) && (
+      <div className="academic-reading-details">
+        {foundationId && <a className="academic-reading-foundation" href={`#${foundationId}`} onClick={event => jumpToReadingBlock(event, foundationId)}>
+          <ArrowDown size={15} aria-hidden="true" /> Mulai dari Fondasi
+        </a>}
+        {objectives.length > 0 && <details>
+          <summary>Tujuan belajar</summary>
+          <ul>{objectives.map((objective, index) => <li key={index}><InlineMarkdown text={objective} /></li>)}</ul>
+        </details>}
+        {(reference || primarySources.length > 0) && <details className="academic-reading-sources">
+          <summary>{primarySources.length > 0 ? 'Sumber bacaan dan rujukan resmi' : 'Sumber bacaan'}</summary>
+          {reference && <p><InlineMarkdown text={reference} /></p>}
+          {primarySources.length > 0 && <ul>{primarySources.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>}
+        </details>}
+      </div>
+    )}
   </header>;
 }
 

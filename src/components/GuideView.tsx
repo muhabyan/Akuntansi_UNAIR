@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, BookOpen, CalendarDays, ListChecks, Wrench, UserCircle } from 'lucide-react';
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { type MouseEvent, type ReactNode } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { studyTools } from './StudyUtilityDock';
 import '../styles/study-guide.css';
@@ -14,15 +14,9 @@ const tasks = [
 
 type Task = typeof tasks[number];
 
-function taskFromHash() {
-  return tasks.find(task => `#${task.id}` === window.location.hash) ?? tasks[0];
-}
-
 function TaskSection({ task, children }: { task: Task; children: ReactNode }) {
-  const Icon = task.icon;
   return (
     <section className="guide-task" id={task.id} tabIndex={-1} aria-labelledby={`${task.id}-title`}>
-      <div className="guide-task-icon"><Icon size={25} strokeWidth={1.5} aria-hidden="true" /></div>
       <h2 id={`${task.id}-title`}>{task.title}</h2>
       {children}
     </section>
@@ -31,37 +25,14 @@ function TaskSection({ task, children }: { task: Task; children: ReactNode }) {
 
 export default function GuideView({ onHome }: { onHome: () => void }) {
   const { user, signIn } = useAuth();
-  const [selected, setSelected] = useState<Task>(taskFromHash);
-  const focusTask = useRef(false);
-
-  useEffect(() => {
-    const sync = () => setSelected(taskFromHash());
-    window.addEventListener('popstate', sync);
-    window.addEventListener('hashchange', sync);
-    return () => {
-      window.removeEventListener('popstate', sync);
-      window.removeEventListener('hashchange', sync);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!focusTask.current) return;
-    focusTask.current = false;
-    const section = document.getElementById(selected.id);
-    section?.focus({ preventScroll: true });
-    if (matchMedia('(max-width: 767px)').matches) section?.scrollIntoView({ block: 'nearest' });
-  }, [selected]);
-
-  const selectTask = (task: Task) => (event: MouseEvent<HTMLAnchorElement>) => {
+  const jumpToTask = (task: Task) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (task === selected) {
-      document.getElementById(task.id)?.focus();
-      return;
-    }
+    const section = document.getElementById(task.id);
+    if (!section) return;
     window.history.replaceState(window.history.state, '', `#${task.id}`);
-    focusTask.current = true;
-    setSelected(task);
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
 
   const openHomeSection = (anchor: string) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -84,21 +55,12 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
   return (
     <div className="study-guide">
       <header className="guide-opening">
-        <div className="guide-intro-grid">
-          <div className="guide-book" aria-hidden="true">
-            <div className="guide-book-motion">
-              <span className="guide-book-cover" />
-              <span className="guide-book-page guide-book-page-left" />
-              <span className="guide-book-page guide-book-page-right" />
-            </div>
-          </div>
-          <div className="guide-intro-copy">
-            <h1>Panduan belajar</h1>
-            <p>Pilih kegiatan untuk menemukan langkah dan pintasan yang kamu perlukan.</p>
-            <a className="guide-primary" href="/#course-catalog" onClick={openHomeSection('course-catalog')}>
-              Buka katalog <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
+        <div>
+          <h1>Panduan belajar</h1>
+          <p>Pilih mata kuliah, baca per pertemuan, lalu gunakan latihan untuk mengecek pemahaman.</p>
+          <a className="guide-primary" href="/#course-catalog" onClick={openHomeSection('course-catalog')}>
+            Buka katalog <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </header>
 
@@ -108,8 +70,8 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
             {tasks.map(task => {
               const Icon = task.icon;
               return <li key={task.id}>
-                <a href={`#${task.id}`} aria-current={task === selected ? 'location' : undefined} onClick={selectTask(task)}>
-                  <Icon size={19} strokeWidth={1.7} aria-hidden="true" />{task.label}<ArrowRight size={16} aria-hidden="true" />
+                <a href={`#${task.id}`} onClick={jumpToTask(task)}>
+                  <Icon size={19} strokeWidth={1.7} aria-hidden="true" />{task.label}
                 </a>
               </li>;
             })}
@@ -117,7 +79,7 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
         </nav>
 
         <div className="guide-tasks">
-          {selected === tasks[0] && <TaskSection task={tasks[0]}>
+          <TaskSection task={tasks[0]}>
             <ol>
               <li>Pilih semester di katalog, lalu buka mata kuliah. Kalau sudah tahu judul atau kodenya, gunakan pencarian di navigasi.</li>
               <li>Pilih pertemuan untuk membaca. Gunakan daftar isi untuk lompat ke bagian tertentu dan <strong>Zen Mode</strong> saat ingin membaca dengan tampilan yang lebih tenang.</li>
@@ -126,16 +88,20 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
             <a className="guide-action" href="/#continue-learning" onClick={openHomeSection('continue-learning')}>
               Buka Lanjutkan belajar <ArrowRight size={16} aria-hidden="true" />
             </a>
-          </TaskSection>}
+          </TaskSection>
 
-          {selected === tasks[1] && <TaskSection task={tasks[1]}>
-            <p>Di halaman mata kuliah, pilih <strong>Flashcard</strong> untuk mengulang konsep, <strong>Bank Soal</strong> untuk berlatih per topik, atau <strong>Kuis</strong> untuk menguji pemahaman. Pilihan bergantung pada materi yang sudah tersedia.</p>
+          <TaskSection task={tasks[1]}>
+            <dl className="guide-practice-options">
+              <div><dt>Flashcard</dt><dd>Ingat istilah atau rumus sebelum membalik kartu.</dd></div>
+              <div><dt>Bank Soal</dt><dd>Kerjakan soal dari topik tertentu, lalu periksa pembahasannya.</dd></div>
+              <div><dt>Kuis</dt><dd>Uji pemahaman dari beberapa topik sekaligus.</dd></div>
+            </dl>
             <a className="guide-action" href="/#course-catalog" onClick={openHomeSection('course-catalog')}>
               Pilih mata kuliah <ArrowRight size={16} aria-hidden="true" />
             </a>
-          </TaskSection>}
+          </TaskSection>
 
-          {selected === tasks[2] && <TaskSection task={tasks[2]}>
+          <TaskSection task={tasks[2]}>
             <p>Setelah masuk, buka <strong>Jadwal belajar</strong> di beranda. Pilih tanggal, waktu, mata kuliah, lalu materi atau latihan yang ingin dikerjakan. Kamu bisa membuka aktivitas langsung dari jadwal dan menandainya selesai.</p>
             {user ? (
               <a className="guide-action" href="/#home-study-schedule" onClick={openHomeSection('home-study-schedule')}>
@@ -146,9 +112,9 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
                 Masuk untuk mengatur jadwal <ArrowRight size={16} aria-hidden="true" />
               </button>
             )}
-          </TaskSection>}
+          </TaskSection>
 
-          {selected === tasks[3] && <TaskSection task={tasks[3]}>
+          <TaskSection task={tasks[3]}>
             <ul className="guide-tools">
               {studyTools.map(({ event, label, icon: Icon }) => (
                 <li key={event}>
@@ -161,9 +127,9 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
             </ul>
             <p>Gunakan <strong>Pomodoro</strong> untuk sesi fokus dan jeda. Di <strong>AI Tutor</strong>, pilih penyedia dan masukkan API key milikmu. Periksa cuplikan materi sebelum mengirimnya ke penyedia dan tinjau usulan tindakan sebelum dijalankan.</p>
             <p>Masuk untuk mengirim pesan di <strong>Kelas Global</strong>. Untuk melaporkan kesalahan pada bacaan, buka formulir feedback dari pertemuan yang bersangkutan.</p>
-          </TaskSection>}
+          </TaskSection>
 
-          {selected === tasks[4] && <TaskSection task={tasks[4]}>
+          <TaskSection task={tasks[4]}>
             <div className="guide-faq">
               <details>
                 <summary>Fitur mana yang memerlukan akun?<ChevronDown size={17} aria-hidden="true" /></summary>
@@ -178,7 +144,7 @@ export default function GuideView({ onHome }: { onHome: () => void }) {
                 <p>Kalau berstatus belum tersedia, materi belum diterbitkan. Jika bacaan yang tersedia mengalami kendala, gunakan formulir feedback dan sertakan nama mata kuliah serta nomor pertemuan.</p>
               </details>
             </div>
-          </TaskSection>}
+          </TaskSection>
         </div>
       </div>
     </div>

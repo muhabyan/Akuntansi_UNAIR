@@ -5,7 +5,7 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
   tm: 0,
   title: 'Review Pra-UTS Akuntansi Keuangan Menengah II',
   ref: 'Kompilasi TM 1–7 · Kieso IFRS 5e · Ch. 9–13',
-  intro: 'Review akhir Pra-UTS: peta materi TM 1–7, rumus dan aturan inti aset tetap, depresiasi, penurunan nilai, revaluasi, aset tidak berwujud, liabilitas jangka pendek, dan obligasi, lalu angka kunci, common trap, dan delapan latihan terpadu. Semua isi diambil dari bacaan TM 1–7.',
+  intro: 'Review akhir Pra-UTS: peta materi TM 1–7, rumus dan aturan inti aset tetap, depresiasi, penurunan nilai, revaluasi, aset tidak berwujud, liabilitas jangka pendek dan refinancing, lalu angka kunci, common trap, dan delapan latihan terpadu. Semua isi diambil dari bacaan TM 1–7.',
   objectives: [
     'Menghubungkan konsep inti TM 1–7 (Kieso IFRS 5e Ch. 9–13) dalam satu peta materi.',
     'Mengingat rumus, pola jurnal, dan angka kunci dari worked practice setiap TM.',
@@ -21,7 +21,7 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
       ['TM4', 'Ch. 10', 'Impairment CGU, Aset Dilepas, Revaluasi Multi-Periode, dan Latihan UTS', 'Alokasi rugi CGU, aset held for disposal, revaluasi tanah multi-periode, revaluasi aset tersusutkan (Interpretasi A/B), latihan UTS tutor.'],
       ['TM5', 'Ch. 11', 'Aset Tidak Berwujud, Goodwill, dan Riset & Pengembangan', 'Tiga karakteristik, amortisasi umur terbatas vs tidak terbatas, goodwill dan pembelian murah, impairment, R&D dan viabilitas ekonomi.'],
       ['TM6', 'Ch. 12', 'Liabilitas Jangka Pendek, Provisi, dan Kontinjensi', 'Klasifikasi lancar, metode bruto/neto, wesel berbunga dan tanpa bunga, pembiayaan kembali, PPN, provisi, kontinjensi.'],
-      ['TM7', 'Ch. 13', 'Liabilitas Jangka Panjang: Obligasi dan Wesel Bayar', 'Harga obligasi, metode bunga efektif, akrual akhir tahun, biaya penerbitan, wesel jangka panjang, penghentian utang, opsi nilai wajar.'],
+      ['TM7', 'Ch. 12', 'Penggajian, uang muka, dan refinancing', 'Jurnal liabilitas operasi dan klasifikasi berdasarkan hak pada tanggal pelaporan.'],
     ] },
     { kind: 'callout', variant: 'info', title: 'Cara memakai review ini', text: 'Setiap bagian merangkum Exam Toolkit dan worked practice TM 1–7. Pada soal hitungan, tulis lebih dulu: **klasifikasi aset → dasar pengukuran → perhitungan → jurnal → dampak laporan keuangan**. Detail dan pembahasan lengkap tetap berada di bacaan masing-masing TM.' },
 
@@ -298,26 +298,12 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
       ['Remote', 'Tidak diakui dan tidak diungkapkan', 'Tidak diakui dan tidak diungkapkan'],
     ], caption: 'Kieso pp. 1058–1060. Liabilitas kontinjensi tidak pernah diakui; ambang virtually certain berlaku untuk pengakuan aset kontinjensi.' },
 
-    { kind: 'h2', text: '9. Obligasi & Wesel Jangka Panjang (TM7)' },
-    { kind: 'formula', text: '\\text{Harga obligasi}=\\text{Nominal}\\times(1+i)^{-n}+\\text{Kupon periodik}\\times\\frac{1-(1+i)^{-n}}{i}', note: 'i = tarif efektif (pasar) per periode; n = jumlah periode bunga (Kieso pp. 1104–1108).' },
-    { kind: 'table', headers: ['Hubungan tarif', 'Harga', 'Amortisasi'], rows: [
-      ['Tarif kupon = tarif efektif', 'Pari (100% nominal)', 'Tidak ada'],
-      ['Tarif kupon < tarif efektif', 'Diskonto (di bawah nominal)', 'Menambah nilai tercatat sampai nominal'],
-      ['Tarif kupon > tarif efektif', 'Premi (di atas nominal)', 'Mengurangi nilai tercatat sampai nominal'],
+    { kind: 'h2', text: '9. Penggajian, uang muka, dan refinancing (TM7)' },
+    { kind: 'ol', items: [
+      'Utang gaji bersih = gaji bruto dikurangi potongan. Potongan yang belum disetorkan dicatat sebagai utang terpisah.',
+      'Catat uang muka pelanggan sebagai liabilitas kontrak sampai kewajiban pelaksanaan terpenuhi.',
+      'Gunakan hak menunda penyelesaian yang telah ada pada tanggal pelaporan untuk klasifikasi utang. Pembiayaan ulang sesudah tanggal itu dapat perlu diungkapkan.',
     ] },
-    { kind: 'formula', text: '\\text{Kas kupon}=\\text{Nominal}\\times\\text{tarif kupon}\\times\\frac{\\text{bulan}}{12}\\qquad\\text{Beban bunga}=\\text{Nilai tercatat awal}\\times\\text{tarif efektif}\\times\\frac{\\text{bulan}}{12}' },
-    { kind: 'formula', text: '\\text{Amortisasi}=|\\text{Beban bunga}-\\text{Kas kupon}|\\qquad\\text{Gain (loss) penghentian}=\\text{Nilai tercatat bersih}-\\text{Harga penebusan}' },
-    { kind: 'p', text: 'Di bawah IFRS 9, diskonto dan premi **wajib** diamortisasi dengan metode bunga efektif (Kieso p. 1110) dan obligasi dicatat **secara neto**: amortisasi langsung menambah atau mengurangi Bonds Payable, tanpa akun diskonto terpisah (Kieso p. 1112). Nilai tercatat tepat sama dengan nominal pada jatuh tempo; periode terakhir menyerap pembulatan.' },
-    { kind: 'table', headers: ['Situasi', 'Perlakuan', 'Kieso'], rows: [
-      ['Akhir tahun di antara tanggal bunga', 'Debit Interest Expense (nilai tercatat × tarif efektif × bulan/12); kredit Interest Payable (kupon berjalan) dan Bonds Payable (amortisasi diskonto)', 'pp. 1114–1115'],
-      ['Penerbitan di antara tanggal bunga', 'Pembeli membayar harga ditambah bunga berjalan; Bonds Payable dikredit sebesar harga, bunga berjalan dikredit ke Interest Expense (atau Interest Payable)', 'pp. 1114–1116'],
-      ['Biaya penerbitan', 'Mengurangi kas bersih dan nilai tercatat awal Bonds Payable; tidak dicatat sebagai aset tangguhan; menaikkan tarif efektif', 'pp. 1144, 1171'],
-      ['Wesel tanpa bunga / bunga tidak realistis', 'Nilai kini arus kas pada tarif pasar (imputed interest rate); diskonto atau premi diamortisasi', 'pp. 1118–1123'],
-      ['Pelunasan sebelum jatuh tempo', 'Selisih nilai tercatat bersih dan harga penebusan ke laba rugi', 'pp. 1127–1128'],
-      ['Modifikasi persyaratan', 'Substansial bila selisih nilai kini arus kas baru ≥ 10% atau syarat dan ketentuan berubah fundamental: utang lama dihentikan dan utang baru dicatat pada nilai wajar. Bila tidak substansial, selisihnya ditangguhkan dan diamortisasi selama sisa umur utang pada tarif efektif historis (catatan kaki 14)', 'pp. 1129–1131, 1173'],
-      ['Opsi nilai wajar', 'Perubahan akibat risiko kredit entitas sendiri ke OCI, sisanya ke laba rugi', 'pp. 1131–1132'],
-    ] },
-
     { kind: 'h2', text: '10. Angka Kunci' },
     { kind: 'table', headers: ['TM', 'Kasus', 'Hasil'], rows: [
       ['TM1', 'PT Semen Gresik: biaya perolehan mesin', 'Rp784.000.000 + Rp120.000.000 = Rp904.000.000; pelatihan Rp12.000.000 dan peresmian Rp8.000.000 dibebankan'],
@@ -362,8 +348,6 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
       ['TM6', 'Denson Machinery (Example 12.6)', 'Warranty Expense 2025 \\$20.000; Warranty Liability 31 Desember 2025 \\$16.000 dan akhir 2026 \\$0'],
       ['TM6', 'Hamlin Auto (Example 12.7)', 'Unearned Warranty Revenue €900; Warranty Liability 31 Desember 2025 €200; Warranty Revenue €300 per tahun selama 2028–2030'],
       ['TM6', 'Fluffy Cake Mix (Example 12.8)', 'Premium Liability £12.000; Premium Expense £18.000; Inventory of Premiums £28.000'],
-      ['TM7', 'Foreman Cleaners (E13.5)', 'Kas €679.600; beban bunga €40.776 (1 Juli) dan €40.823 (31 Desember)'],
-      ['TM7', 'Spencer plc (E13.6)', 'Tarif efektif 12%; total beban bunga £1.716.276; nilai tercatat akhir £3.000.000'],
     ], caption: 'Diambil dari worked practice dan checklist TM 1–7.' },
 
     { kind: 'h2', text: '11. Common Traps Lintas TM' },
@@ -405,11 +389,6 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
       ['TM6', 'Mendebit Warranty Liability atas biaya garansi aktual tahun penjualan.', 'Debit Warranty Expense; Warranty Liability dibentuk lewat penyesuaian 31 Desember (Denson \\$16.000).'],
       ['TM6', 'Mengakui €900 garansi jasa sebagai pendapatan saat penjualan.', 'Kredit Unearned Warranty Revenue; akui €300 per tahun selama 2028–2030 (Hamlin).'],
       ['TM6', 'Menghitung biaya premi dengan harga perolehan penuh £2.', 'Biaya neto £2 − £1 = £1; estimasi £18.000, Premium Liability £12.000 (Fluffy).'],
-      ['TM7', 'Beban bunga = nilai tercatat × tarif kupon.', 'Beban bunga = nilai tercatat × tarif efektif; kas = nominal × tarif kupon.'],
-      ['TM7', 'Mengurangkan amortisasi diskonto dari nilai tercatat.', 'Diskonto menambah nilai tercatat; premi mengurangi.'],
-      ['TM7', 'Mencatat Deferred Bond Issue Costs sebagai aset.', 'Kurangi kas bersih dan nilai tercatat awal liabilitas.'],
-      ['TM7', 'Memakai tarif tahunan penuh untuk bunga semesteran.', 'Bagi tarif kupon dan tarif efektif dengan 2 (E13.5: 5% dan 6%).'],
-      ['TM7', 'Seluruh perubahan nilai wajar liabilitas (opsi nilai wajar) ke laba rugi.', 'Porsi risiko kredit sendiri ke OCI.'],
     ] },
 
     { kind: 'h2', text: '12. Latihan Terpadu' },
@@ -632,26 +611,8 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
       ] },
       { kind: 'p', text: '(d) Premium Expense 2025 £18.000 (£6.000 + £12.000); Premium Liability £12.000 disajikan sebagai liabilitas jangka pendek.' },
     ] },
-    { kind: 'solution-reveal', title: '7. Obligasi diskonto semesteran: Foreman Cleaners (TM7, E13.5)', prompt: 'Foreman Cleaners menerbitkan obligasi €800.000, bunga kupon 10% per tahun dibayar setiap 1 Juli dan 1 Januari, jangka waktu 20 tahun, tertanggal 1 Januari 2025, pada harga 84,95 untuk menghasilkan yield 12%. Dengan metode bunga efektif, catat (a) penerbitan 1 Januari 2025, (b) pembayaran bunga dan amortisasi 1 Juli 2025, dan (c) akrual bunga dan amortisasi 31 Desember 2025.', blocks: [
-      { kind: 'table', headers: ['Tanggal', 'Kas bunga (5%)', 'Beban bunga (6%)', 'Amortisasi diskonto', 'Nilai tercatat'], rows: [
-        ['1 Januari 2025', '—', '—', '—', '€679.600'],
-        ['1 Juli 2025', '€40.000', '€679.600 × 6% = €40.776', '€776', '€680.376'],
-        ['31 Desember 2025', '€40.000', '€680.376 × 6% = €40.822,56 ≈ €40.823', '€823', '€681.199'],
-      ], caption: 'Harga = 0,8495 × €800.000 = €679.600; diskonto awal €120.400. Kupon semesteran = €800.000 × 10% ÷ 2 = €40.000; tarif efektif semesteran = 12% ÷ 2 = 6%.' },
-      { kind: 'journal', caption: '(a) 1 Januari 2025 — penerbitan pada 84,95', lines: [
-        { account: 'Cash', debit: '€679.600' },
-        { account: 'Bonds Payable', credit: '€679.600', isCredit: true },
-      ] },
-      { kind: 'journal', caption: '(b) 1 Juli 2025 — pembayaran bunga dan amortisasi diskonto', lines: [
-        { account: 'Interest Expense', debit: '€40.776' },
-        { account: 'Bonds Payable', credit: '€776', isCredit: true },
-        { account: 'Cash', credit: '€40.000', isCredit: true },
-      ] },
-      { kind: 'journal', caption: '(c) 31 Desember 2025 — akrual bunga (dibayar 1 Januari 2026) dan amortisasi diskonto', lines: [
-        { account: 'Interest Expense', debit: '€40.823' },
-        { account: 'Interest Payable', credit: '€40.000', isCredit: true },
-        { account: 'Bonds Payable', credit: '€823', isCredit: true },
-      ] },
+    { kind: 'solution-reveal', title: '7. Penggajian dan refinancing (TM7)', prompt: 'Gaji bruto Rp80 juta dengan potongan Rp8 juta belum dibayar. Utang bank jatuh tempo dalam tiga bulan, dengan fasilitas refinancing yang baru disetujui setelah akhir tahun. Susun jurnal gaji dan tentukan klasifikasi utang bank.', blocks: [
+      { kind: 'p', text: 'Dr Beban gaji Rp80 juta, Cr Utang gaji Rp72 juta, Cr Utang potongan Rp8 juta. Utang bank tetap lancar karena hak menunda penyelesaian belum tersedia pada tanggal pelaporan.' },
     ] },
     { kind: 'callout', variant: 'info', title: 'Batas review', text: 'Review ini hanya merangkum bacaan TM 1–7 (Kieso IFRS 5e Ch. 9–13). Materi TM 8–14 tidak termasuk.' },
   ],

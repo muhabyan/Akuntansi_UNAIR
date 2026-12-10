@@ -61,7 +61,7 @@ export const PJK301_FC: AdvancedStudyCard[] = [
   utsCard(6, 5, 'Perbandingan', 'PPh 15 pelayaran vs penerbangan domestik', 'Pelayaran dalam negeri 1,2% bruto dan final. Penerbangan dalam negeri carter 1,8% bruto dan tidak final, sehingga dapat dikreditkan.'),
   utsCard(6, 6, 'Hukum', 'Dividen OP dalam negeri', 'Dividen OP dalam negeri dikenai PPh final 10%, kecuali memenuhi syarat investasi kembali di NKRI paling singkat tiga tahun pajak.'),
 
-  utsCard(7, 1, 'Rumus', 'Batas kredit PPh 24 per negara', 'Batas tiap negara = penghasilan LN/PKP total × PPh Indonesia. Kredit yang diakui ialah nilai lebih rendah antara pajak LN dan batas tersebut.'),
+  utsCard(7, 1, 'Rumus', 'Bagaimana menentukan kredit PPh 24?', 'Per jenis penghasilan per negara, ambil yang terendah: pajak sesuai P3B bila berlaku, pajak luar negeri, atau PPh Indonesia atas bagian penghasilan itu. PMK 192/2018 Pasal 6.'),
   utsCard(7, 2, 'Hukum', 'Kerugian dan kelebihan pajak luar negeri', 'Rugi luar negeri tidak digabung dengan laba domestik. Pajak LN di atas batas kredit hangus, tidak menjadi biaya atau kompensasi tahun depan.'),
   utsCard(7, 3, 'Rumus', 'Angsuran PPh 25 normal', 'Kurangi PPh terutang SPT lalu dengan kredit PPh 21, 22, 23, dan 24; bagi hasilnya 12 untuk angsuran bulanan.'),
   utsCard(7, 4, 'Rumus', 'WP OPPT per gerai', 'Angsuran PPh 25 WP OPPT = 0,75% dari omzet bulanan setiap tempat usaha; setoran tidak final dan menjadi kredit SPT tahunan OP.'),

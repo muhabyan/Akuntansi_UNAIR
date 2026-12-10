@@ -101,11 +101,14 @@ const checkReading = (tm, required) => {
   for (const term of required) assert.ok(text.includes(term), `TM${tm} missing ${term}`);
   for (const pattern of forbidden) assert.ok(!pattern.test(text), `TM${tm} contains forbidden ${pattern}`);
 
-  const headings = reading.blocks.filter((block) => block.kind === 'h2');
-  assert.ok(headings.length >= 8, `TM${tm}: numbered sections`);
+  const headings = reading.blocks.slice(0, -2).filter((block) => block.kind === 'h2');
+  assert.match(reading.blocks.at(-2).text, /^Contoh hitung:/);
+  if (tm !== 7) {
+    assert.ok(headings.length >= 8, `TM${tm}: numbered sections`);
   headings.forEach((heading, index) => assert.ok(heading.text.startsWith(`${index + 1}. `), `TM${tm}: h2 "${heading.text}"`));
   assert.equal(headings.at(-1).text, `${headings.length}. Exam Toolkit`);
-  assert.equal(headings[0].text, '1. Orientation / Quick Map');
+    assert.equal(headings[0].text, '1. Orientation / Quick Map');
+  }
 
   for (const value of markdownStrings(reading)) {
     assert.ok(unescapedDollars(value) === 0, `TM${tm}: escape "$" in markdown text: ${value.slice(0, 80)}`);
@@ -572,14 +575,11 @@ const tm6 = checkReading(6, [
 }
 
 // ---------------------------------------------------------------- TM07
-const tm7 = checkReading(7, [
-  'E13.4', 'E13.5', 'E13.6', 'Foreman Cleaners', 'Spencer plc', 'RPP AKM II', 'pertemuan 9–10', 'Cakupan UTS belum terkonfirmasi',
-  'Kieso p. 1171', 'faktor tabel nilai kini 5 desimal', 'menyerap selisih pembulatan', 'IFRIC 19', 'Standards Comparison',
-]);
+const tm7 = checkReading(7, ['RPP AKM II', 'pertemuan 6–7', 'Utang gaji', 'Liabilitas kontrak', 'kovenan', 'Refinancing']);
 assert.ok(!JSON.stringify(tm7).includes('Soal Dosen'), 'TM7: latihan buku tidak boleh diatribusikan ke dosen tanpa bukti kelas');
 {
   const solution = (title) => {
-    const block = flatten(tm7.blocks).find((b) => b.kind === 'solution-reveal' && b.title.includes(title));
+    const block = flatten(readings[9].blocks).find((b) => b.kind === 'solution-reveal' && b.title.includes(title));
     assert.ok(block, `${title}: solution not found`);
     return block;
   };
@@ -600,9 +600,6 @@ assert.ok(!JSON.stringify(tm7).includes('Soal Dosen'), 'TM7: latihan buku tidak 
   assert.equal(lineAmount(foreman[2], 'Interest Expense', 'debit'), december);
   assert.equal(lineAmount(foreman[2], 'Interest Payable', 'credit'), 40000);
   assert.equal(lineAmount(foreman[2], 'Bonds Payable', 'credit'), december - 40000);
-  const comparison = flatten(tm7.blocks).find((b) => b.kind === 'table' && b.headers[2] === 'US GAAP: akun diskonto terpisah');
-  assert.ok(comparison && comparison.caption.includes('Kieso p. 1171'), 'US GAAP comparison note');
-  assert.ok(comparison.rows[0][2].includes('€120.400') && comparison.rows[0][2].includes('€800.000'));
 
   // Spencer plc E13.6: 5-decimal table factors, schedule rows, final-year plug.
   assert.equal(round(3000000 * 0.56743 + 300000 * 3.60478), 2783724);

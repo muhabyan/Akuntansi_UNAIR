@@ -1,5 +1,45 @@
 {
   "version": 2,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "akuntansi-unair.vercel.app"
+        }
+      ],
+      "destination": "https://www.akuntansihub.my.id/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "akuntansi-unair-muhabyans-projects.vercel.app"
+        }
+      ],
+      "destination": "https://www.akuntansihub.my.id/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "akuntansi-unair-git-main-muhabyans-projects.vercel.app"
+        }
+      ],
+      "destination": "https://www.akuntansihub.my.id/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/panduan",
+      "destination": "/guide",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

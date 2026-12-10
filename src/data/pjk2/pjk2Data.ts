@@ -5,6 +5,8 @@
 //         PMK 172/2023 (Transfer Pricing & ALP), PP 55/2022 (PPh Final UMKM),
 //         PP 9/2022 (Jasa Konstruksi), PER-03/PJ/2022 (e-Faktur).
 import type { Reading } from '../../types';
+import { addWorkedExamples } from '../courses/workedExample';
+import { pjk2WorkedExamples } from './pjk2WorkedExamples';
 import { TM1_READING } from './modules/tm1';
 import { TM2_READING } from './modules/tm2';
 import { TM3_READING } from './modules/tm3';
@@ -22,7 +24,7 @@ import { TM14_READING } from './modules/tm14';
 import { TM15_READING } from './modules/tm15';
 import { PJK301_UAS_REVIEW } from './modules/reviewUas';
 
-export const PJK301_READINGS: Record<number, Reading> = {
+export const PJK301_READINGS = addWorkedExamples({
   1: TM1_READING,
   2: TM2_READING,
   3: TM3_READING,
@@ -38,7 +40,7 @@ export const PJK301_READINGS: Record<number, Reading> = {
   13: TM13_READING,
   14: TM14_READING,
   15: TM15_READING,
-};
+}, pjk2WorkedExamples);
 
 export const PJK301_REVIEW_READINGS: Record<string, Reading> = {
   uts: TM8_READING,
