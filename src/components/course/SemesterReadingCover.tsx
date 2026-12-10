@@ -7,14 +7,46 @@ import { estimateLayeredReading, estimateReadingTime, InlineMarkdown, isSourceOn
 import { renderText } from './MarkdownContent';
 import { getReadingSubtitle } from './readingPresentation';
 import { jumpToReadingBlock } from './ReadingStudyPath';
+import { courseReferenceLinks } from '../../data/courses/referenceLinks';
 
-export default function SemesterReadingCover({ reading, courseName, badge, onBack }: {
-  reading: Reading; courseName: string; badge: string; onBack: () => void;
+export default function SemesterReadingCover({ reading, courseName, courseCode, badge, onBack }: {
+  reading: Reading; courseName: string; courseCode?: string; badge: string; onBack: () => void;
 }) {
   const estimate = reading.layout === 'layered' ? estimateLayeredReading : estimateReadingTime;
   const minutes = reading.coreReadingMinutes ?? estimate(reading.blocks).minutes;
   const sourceOnly = isSourceOnly(reading.intro);
-  const reference = reading.ref ?? (sourceOnly ? reading.intro : '');
+  const reference = reading.ref || (sourceOnly ? reading.intro : '');
+  const primarySources = courseCode ? courseReferenceLinks[courseCode] : undefined;
+  if (primarySources) {
+    const objectives = reading.objectives.filter(objective => objective.trim().length > 0);
+    return <header className="semester-reading-cover academic-reading-cover">
+      <div className="semester-reading-tools">
+        <button type="button" onClick={onBack} aria-label={`Kembali ke daftar materi ${courseName}`}>
+          <ArrowLeft size={17} aria-hidden="true" /> Daftar materi
+        </button>
+        <CourseToolsButton />
+      </div>
+      <div className="academic-reading-intro">
+        <div className="academic-reading-title">
+          <p className="academic-reading-meta"><span>{courseName}</span><span>{badge}</span><span><Clock size={14} aria-hidden="true" /> {minutes} menit baca</span></p>
+          <h1>{reading.title}</h1>
+          {!sourceOnly && <details className="academic-reading-orientation">
+            <summary>Ringkasan pertemuan</summary>
+            <div className="academic-reading-summary">{renderText(getReadingSubtitle(reading))}</div>
+          </details>}
+        </div>
+        {objectives.length > 0 && <section className="academic-reading-objectives" aria-labelledby="academic-objectives-title">
+          <h2 id="academic-objectives-title">Setelah pertemuan ini</h2>
+          <ul>{objectives.map((objective, index) => <li key={index}><InlineMarkdown text={objective} /></li>)}</ul>
+        </section>}
+      </div>
+      <details className="academic-reading-sources">
+        <summary>Sumber bacaan dan rujukan resmi</summary>
+        {reference && <p><InlineMarkdown text={reference} /></p>}
+        <ul>{primarySources.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>
+      </details>
+    </header>;
+  }
   return <header className="semester-reading-cover">
     <div className="semester-reading-tools">
       <button type="button" onClick={onBack} aria-label={`Kembali ke daftar materi ${courseName}`}>

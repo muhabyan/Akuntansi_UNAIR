@@ -433,7 +433,7 @@ function ReadingPanel({
           </button>
         </div>
 
-        <CourseHeader courseName={courseName} reading={reading} onBack={onBack} showZenControl={false} semesterThree={semesterThree} postUtsLabel={postLabel} reviewKind={reviewKind} />
+        <CourseHeader courseName={courseName} courseCode={courseCode} reading={reading} onBack={onBack} showZenControl={false} semesterThree={semesterThree} postUtsLabel={postLabel} reviewKind={reviewKind} />
         <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)}
           workshop={hasPph21Workshop ? { exampleId: PPH21_EXAMPLE_ID, practiceId: PPH21_PRACTICE_ID } : undefined} />
         {showMaterialIndex && !isSimulation && (

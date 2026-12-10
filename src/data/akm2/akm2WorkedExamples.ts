@@ -101,9 +101,13 @@ export const akm2WorkedExamples = {
   ])),
   13: example('Contoh hitung: EPS dasar dan dilusian', 'Laba untuk saham biasa Rp240 juta. Saham biasa awal 100.000 dan 40.000 saham baru diterbitkan 1 Juli. Opsi beredar sepanjang tahun untuk 20.000 saham dengan harga pelaksanaan Rp8.000. Rata-rata harga pasar Rp10.000.', [
     'Rata-rata tertimbang saham = 100.000 + 40.000 × 6/12 = 120.000. EPS dasar = Rp240 juta ÷ 120.000 = Rp2.000.',
-    'Metode saham treasuri: hasil hipotetis pelaksanaan Rp160 juta membeli kembali 16.000 saham. Tambahan bersih = 4.000 saham.',
-    'EPS dilusian = Rp240 juta ÷ 124.000 ≈ Rp1.935,48. Masukkan opsi karena menurunkan EPS. Perhitungan dilusi bersifat hipotetis sehingga tidak memicu jurnal.',
-  ], source(15, 'IAS 33')),
+    'Asumsikan opsi dieksekusi: 20.000 × Rp8.000 menghasilkan Rp160 juta. Dengan harga pasar rata-rata Rp10.000, hasil itu diasumsikan membeli 16.000 saham. Penyebut EPS bertambah 20.000 − 16.000 = **4.000 saham**.',
+    'EPS dilusian = Rp240 juta ÷ 124.000 ≈ Rp1.935,48. Dalam kasus ini seluruh laba berasal dari operasi berkelanjutan. Opsi menurunkan EPS, sehingga 4.000 saham masuk penyebut. Tidak ada transaksi kas atau penerbitan saham aktual, sehingga perhitungan ini tidak membuat jurnal.',
+  ], `${source(15, 'IAS 33, par. 41–47')} [IFRS Foundation, IAS 33 Earnings per Share](https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/).`, {
+    kind: 'self-check',
+    question: 'Jika harga pasar rata-rata turun menjadi Rp7.000, apakah opsi dengan harga pelaksanaan Rp8.000 menambah penyebut EPS dilusian pada kasus ini?',
+    answer: [{ kind: 'p', text: 'Tidak. Harga pelaksanaan melebihi harga pasar rata-rata, sehingga opsi bersifat antidilutif dalam kasus ini. Dengan asumsi tidak ada instrumen dilutif lain, EPS dilusian tetap Rp2.000.' }],
+  }),
   14: example('Contoh hitung: amortised cost investasi utang', 'Investor membeli obligasi nominal Rp100 juta. Kupon 8% dibayar tiap akhir tahun, yield efektif 10%, dan pokok dilunasi pada akhir tahun kedua. Tidak ada biaya transaksi dan aset tidak mengalami penurunan nilai kredit dalam ilustrasi bunga ini.', [
     'Karena model bisnisnya **hold to collect** dan arus kas kontraktual hanya pokok dan bunga (SPPI), ukur dengan amortised cost. Harga beli = 8 ÷ 1,10 + 108 ÷ 1,10² = Rp96,529 juta.',
     'Kalikan saldo bruto awal periode dengan 10% untuk memperoleh pendapatan bunga. Kupon kas tetap 8% × nominal, yaitu Rp8 juta. Selisih bunga efektif dan kupon menambah aset karena obligasi dibeli pada harga diskonto.',

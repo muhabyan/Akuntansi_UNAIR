@@ -5,6 +5,7 @@ import {
   type OpportunityRecord, type OpportunityKind, type OpportunityStatus,
 } from '../data/opportunities';
 import '../styles/opportunities.css';
+import '../styles/opportunity-directory.css';
 
 const statusLabel: Record<OpportunityStatus, string> = {
   open: 'Pendaftaran buka', upcoming: 'Sudah terjadwal', review: 'Perlu konfirmasi', watch: 'Pantauan', closed: 'Arsip',
@@ -18,55 +19,8 @@ function DateLabel({ day }: { day: string }) {
   return <time dateTime={day}>{formatOpportunityDate(day)}</time>;
 }
 
-function OpportunityStage() {
-  const stage = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = stage.current;
-    if (!element) return;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let visible = false;
-    const paint = () => {
-      frame = 0;
-      const { top, height } = element.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, -top / Math.max(height, 1)));
-      element.style.setProperty('--scene-progress', String(progress));
-    };
-    const update = () => {
-      if (visible && !motion.matches && !frame) frame = requestAnimationFrame(paint);
-    };
-    const preferenceChanged = () => {
-      if (motion.matches) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        element.style.removeProperty('--scene-progress');
-      } else update();
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    observer.observe(element);
-    window.addEventListener('scroll', update, { passive: true });
-    motion.addEventListener('change', preferenceChanged);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', update);
-      motion.removeEventListener('change', preferenceChanged);
-    };
-  }, []);
-
-  return (
-    <div className="opportunity-stage" ref={stage} aria-hidden="true">
-      <div className="opportunity-forms">
-        <i className="opportunity-form opportunity-form-back" />
-        <i className="opportunity-form opportunity-form-middle" />
-        <i className="opportunity-form opportunity-form-front" />
-      </div>
-    </div>
-  );
+function openingDay(item: OpportunityRecord) {
+  return 'registration' in item ? item.registration.opens || item.checked : opportunityDate(item);
 }
 
 const dateParts = new Intl.DateTimeFormat('id-ID', {
@@ -309,13 +263,13 @@ function OpportunityDetails({ item, today, viaPointer, onClose }: { item: Opport
 type StatusFilter = OpportunityStatus | 'all';
 
 interface CampusAnnouncementFeed {
-  checkedAt: string | null;
-  items: { title: string; url: string; source: string }[];
+  checkedOn: string | null;
+  items: { title: string; url: string; source: string; kind: OpportunityKind; stale: boolean; deadline: string | null; publishedOn?: string | null }[];
   availableSources: number;
   totalSources: number;
 }
 
-function CampusAnnouncements() {
+function CampusAnnouncements({ today }: { today: string }) {
   const [feed, setFeed] = useState<CampusAnnouncementFeed | null>(null);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -333,25 +287,32 @@ function CampusAnnouncements() {
     return () => controller.abort();
   }, []);
 
-  return <aside className="opportunity-campus" aria-labelledby="opportunity-campus-title">
-    <h2 id="opportunity-campus-title">Pengumuman kampus</h2>
-    <p>Diambil dari FEB dan HIMA Akuntansi UNAIR. Buka pengumuman untuk mengecek edisi, tenggat, dan syarat peserta.</p>
-    {feed?.checkedAt && <p className="opportunity-last-check">
-      Sumber dibaca <DateLabel day={todayInJakarta(new Date(feed.checkedAt))} />
-      {feed.availableSources < feed.totalSources && ` · ${feed.availableSources} dari ${feed.totalSources} sumber tersedia`}
+  const cutoff = new Date(new Date(`${today}T00:00:00Z`).getTime() - 120 * 86_400_000).toISOString().slice(0, 10);
+  const available = feed?.items.filter(item => item.deadline ? item.deadline >= today : !item.publishedOn || item.publishedOn >= cutoff) ?? [];
+  return <aside id="pantauan-kampus" className="opportunity-campus" aria-labelledby="opportunity-campus-title">
+    <h2 id="opportunity-campus-title">Pantauan pengumuman resmi</h2>
+    <p>Diperbarui otomatis dari situs kampus. Periksa syarat dan status pendaftaran di pengumuman asli.</p>
+    {feed?.checkedOn && <p className="opportunity-last-check">
+      Pengecekan terakhir <DateLabel day={feed.checkedOn} />
+      {feed.availableSources < feed.totalSources && ` · ${feed.availableSources} dari ${feed.totalSources} sumber berhasil dibaca`}
     </p>}
-    {feed && <ul className="opportunity-campus-list">
-      {feed.items.map(item => <li key={item.url}>
+    {available.length > 0 && <ul className="opportunity-campus-list">
+      {available.map(item => <li key={item.url}>
         <a href={item.url} target="_blank" rel="noopener noreferrer">
-          <span>{item.source}</span>
+          <span>{item.source} · {item.kind === 'beasiswa' ? 'Beasiswa' : 'Lomba'}</span>
           <strong>{item.title}</strong>
+          <small>
+            {item.publishedOn && <>Terbit <DateLabel day={item.publishedOn} /> · </>}
+            {item.stale ? 'Salinan sebelumnya' : item.deadline ? <>Tenggat tercantum <DateLabel day={item.deadline} /></> : 'Periksa tenggat di sumber'}
+          </small>
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </li>)}
     </ul>}
     {unavailable && <p className="opportunity-last-check">
-      Pembaruan sumber sedang tidak tersedia. Buka arsip resmi lewat tautan di bawah.
+      Hasil pantauan sedang tidak tersedia. Arsip resmi tetap bisa dibuka di bawah.
     </p>}
+    {feed && !available.length && <p role="status">Belum ada pengumuman yang dapat ditampilkan dari sumber pantauan.</p>}
   </aside>;
 }
 
@@ -381,7 +342,8 @@ export default function OpportunitiesView() {
   const itemsFor = (kind: OpportunityKind) => filtered.filter(item => item.kind === kind);
   const months = [...new Set(opportunities.map(item => opportunityDate(item).slice(0, 7)))].sort();
   const open = findOpportunities('', 'open', '', today);
-  const featured = open[0] ?? findOpportunities('', 'upcoming', '', today)[0];
+  const deadlines = open.length ? open.slice(0, 3) : findOpportunities('', 'upcoming', '', today)
+    .sort((a, b) => openingDay(a).localeCompare(openingDay(b))).slice(0, 3);
   const openDetail = (item: OpportunityRecord, button: HTMLButtonElement, viaPointer: boolean) => {
     trigger.current = button;
     setDetail({ item, viaPointer });
@@ -405,44 +367,34 @@ export default function OpportunitiesView() {
   }
 
   return (
-    <div className="opportunities">
-      <header className="opportunity-shell opportunity-hero">
-        <div className="opportunity-hero-layout">
-          <OpportunityStage />
-          <div className="opportunity-title-block">
-            <h1>Peluang <span>mahasiswa</span></h1>
-            <div className="opportunity-hero-bottom">
-              <div className="opportunity-hero-jumps">
-                <a href="#hasil-peluang" onClick={() => setKind('lomba')}>Lomba <ArrowDown size={15} aria-hidden="true" /></a>
-                <a href="#hasil-peluang" onClick={() => setKind('beasiswa')}>Beasiswa <ArrowDown size={15} aria-hidden="true" /></a>
-              </div>
-              <button type="button" className="opportunity-open-count" onClick={() => {
-                setFilter(filter === 'open' ? 'all' : 'open');
-                showResults();
-              }}
-                aria-pressed={filter === 'open'}>{open.length} sedang buka</button>
-            </div>
-          </div>
-          <div className="opportunity-feature-slot">
-            {featured && (
-              <button type="button" className="opportunity-feature" aria-haspopup="dialog"
-                onClick={event => openDetail(featured, event.currentTarget, event.detail > 0)}>
-                <span className="opportunity-feature-copy">
-                  <span className="opportunity-feature-label">{opportunityStatus(featured, today) === 'open' ? 'Tenggat terdekat' : 'Jadwal terdekat'}</span>
-                  <span className="opportunity-feature-title">{featured.title}</span>
-                </span>
-                <DateLabel day={opportunityDate(featured)} />
-                <span className="opportunity-feature-arrow" aria-hidden="true">
-                  <ArrowUpRight size={20} strokeWidth={1.65} />
-                </span>
-              </button>
-            )}
+    <div className="opportunities opportunity-directory">
+      <header className="opportunity-shell directory-header">
+        <div className="directory-heading">
+          <h1>Peluang<br /><span>mahasiswa.</span></h1>
+          <p>Cari lomba dan beasiswa, bandingkan tenggat, lalu periksa syarat peserta sebelum mendaftar.</p>
+          <div className="directory-header-actions">
+            <a href="#cari-peluang">Cari peluang <ArrowDown size={16} aria-hidden="true" /></a>
+            <a href="#pantauan-kampus">Pengumuman resmi <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </div>
+        <section className="directory-deadlines" aria-labelledby="directory-deadlines-title">
+          <h2 id="directory-deadlines-title">{open.length ? 'Tenggat terdekat' : 'Jadwal pembukaan'}</h2>
+          {deadlines.length ? <ul>{deadlines.map(item => <li key={item.id}>
+            <button type="button" aria-haspopup="dialog" onClick={event => openDetail(item, event.currentTarget, event.detail > 0)}>
+              <DateLabel day={open.length ? opportunityDate(item) : openingDay(item)} />
+              <strong>{item.title}</strong>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          </li>)}</ul> : <p>Belum ada jadwal yang terverifikasi.</p>}
+          <button type="button" className="directory-open-filter" onClick={() => {
+            setFilter(filter === 'open' ? 'all' : 'open');
+            showResults();
+          }} aria-pressed={filter === 'open'}>{open.length} pendaftaran sedang buka</button>
+        </section>
       </header>
 
       <div className="opportunity-shell opportunity-content">
-        <form className="opportunity-filter" role="search" aria-label="Cari lomba dan beasiswa" onSubmit={event => {
+        <form id="cari-peluang" tabIndex={-1} className="opportunity-filter" role="search" aria-label="Cari lomba dan beasiswa" onSubmit={event => {
           event.preventDefault();
           showResults();
         }}>
@@ -487,7 +439,7 @@ export default function OpportunitiesView() {
         <div ref={results} id="hasil-peluang" className="opportunity-results" tabIndex={-1}>
           {filtered.length ? sections.filter(section => itemsFor(section.id).length > 0).map(section => (
             <OpportunityShelf key={section.id} section={section} items={itemsFor(section.id)} today={today}
-              autoAllowed={!detail && !hasFilters} listFirst={hasFilters} onSelect={openDetail} />
+              autoAllowed={false} listFirst onSelect={openDetail} />
           )) : (
             <div className="opportunity-empty">
               <p>Belum ada peluang yang cocok dengan filter ini.</p>
@@ -495,11 +447,11 @@ export default function OpportunitiesView() {
             </div>
           )}
         </div>
-        <CampusAnnouncements />
+        <CampusAnnouncements today={today} />
         <aside className="opportunity-sources" aria-labelledby="opportunity-sources-title">
           <h2 id="opportunity-sources-title">Jelajahi sumber</h2>
           {lastOpportunityCheck && <p className="opportunity-last-check">Verifikasi terbaru <DateLabel day={lastOpportunityCheck} /></p>}
-          <a href="https://feb.unair.ac.id/category/mahasiswa/beasiswa/">Arsip beasiswa FEB UNAIR</a>
+          <a href="https://feb.unair.ac.id/beasiswa/">Arsip beasiswa FEB UNAIR</a>
           <a href="https://feb.unair.ac.id/category/agenda-ormawa/agenda-hima-s1-akuntansi/">Agenda HIMA Akuntansi UNAIR</a>
           <a href="https://kemahasiswaan.unair.ac.id/tentang-beasiswa/">Kemahasiswaan UNAIR</a>
           <a href="https://satubeasiswa.kemdiktisaintek.go.id/beasiswa">SatuBeasiswa</a>

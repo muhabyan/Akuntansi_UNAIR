@@ -15,10 +15,14 @@ export const siaProcessCases = {
     'Hitung kontribusi tiap faktor terhadap penurunan margin. Konfirmasi temuan terbesar pada sampel bukti sebelum merekomendasikan tindakan.',
   ], source(2, 42)),
   3: example('Studi kasus: memodelkan batas kredit pelanggan', 'Toko B2B ingin menggambarkan apa yang terjadi saat pesanan melewati batas kredit.', [
-    'Mulai dari pesanan diterima. Dalam pool penjual, pindahkan tugas dari lane penjualan ke lane kredit melalui sequence flow.',
-    'Gunakan gateway eksklusif untuk pilihan disetujui atau ditolak setelah pemeriksaan limit. Hanya jalur disetujui yang masuk pelepasan pesanan ke gudang.',
-    'Jika pelanggan dimodelkan di pool lain, tampilkan konfirmasi atau penolakan sebagai message flow. Uji satu pesanan dari tiap cabang dan masukkan hasilnya ke log keputusan.',
-  ], source(4, 174)),
+    'Dalam pool penjual, gunakan **sequence flow** untuk menunjukkan urutan tugas dari tim penjualan ke tim kredit. Kedua tim berada di lane berbeda milik penjual.',
+    'Setelah tim kredit memeriksa pesanan, gunakan **exclusive gateway**. Cabang disetujui masuk ke pelepasan pesanan. Cabang ditolak masuk ke pemberitahuan penolakan.',
+    'Jika pelanggan berada di pool tersendiri, gunakan **message flow** untuk pesan konfirmasi atau penolakan. Simpan keputusan kredit dan hasil pemberitahuan agar keduanya dapat ditelusuri.',
+  ], `${source(4, 174)} [OMG BPMN 2.0.2, bagian Message Flow](https://www.omg.org/spec/BPMN/2.0.2/PDF/#page=149).`, {
+    kind: 'self-check',
+    question: 'Tim penjualan dan tim kredit digambar dalam dua lane penjual. Pelanggan ada di pool terpisah. Pilih jenis flow untuk serah tugas internal dan pemberitahuan penolakan kepada pelanggan.',
+    answer: [{ kind: 'p', text: 'Antar-lane dalam pool penjual memakai **sequence flow** karena urutan pekerjaan berlanjut. Pemberitahuan ke pool pelanggan memakai **message flow** karena ada pertukaran pesan antarpartisipan.' }],
+  }),
   4: example('Studi kasus: memodelkan faktur dan produk', 'Faktur F101 berisi P01 sebanyak 2 unit dan P02 sebanyak 1 unit. P01 juga ada pada F102 dengan harga diskon.', [
     'Pisahkan entitas Faktur, Produk, dan Detail Faktur. Faktur dan Produk masing-masing memiliki hubungan satu-ke-banyak ke Detail Faktur.',
     'Simpan kuantitas dan harga transaksi di baris detail. Gunakan kombinasi ID faktur dan nomor baris agar setiap detail dapat diidentifikasi.',

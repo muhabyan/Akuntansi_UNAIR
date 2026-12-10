@@ -70,7 +70,21 @@ export const pjk2WorkedExamples = {
     'Untuk penyerahan biasa dan yang PPN-nya tidak dipungut, kreditkan Rp15 juta + Rp3 juta = Rp18 juta.',
     'Pajak Masukan yang terkait langsung dengan penyerahan dibebaskan Rp2 juta tidak dapat dikreditkan.',
     'PPN kurang bayar = Rp35 juta − Rp18 juta = Rp17 juta. Jika Pajak Masukan melebihi Pajak Keluaran, cek mekanisme kompensasi atau syarat restitusi.',
-  ], `Dasar hukum • UU PPN Pasal 9 dan 16B ayat (2)–(3), serta prosedur administrasi dalam ${coretax}.`),
+  ], `Dasar hukum • UU PPN Pasal 9 dan [Pasal 16B ayat (2)–(3) sebagaimana diubah UU HPP](https://jdih.kemenkeu.go.id/dok/uu-7-tahun-2021), serta prosedur administrasi dalam ${coretax}.`, {
+    kind: 'table',
+    title: 'Pajak Masukan menurut penyerahan terkait',
+    headers: ['Jenis penyerahan', 'Pajak Masukan dalam contoh', 'Perlakuan'],
+    stackOnMobile: 'always',
+    rows: [
+      ['Terutang PPN biasa', 'Rp15 juta', 'Dikreditkan jika memenuhi syarat umum.'],
+      ['PPN tidak dipungut', 'Rp3 juta', 'Dapat dikreditkan sesuai Pasal 16B ayat (2) jika memenuhi syarat umum.'],
+      ['Dibebaskan dari PPN', 'Rp2 juta', 'Tidak dapat dikreditkan sesuai Pasal 16B ayat (3).'],
+    ],
+  }, {
+    kind: 'self-check',
+    question: 'Jika kegiatan dengan Pajak Masukan Rp3 juta ternyata memperoleh fasilitas dibebaskan dari PPN, berapa PPN kurang bayar? Asumsikan Pajak Keluaran tetap Rp35 juta.',
+    answer: [{ kind: 'p', text: 'Pajak Masukan yang memenuhi syarat kredit tinggal Rp15 juta. PPN kurang bayar menjadi **Rp20 juta**. Telusuri dasar fasilitas terlebih dahulu karena istilah fasilitas menentukan perlakuan Pajak Masukannya.' }],
+  }),
   15: example('Simulasi: samakan satuan emisi', 'Soal mengasumsikan emisi 180 ton CO₂e, batas 150 ton CO₂e, tanpa pengurang yang diakui, dan tarif simulasi Rp30/kg CO₂e.', [
     'Kelebihan emisi berdasarkan skenario = 180 − 150 = 30 ton CO₂e.',
     'Konversi: 30 ton × 1.000 = 30.000 kg CO₂e. Pajak simulasi = 30.000 × Rp30 = Rp900.000.',

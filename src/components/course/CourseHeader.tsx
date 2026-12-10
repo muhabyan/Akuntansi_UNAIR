@@ -12,6 +12,7 @@ import SemesterReadingCover from './SemesterReadingCover';
 
 interface CourseHeaderProps {
   courseName: string;
+  courseCode?: string;
   reading: Reading;
   onBack: () => void;
   showZenControl?: boolean;
@@ -143,7 +144,7 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
   );
 }
 
-export default function CourseHeader({ courseName, reading, onBack, showZenControl = true, semesterThree = false, postUtsLabel = 'TM 8-14', reviewKind }: CourseHeaderProps) {
+export default function CourseHeader({ courseName, courseCode, reading, onBack, showZenControl = true, semesterThree = false, postUtsLabel = 'TM 8-14', reviewKind }: CourseHeaderProps) {
   const [zenMode, setZenMode] = useState(false);
   const context = getReadingContext(reading, postUtsLabel, reviewKind);
 
@@ -182,7 +183,7 @@ export default function CourseHeader({ courseName, reading, onBack, showZenContr
   return (
     <>
       <ReadingProgress />
-      {semesterThree && <SemesterReadingCover reading={reading} courseName={courseName} badge={context.badge} onBack={onBack} />}
+      {semesterThree && <SemesterReadingCover reading={reading} courseName={courseName} courseCode={courseCode} badge={context.badge} onBack={onBack} />}
       {!semesterThree && layered && <LayeredEntry courseName={courseName} reading={reading} onBack={onBack} badge={context.badge} phase={context.phase} />}
       {layered && <BackToTopButton />}
       {!semesterThree && !layered && <header className="reading-header study-reading-cover mb-6 border-b border-gray-200 pb-6 dark:border-gray-800 md:mb-8 md:pb-8">

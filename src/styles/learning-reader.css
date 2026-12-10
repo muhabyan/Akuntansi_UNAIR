@@ -131,6 +131,115 @@
 .semester-reading-summary details :is(p, ul) { max-width: 68ch; margin: 0 0 10px; overflow-wrap: anywhere; }
 .semester-reading-summary ul { padding-inline-start: 21px; list-style: disc; }
 .semester-reading-summary li + li { margin-top: 5px; }
+
+.academic-reading-cover .semester-reading-tools {
+  background: var(--learn-panel);
+}
+
+.academic-reading-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+  gap: clamp(1.15rem, 3.8vw, 3rem);
+  padding: clamp(1.25rem, 4.5vw, 2.7rem);
+  background: var(--learn-paper);
+}
+
+.academic-reading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .75rem;
+  color: var(--learn-muted);
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.academic-reading-meta svg {
+  display: inline-block;
+  vertical-align: -.15em;
+}
+
+.academic-reading-title h1 {
+  color: var(--learn-ink);
+  font: 660 clamp(1.9rem, 4.5vw, 3.8rem)/1.03 var(--study-font, Inter, sans-serif);
+  letter-spacing: -.057em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin-block: .65rem 1rem;
+}
+
+.academic-reading-summary {
+  max-width: 62ch;
+  color: var(--learn-muted);
+  line-height: 1.6;
+}
+
+.academic-reading-objectives {
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  background: var(--learn-panel);
+  border: 1px solid var(--learn-border);
+  border-radius: .85rem;
+  color: var(--learn-ink);
+}
+
+.academic-reading-objectives h2 {
+  margin-bottom: .6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -.023em;
+}
+
+.academic-reading-objectives ul,
+.academic-reading-sources ul {
+  display: grid;
+  gap: .5rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
+.academic-reading-objectives li {
+  font-size: .91rem;
+  line-height: 1.55;
+}
+
+.academic-reading-objectives li::marker {
+  color: var(--learn-accent);
+}
+
+.academic-reading-sources {
+  padding-inline: clamp(1.25rem, 4.5vw, 2.7rem);
+  color: var(--learn-ink);
+}
+
+.academic-reading-cover :is(.academic-reading-orientation, .academic-reading-sources) summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .75rem;
+  font-weight: 650;
+}
+
+.academic-reading-sources[open] {
+  padding-bottom: 1.25rem;
+}
+
+.academic-reading-sources ul {
+  margin-top: .75rem;
+}
+
+.academic-reading-sources a {
+  color: var(--learn-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 760px) {
+  .academic-reading-intro {
+    grid-template-columns: 1fr;
+  }
+}
+
 [data-semester-three] .reading-study-path {
   gap: 5px;
   margin-bottom: 19px;
