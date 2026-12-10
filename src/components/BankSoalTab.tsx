@@ -36,11 +36,13 @@ export default function BankSoalTab({ course }: { course: Course }) {
   if (!mcq && bank.length === 0) {
     return <div className="text-center py-16 text-slate-500 animate-fade-in-up">Bank soal untuk mata kuliah ini belum tersedia.</div>;
   }
-  if (usesSemesterThreePractice(course.code) && mcq && bank.length > 0) {
+  if ((usesSemesterThreePractice(course.code) || course.code === 'MAS122' || course.code === 'MNU101') && mcq && bank.length > 0) {
     return (
       <div className="semester-practice semester-bank space-y-5">
         <div className="practice-toggle" role="group" aria-label="Jenis latihan">
-          <button type="button" aria-pressed={practiceKind === 'cases'} onClick={() => setPracticeKind('cases')}>Esai dan kasus</button>
+          <button type="button" aria-pressed={practiceKind === 'cases'} onClick={() => setPracticeKind('cases')}>
+            {course.code === 'MAS122' ? 'Hitungan dan kasus' : 'Esai dan kasus'}
+          </button>
           <button type="button" aria-pressed={practiceKind === 'choice'} onClick={() => setPracticeKind('choice')}>Pilihan dan isian</button>
         </div>
         <div hidden={practiceKind !== 'cases'}><EssayBank items={bank} compact /></div>

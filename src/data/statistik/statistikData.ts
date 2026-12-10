@@ -120,11 +120,15 @@ const tm5: Reading = {
     { kind: 'h2', text: 'A. Titik vs Interval' },
     { kind: 'ul', items: [
       '**Estimasi titik:** satu nilai (x̄ menaksir μ).',
-      '**Confidence interval (CI):** rentang yang diyakini memuat parameter dengan tingkat keyakinan tertentu (mis. 95%).',
+      '**Interval kepercayaan 95%:** jika kita mengulang pengambilan sampel dan memakai prosedur yang sama, sekitar 95% interval yang terbentuk akan memuat parameter populasi.',
     ] },
     { kind: 'h2', text: 'B. CI untuk Rata-rata' },
-    { kind: 'formula', text: 'CI = x̄ ± Z(σ/√n)', note: 'jika σ populasi diketahui (atau n besar).' },
-    { kind: 'formula', text: 'CI = x̄ ± t(s/√n)', note: 'jika σ tidak diketahui & sampel kecil → pakai distribusi t dengan df = n − 1.' },
+    { kind: 'formula', text: 'CI = x̄ ± Z(σ/√n)', note: 'Gunakan nilai kritis Z ketika simpangan baku populasi σ diketahui dan distribusi mean sampel normal atau mendekati normal.' },
+    { kind: 'formula', text: 'CI = x̄ ± t(s/√n)', note: 'Ketika σ tidak diketahui, gunakan simpangan baku sampel s dan nilai kritis t dengan df = n − 1. Untuk sampel kecil, periksa apakah populasi mendekati normal.' },
+    { kind: 'example', title: 'Interval 95% untuk nilai rata-rata transaksi', blocks: [
+      { kind: 'p', text: 'Dalam sampel acak 100 transaksi, mean Rp50 ribu dan s Rp10 ribu. Galat baku = 10/√100 = 1 ribu rupiah. Untuk df = 99, t kritis ≈ 1,984, sehingga margin galat Rp1.984 dan interval Rp48.016 hingga Rp51.984.' },
+      { kind: 'p', text: 'Taksiran ini berlaku untuk rata-rata populasi transaksi. Untuk memprediksi nilai satu transaksi baru diperlukan metode prediksi tersendiri.' },
+    ] },
     { kind: 'h2', text: 'C. CI untuk Proporsi & Ukuran Sampel' },
     { kind: 'formula', text: 'CI proporsi = p̂ ± Z·√[p̂(1−p̂)/n]' },
     { kind: 'callout', variant: 'tip', title: 'Margin of error (E)', text: 'Setengah lebar interval. CI 95% lebih lebar daripada 90% (lebih yakin = lebih lebar). Memperbesar n mempersempit interval.' },
@@ -222,10 +226,10 @@ const tm10: Reading = {
   objectives: ['Menafsirkan koefisien determinasi R².', 'Menguji signifikansi regresi.', 'Mengenal regresi linear berganda.'],
   blocks: [
     { kind: 'h2', text: 'A. Kualitas Model' },
-    { kind: 'formula', text: 'R² = proporsi variasi Y yang dijelaskan oleh X', note: '0–1; makin dekat 1 makin baik. R² = 0,8 → 80% variasi Y dijelaskan model.' },
+    { kind: 'formula', text: 'R² = proporsi variasi Y yang dijelaskan model', note: 'Untuk model dengan intersep, R² = 0,8 berarti model menjelaskan 80% variasi Y di dalam sampel. Periksa residual dan galat prediksi pada data uji sebelum menilai kualitas model.' },
     { kind: 'ul', items: [
       '**Uji-t/uji-F** menilai apakah hubungan signifikan secara statistik (p-value < α).',
-      '**Analisis residual** mengecek asumsi (linearitas, normalitas, homoskedastisitas).',
+      '**Analisis residual** membantu memeriksa bentuk hubungan, kesamaan varians, dan normalitas galat. Tinjau juga independensi berdasarkan cara data dikumpulkan atau urutannya.',
     ] },
     { kind: 'h2', text: 'B. Regresi Linear Berganda' },
     { kind: 'formula', text: 'Ŷ = a + b₁X₁ + b₂X₂ + … + bₖXₖ', note: 'Beberapa prediktor sekaligus; gunakan Adjusted R² untuk membandingkan model.' },
@@ -249,7 +253,7 @@ const tm11: Reading = {
     { kind: 'ul', items: [
       '**Moving average (rata-rata bergerak):** menghaluskan fluktuasi.',
       '**Exponential smoothing:** memberi bobot lebih pada data terbaru.',
-      '**ARIMA:** model gabungan AutoRegressive + Integrated + Moving Average untuk data yang sudah stasioner.',
+      '**ARIMA:** komponen AR dan MA memodelkan seri yang stasioner setelah pembedaan seperlunya. Jika seri sudah stasioner, gunakan d = 0. Bagian MA memodelkan galat terdahulu.',
     ] },
     { kind: 'callout', variant: 'tip', title: 'Stasioneritas', text: 'Sebelum ARIMA, data sering perlu dibuat **stasioner** (rata-rata & varians stabil) lewat differencing.' },
   ],
@@ -334,9 +338,9 @@ export const MAS122_READINGS: Record<number, Reading> = {
 
 const MAS122_REVIEW_UAS_READING: Reading = {
   tm: 15,
-  title: 'Bocoran Pola Ujian UAS Statistik (MAS122)',
+  title: 'Review UAS Statistik dari arsip 2024',
   ref: 'UAS STATIS 2024.pdf',
-  intro: 'Rekap pola penyelesaian, rumus, serta visualisasi grafik yang diujikan dalam UAS Statistik berdasarkan arsip soal nyata.',
+  intro: 'Latihan dari arsip 2024 untuk membaca pola deret waktu, memilih uji, dan menafsirkan regresi. Cakupan ujian berjalan mengikuti pengumuman dosen.',
   objectives: [
     'Membaca grafik 4 komponen Time Series (Trend, Seasonal, Cyclical, Irregular)',
     'Menavigasi pohon keputusan pemilihan uji statistik (Parametrik vs Non-Parametrik)',

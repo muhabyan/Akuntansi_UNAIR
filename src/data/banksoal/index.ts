@@ -23,7 +23,7 @@ const CATALOG: Record<string, BankSoalCatalogEntry> = {
   PJK201: { code: 'PJK201', count: 80, loader: 'non-pte' },
   MNU101: { code: 'MNU101', count: 11, loader: 'non-pte' },
   AKA103: { code: 'AKA103', count: 10, loader: 'non-pte' },
-  MAS122: { code: 'MAS122', count: 5, loader: 'non-pte' },
+  MAS122: { code: 'MAS122', count: 14, loader: 'non-pte' },
   EKT109: { code: 'EKT109', count: 100, loader: 'pte' },
 };
 

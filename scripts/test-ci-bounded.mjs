@@ -63,6 +63,7 @@ const standardTasks = [
   ['foundation_source_audit', 'scripts/test-foundation-source-audit.mjs'],
   ['audit_pre_uts_preservation', 'scripts/test-audit-pre-uts-preservation.mjs'],
   ['flashcard_source_alignment', 'scripts/test-flashcard-source-alignment.mjs'],
+  ['mas122_practice', 'scripts/test-mas122-practice.mjs'],
   ['manstrat_source_audit', 'scripts/test-manstrat-source-audit.mjs'],
   ['mnk102_uas', 'scripts/test-mnk102-uas.mjs'],
   ['mnk102_practice_render', 'scripts/test-mnk102-practice-render.mjs'],

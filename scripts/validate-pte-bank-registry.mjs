@@ -14,7 +14,7 @@ const expectedCounts = {
   PJK201: 80,
   MNU101: 11,
   AKA103: 10,
-  MAS122: 5,
+  MAS122: 14,
   EKT109: 100,
 };
 

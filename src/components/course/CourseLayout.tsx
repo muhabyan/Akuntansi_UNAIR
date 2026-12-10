@@ -187,10 +187,10 @@ function isWideLearningBlock(block: ContentBlock) {
   ].includes(block.kind);
 }
 
-const editorialReadingCourses = new Set(
-  SEMESTERS.filter(semester => semester.number === 2 || semester.number === 3)
-    .flatMap(semester => semester.groups)
-    .flatMap(group => group.courses.map(course => course.code)),
+const courseSemesters = new Map(
+  SEMESTERS.flatMap(semester =>
+    semester.groups.flatMap(group => group.courses.map(course => [course.code, semester.number] as const)),
+  ),
 );
 
 // ----------------- DETAIL BACAAN TATAP MUKA -----------------
@@ -222,10 +222,11 @@ function ReadingPanel({
   toggle: (key: string) => void;
 }) {
   const reading = useMemo(() => withTableTitles(sourceReading), [sourceReading]);
-  const editorialReading = editorialReadingCourses.has(courseCode);
+  const semester = courseSemesters.get(courseCode);
+  const editorialReading = semester === 2 || semester === 3;
   const decision = semesterThreeCases[courseCode]?.[reading.tm];
   const hasPph21Workshop = courseCode === 'PJK301' && reading.tm === 9;
-  const showMaterialIndex = usesSemesterThreePractice(courseCode) && !reviewKind;
+  const showMaterialIndex = (semester === 2 || usesSemesterThreePractice(courseCode)) && !reviewKind;
   const readingDocumentRef = useRef<HTMLDivElement>(null);
   const key = materialKey(courseCode, reading.tm);
   useEscapeToBack(reading.layout === 'layered', onBack);
