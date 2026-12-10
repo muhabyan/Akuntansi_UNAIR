@@ -5,8 +5,26 @@ function journal(lines: JournalLine[], title = 'Jurnal (dalam juta rupiah)', com
   return { kind: 'journal', title, compactOnMobile, lines: lines.map(line => ({ ...line, isCredit: Boolean(line.credit) })) };
 }
 
-const source = (chapter: number, standard: string) =>
-  `Rujukan • RPP AKM II dan Kieso, Weygandt & Warfield, Intermediate Accounting IFRS 5e, Bab ${chapter}. Standar yang relevan: ${standard}.`;
+const standards: Record<string, string> = {
+  'IAS 8': 'ias-8-basis-of-preparation-of-financial-statements',
+  'IAS 16': 'ias-16-property-plant-and-equipment',
+  'IAS 19': 'ias-19-employee-benefits',
+  'IAS 28': 'ias-28-investments-in-associates-and-joint-ventures',
+  'IAS 32': 'ias-32-financial-instruments-presentation',
+  'IAS 33': 'ias-33-earnings-per-share',
+  'IAS 36': 'ias-36-impairment-of-assets',
+  'IAS 37': 'ias-37-provisions-contingent-liabilities-and-contingent-assets',
+  'IAS 38': 'ias-38-intangible-assets',
+  'IFRS 9': 'ifrs-9-financial-instruments',
+  'IFRS 15': 'ifrs-15-revenue-from-contracts-with-customers',
+};
+
+function source(chapter: number, standard: string) {
+  const linked = standard.replace(/\b(?:IAS|IFRS) \d+\b/g, code => standards[code]
+    ? `[${code}](https://www.ifrs.org/issued-standards/list-of-standards/${standards[code]}/)`
+    : code);
+  return `Rujukan • RPP AKM II dan Kieso, Weygandt & Warfield, Intermediate Accounting IFRS 5e, Bab ${chapter}. Standar terkait dari IFRS Foundation: ${linked}.`;
+}
 
 export const akm2WorkedExamples = {
   1: example('Contoh hitung: pembelian tanah dan gedung sekaligus', 'Total harga Rp900 juta. Nilai wajar tanah Rp400 juta dan gedung Rp600 juta. Gedung dipakai sendiri.', [
@@ -103,7 +121,7 @@ export const akm2WorkedExamples = {
     'Rata-rata tertimbang saham = 100.000 + 40.000 × 6/12 = 120.000. EPS dasar = Rp240 juta ÷ 120.000 = Rp2.000.',
     'Asumsikan opsi dieksekusi: 20.000 × Rp8.000 menghasilkan Rp160 juta. Dengan harga pasar rata-rata Rp10.000, hasil itu diasumsikan membeli 16.000 saham. Penyebut EPS bertambah 20.000 − 16.000 = **4.000 saham**.',
     'EPS dilusian = Rp240 juta ÷ 124.000 ≈ Rp1.935,48. Dalam kasus ini seluruh laba berasal dari operasi berkelanjutan. Opsi menurunkan EPS, sehingga 4.000 saham masuk penyebut. Tidak ada transaksi kas atau penerbitan saham aktual, sehingga perhitungan ini tidak membuat jurnal.',
-  ], `${source(15, 'IAS 33, par. 41–47')} [IFRS Foundation, IAS 33 Earnings per Share](https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/).`, {
+  ], source(15, 'IAS 33, par. 41–47'), {
     kind: 'self-check',
     question: 'Jika harga pasar rata-rata turun menjadi Rp7.000, apakah opsi dengan harga pelaksanaan Rp8.000 menambah penyebut EPS dilusian pada kasus ini?',
     answer: [{ kind: 'p', text: 'Tidak. Harga pelaksanaan melebihi harga pasar rata-rata, sehingga opsi bersifat antidilutif dalam kasus ini. Dengan asumsi tidak ada instrumen dilutif lain, EPS dilusian tetap Rp2.000.' }],
@@ -112,7 +130,7 @@ export const akm2WorkedExamples = {
     'Karena model bisnisnya **hold to collect** dan arus kas kontraktual hanya pokok dan bunga (SPPI), ukur dengan amortised cost. Harga beli = 8 ÷ 1,10 + 108 ÷ 1,10² = Rp96,529 juta.',
     'Kalikan saldo bruto awal periode dengan 10% untuk memperoleh pendapatan bunga. Kupon kas tetap 8% × nominal, yaitu Rp8 juta. Selisih bunga efektif dan kupon menambah aset karena obligasi dibeli pada harga diskonto.',
     'Pisahkan pengukuran kerugian kredit ekspektasian (ECL). Tabel dan jurnal di sini melacak nilai bruto. Data risiko kredit dan pencatatan cadangan dibahas di bagian ECL pada TM yang sama.',
-  ], `${source(16, 'IFRS 9, par. 4.1.2, 5.1.1, 5.4.1 dan 5.5')} [IFRS Foundation, IFRS 9 Financial Instruments](https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/).`, {
+  ], source(16, 'IFRS 9, par. 4.1.2, 5.1.1, 5.4.1 dan 5.5'), {
     kind: 'table',
     title: 'Tabel amortisasi investasi utang (Rp juta)',
     headers: ['Periode', 'Saldo awal bruto', 'Bunga efektif', 'Kupon kas', 'Amortisasi', 'Saldo akhir bruto'],

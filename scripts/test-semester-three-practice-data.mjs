@@ -57,6 +57,9 @@ for (const code of ['PJK301', 'SII306', 'AKK202']) {
     assert.ok(example.blocks[0].text.trim(), context + ' case facts');
     assert.ok(example.blocks.find(block => block.kind === 'ol')?.items.length >= 2, context);
     assert.match(example.blocks.at(-1).text, /Dasar hukum|Rujukan/, context);
+    if (code === 'AKK202') {
+      assert.match(example.blocks.at(-1).text, /https:\/\/www\.ifrs\.org\/issued-standards\//, context + ' link to applicable standard');
+    }
     example.blocks.filter(block => block.kind === 'journal').forEach(assertBalanced);
     assert.ok(quiz.some(question => question.tm === tm), context + ' quiz');
     assert.ok(cards.some(card => card.tm === tm), context + ' flashcards');
