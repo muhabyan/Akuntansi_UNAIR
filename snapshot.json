@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "feb-beasiswa",
+      "status": "fresh",
+      "latestSuccess": "2026-12-10",
+      "items": [
+        {
+          "title": "INFORMASI PROGRAM BEASISWA ESTI",
+          "url": "https://feb.unair.ac.id/pengumuman/informasi-program-beasiswa-esti/",
+          "deadline": null
+        },
+        {
+          "title": "INFORMASI BEASISWA UNGGULAN 2026",
+          "url": "https://feb.unair.ac.id/pengumuman/informasi-beasiswa-unggulan-2026/",
+          "deadline": null
+        },
+        {
+          "title": "PARAGON SCHOLARSHIP PROGRAM 2026",
+          "url": "https://feb.unair.ac.id/pengumuman/paragon-scholarship-program-2026/",
+          "deadline": null
+        },
+        {
+          "title": "BEASISWA PERTAMINA SOBAT BUMI 2026",
+          "url": "https://feb.unair.ac.id/pengumuman/beasiswa-pertamina-sobat-bumi-2026/",
+          "deadline": null
+        },
+        {
+          "title": "BEASISWA MERATUS",
+          "url": "https://feb.unair.ac.id/pengumuman/beasiswa-meratus-2/",
+          "deadline": null
+        }
+      ]
+    },
+    {
+      "id": "hima-akuntansi",
+      "status": "fresh",
+      "latestSuccess": "2026-12-10",
+      "items": [
+        {
+          "title": "Airlangga Accounting Competition(AAC) 2026 dan Teenage Accounting Competition (TAC)",
+          "url": "https://feb.unair.ac.id/agenda-ormawa/agenda-hima-s1-akuntansi/airlangga-accounting-competitionaac-2026-dan-teenage-accounting-competition-tac/",
+          "deadline": null
+        },
+        {
+          "title": "Accounting Internal Competition (AIC) 2026",
+          "url": "https://feb.unair.ac.id/agenda-ormawa/agenda-hima-s1-akuntansi/accounting-internal-competition-aic-2026/",
+          "deadline": null
+        }
+      ]
+    }
+  ]
+}
