@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { AlertTriangle, BookOpen, ChevronDown, ChevronUp, Eye, FileText, GitBranch, Gavel, Lightbulb, Scale, Sigma, Sparkles, Square, Table2, Calculator, PencilLine, LineChart } from 'lucide-react';
 import ReportTable from './ReportTable';
 import TableHeading from './TableHeading';
@@ -581,6 +581,8 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
       const journalTitle = block.title ?? (block.caption && block.caption.length <= 160 && !block.caption.includes('\n') ? block.caption : undefined);
       const journalNote = block.caption && block.caption !== journalTitle ? block.caption : undefined;
       const journalLabel = (journalTitle ?? 'Jurnal akuntansi').replace(/[*_`]/g, '');
+      const hasDates = block.lines.some(line => line.date !== undefined);
+      const dateColumnClass = block.compactOnMobile ? 'hidden sm:table-cell' : '';
       return (
         <div className={`course-journal-card mb-7 overflow-hidden rounded-2xl border border-emerald-500/30 dark:border-emerald-500/25${block.compactOnMobile ? ' reading-compact-journal' : ''}`}>
           <div className="flex items-center justify-between gap-3 border-b border-emerald-500/20 dark:border-emerald-500/15 bg-emerald-500/10 px-4 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-emerald-800 dark:text-emerald-300">
@@ -600,7 +602,7 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
               <caption className="sr-only">{journalLabel}</caption>
               <thead>
                 <tr className="bg-slate-50 dark:bg-navy-800/70 text-[11px] uppercase tracking-wider text-slate-700 dark:text-slate-400">
-                  {block.lines.some((line) => line.date !== undefined) && <th className="px-4 py-3 text-left">Tanggal</th>}
+                  {hasDates && <th className={`px-4 py-3 text-left ${dateColumnClass}`}>Tanggal</th>}
                   <th className="px-4 py-3 text-left">Akun</th>
                   <th className="w-36 px-4 py-3 text-right">Debit</th>
                   <th className="w-36 px-4 py-3 text-right">Kredit</th>
@@ -608,14 +610,19 @@ export default function CourseBlockCard({ block, isSimulation = false, enableLeg
               </thead>
               <tbody>
                 {block.lines.map((l, i) => (
-                  <tr key={i} className="border-t border-navy-500/15 dark:border-navy-500/35">
-                    {block.lines.some((line) => line.date !== undefined) && <td className="px-4 py-2.5 text-slate-800 dark:text-slate-300">{l.date ?? ''}</td>}
-                    <td className={`px-4 py-2.5 text-slate-800 dark:text-slate-300 ${l.isCredit ? 'pl-10 font-medium text-slate-600 dark:text-slate-400' : 'font-semibold text-slate-900 dark:text-slate-100'}`}>
-                      {l.account}
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700 dark:text-emerald-300">{l.debit ?? ''}</td>
-                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-gold-700 dark:text-gold">{l.credit ?? ''}</td>
-                  </tr>
+                  <Fragment key={i}>
+                    {block.compactOnMobile && l.date && <tr className="reading-journal-period sm:hidden">
+                      <td colSpan={3}><strong>{l.date}</strong></td>
+                    </tr>}
+                    <tr className="border-t border-navy-500/15 dark:border-navy-500/35">
+                      {hasDates && <td className={`px-4 py-2.5 text-slate-800 dark:text-slate-300 ${dateColumnClass}`}>{l.date ?? ''}</td>}
+                      <td className={`px-4 py-2.5 text-slate-800 dark:text-slate-300 ${l.isCredit ? 'pl-10 font-medium text-slate-600 dark:text-slate-400' : 'font-semibold text-slate-900 dark:text-slate-100'}`}>
+                        {l.account}
+                      </td>
+                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700 dark:text-emerald-300">{l.debit ?? ''}</td>
+                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-gold-700 dark:text-gold">{l.credit ?? ''}</td>
+                    </tr>
+                  </Fragment>
                 ))}
               </tbody>
             </table>

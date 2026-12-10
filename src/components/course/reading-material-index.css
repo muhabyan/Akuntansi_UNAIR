@@ -77,12 +77,15 @@
     overflow-wrap: anywhere;
   }
 
-  .learning-reader .reading-compact-journal :is(th, td):first-child {
-    width: 23%;
+  .learning-reader .reading-compact-journal :is(th, td):nth-last-child(-n + 2):not([colspan]) {
+    width: 24%;
+    font-size: .75rem;
+    white-space: nowrap;
   }
 
-  .learning-reader .reading-compact-journal :is(th, td):nth-last-child(-n + 2) {
-    width: 20%;
-    font-size: .72rem;
+  .learning-reader .reading-journal-period td {
+    border-top: 1px solid var(--learn-border);
+    padding-block: .5rem;
+    background: var(--learn-paper);
   }
 }
