@@ -240,7 +240,10 @@ export default function OpportunitiesView() {
       <header className="opportunity-shell directory-header">
         <h1>Peluang mahasiswa</h1>
         <p>Lomba dan beasiswa dengan tenggat, syarat peserta, dan tautan penyelenggara.</p>
-        <a className="directory-campus-jump" href="#pantauan-kampus">Ke pengumuman resmi</a>
+        <nav className="directory-quick-links" aria-label="Lompat ke bagian Peluang">
+          <a href="#tenggat-peluang">Tenggat terdekat</a>
+          <a href="#pantauan-kampus">Pengumuman resmi</a>
+        </nav>
       </header>
       <div className="opportunity-shell directory-columns">
         <section className="directory-listing" aria-label="Daftar peluang mahasiswa">
@@ -251,7 +254,7 @@ export default function OpportunitiesView() {
             <label className="opportunity-search">
               <span>Cari peluang</span>
               <span><Search size={20} aria-hidden="true" />
-                <input ref={searchField} type="search" enterKeyHint="search" value={query} placeholder="Nama, topik, atau kampus" onChange={event => { setQuery(event.target.value); setVisibleCount(INITIAL_RESULTS); }} />
+                <input ref={searchField} type="search" enterKeyHint="search" value={query} placeholder="Nama atau topik" onChange={event => { setQuery(event.target.value); setVisibleCount(INITIAL_RESULTS); }} />
               </span>
             </label>
             <label className="opportunity-filter-select">
@@ -295,7 +298,7 @@ export default function OpportunitiesView() {
           </div>
         </section>
         <div className="directory-sidebar">
-          <section className="directory-deadlines" aria-labelledby="directory-deadlines-title">
+          <section id="tenggat-peluang" className="directory-deadlines" aria-labelledby="directory-deadlines-title">
             <h2 id="directory-deadlines-title">{open.length ? 'Tenggat terdekat' : 'Jadwal pembukaan'}</h2>
             {deadlines.length ? <ul>{deadlines.map(item => <li key={item.id}>
               <button type="button" aria-haspopup="dialog" onClick={event => openDetail(item, event.currentTarget, event.detail > 0)}>

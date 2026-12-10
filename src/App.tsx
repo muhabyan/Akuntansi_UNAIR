@@ -85,7 +85,7 @@ function resolveCourseFromPath(pathname: string): CourseRouteResolution {
 function getRouteState(pathname: string): { course: Course | null; notFound: boolean; isLogin?: boolean; isGuide?: boolean; isOpportunities?: boolean; semesterId?: string } {
   if (/^\/login\/?$/.test(pathname)) return { course: null, notFound: false, isLogin: true };
   if (/^\/peluang\/?$/.test(pathname)) return { course: null, notFound: false, isOpportunities: true };
-  if (pathname === '/guide') return { course: null, notFound: false, isGuide: true };
+  if (pathname === '/guide' || pathname === '/panduan') return { course: null, notFound: false, isGuide: true };
   if (pathname === '/' || pathname === '') return { course: null, notFound: false };
   if (pathname.startsWith('/semester/')) {
     const id = pathname.split('/')[2];
