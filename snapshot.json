@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedOn": "2026-12-10",
+  "checkedOn": "2026-12-11",
   "sources": [
     {
       "id": "feb-beasiswa",
       "status": "fresh",
-      "latestSuccess": "2026-12-10",
+      "latestSuccess": "2026-12-11",
       "items": [
         {
           "title": "INFORMASI PROGRAM BEASISWA ESTI",
@@ -23,7 +23,7 @@
           "title": "PARAGON SCHOLARSHIP PROGRAM 2026",
           "url": "https://feb.unair.ac.id/pengumuman/paragon-scholarship-program-2026/",
           "deadline": null,
-          "publishedOn": null
+          "publishedOn": "2026-08-18"
         },
         {
           "title": "BEASISWA PERTAMINA SOBAT BUMI 2026",
@@ -42,7 +42,7 @@
     {
       "id": "hima-akuntansi",
       "status": "fresh",
-      "latestSuccess": "2026-12-10",
+      "latestSuccess": "2026-12-11",
       "items": [
         {
           "title": "Airlangga Accounting Competition(AAC) 2026 dan Teenage Accounting Competition (TAC)",
