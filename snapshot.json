@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-12",
+  "sources": {
+    "djp": {
+      "status": "fresh",
+      "asOf": "2026-12-12",
+      "items": [
+        {
+          "number": "KMK 57/MK/EF.2/2026",
+          "title": "TARIF BUNGA SEBAGAI DASAR PENGHITUNGAN SANKSI ADMINISTRATIF BERUPA BUNGA DAN PEMBERIAN IMBALAN BUNGA PERIODE 1 DESEMBER SAMPAI DENGAN 31 DESEMBER 2026 Keputusan Menteri Keuangan",
+          "date": "2026-11-27",
+          "url": "https://www.pajak.go.id/id/peraturan/o0lEWpO1DZ-57-mk-ef-2-2026"
+        },
+        {
+          "number": "KMK 56/MK/EF.2/2026",
+          "title": "NILAI KURS SEBAGAI DASAR PELUNASAN PAJAK PERTAMBAHAN NILAI, PAJAK PENJUALAN ATAS BARANG MEWAH, PAJAK PENGHASILAN, BEA MASUK, DAN BEA KELUAR PERIODE 25 NOVEMBER 2026 SAMPAI DENGAN 1 DESEMBER 2026 Keputusan Menteri Keuangan",
+          "date": "2026-11-24",
+          "url": "https://www.pajak.go.id/id/peraturan/nolNNpol5y-56-mk-ef-2-2026"
+        },
+        {
+          "number": "KMK 55/MK/EF.2/2026",
+          "title": "NILAI KURS SEBAGAI DASAR PELUNASAN PAJAK PERTAMBAHAN NILAI, PAJAK PENJUALAN ATAS BARANG MEWAH, PAJAK PENGHASILAN, BEA MASUK, DAN BEA KELUAR PERIODE 18 NOVEMBER 2026 SAMPAI DENGAN 24 NOVEMBER 2026 Keputusan Menteri Keuangan",
+          "date": "2026-11-17",
+          "url": "https://www.pajak.go.id/id/peraturan/Yo3baP2lDB-55-mk-ef-2-2026"
+        },
+        {
+          "number": "KMK 53/MK/EF.2/2026",
+          "title": "NILAI KURS SEBAGAI DASAR PELUNASAN BEA MASUK, PAJAK PERTAMBAHAN NILAI BARANG DAN JASA DAN PAJAK PENJUALAN ATAS BARANG MEWAH, BEA KELUAR, DAN PAJAK PENGHASILAN YANG BERLAKU UNTUK TANGGAL 4 NOVEMBER 2026 SAMPAI DENGAN 10 NOVEMBER 2026 Keputusan Menteri Keuangan",
+          "date": "2026-11-02",
+          "url": "https://www.pajak.go.id/id/peraturan/DndMmO4dO5-53-mk-ef-2-2026"
+        },
+        {
+          "number": "KMK 52/MK/EF.2/2026",
+          "title": "TARIF BUNGA SEBAGAI DASAR PENGHITUNGAN SANKSI ADMINISTRATIF BERUPA BUNGA DAN PEMBERIAN IMBALAN BUNGA PERIODE 1 NOVEMBER 2026 SAMPAI DENGAN 30 NOVEMBER 2026 Keputusan Menteri Keuangan",
+          "date": "2026-11-01",
+          "url": "https://www.pajak.go.id/id/peraturan/A03RLrBdO9-52-mk-ef-2-2026"
+        }
+      ]
+    },
+    "PJK201": {
+      "status": "fresh",
+      "asOf": "2026-12-12",
+      "items": [
+        {
+          "number": "PMK 1/2026",
+          "title": "PMK 81/2024 diubah oleh PMK 1/2026",
+          "date": "2026-01-22",
+          "url": "https://jdih.kemenkeu.go.id/dok/pmk-1-tahun-2026"
+        }
+      ]
+    },
+    "PJK301": {
+      "status": "fresh",
+      "asOf": "2026-12-12",
+      "items": [
+        {
+          "number": "PP 20/2026",
+          "title": "PP 55/2022 diubah oleh PP 20/2026",
+          "date": "2026-04-22",
+          "url": "https://jdih.kemenkeu.go.id/dok/pp-20-tahun-2026"
+        }
+      ]
+    }
+  }
+}
