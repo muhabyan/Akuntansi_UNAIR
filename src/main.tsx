@@ -14,28 +14,13 @@ try {
   /* storage blocked (private mode or policy): nothing to migrate */
 }
 
-const showStudio = import.meta.env.DEV
-  && window.location.pathname === '/'
-  && new URLSearchParams(window.location.search).get('arah') === 'studio';
-
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
-if (showStudio) {
-  const StudioHome = React.lazy(() => import('./components/studio/StudioHome'));
-  root.render(
-    <React.StrictMode>
-      <React.Suspense fallback={<p role="status">Membuka ruang belajar…</p>}>
-        <StudioHome />
-      </React.Suspense>
-    </React.StrictMode>,
-  );
-} else {
-  root.render(
-    <React.StrictMode>
-      <AuthProvider>
-        <App />
-        <Analytics />
-      </AuthProvider>
-    </React.StrictMode>,
-  );
-}
+root.render(
+  <React.StrictMode>
+    <AuthProvider>
+      <App />
+      <Analytics />
+    </AuthProvider>
+  </React.StrictMode>,
+);
