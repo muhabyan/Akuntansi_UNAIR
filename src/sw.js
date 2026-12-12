@@ -2,11 +2,23 @@
 import { PrecacheController, PrecacheRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 
+// Old installs on Vercel must be able to update /sw.js on their own origin.
+// Retire that worker without deleting progress or reopening an active lesson.
+const oldHost = self.location.hostname.endsWith('.vercel.app');
+async function retireOldHost() {
+  const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  await self.registration.unregister();
+  await Promise.allSettled(windows.map(client => {
+    const url = new URL(client.url);
+    if (url.pathname === '/' || url.pathname === '/index.html') return client.navigate(client.url);
+  }));
+}
+
 const files = new PrecacheController();
 files.addToCacheList(self.__WB_MANIFEST);
 
 self.addEventListener('install', event => {
-  files.install(event);
+  if (!oldHost) files.install(event);
   event.waitUntil(self.skipWaiting());
 });
 
@@ -39,6 +51,10 @@ async function retireOldFiles() {
 }
 
 self.addEventListener('activate', event => {
+  if (oldHost) {
+    event.waitUntil(retireOldHost());
+    return;
+  }
   event.waitUntil(self.clients.claim());
   event.waitUntil(retireOldFiles());
 });
@@ -46,6 +62,10 @@ self.addEventListener('activate', event => {
 // A real navigation should see the current deployment even before this
 // browser checks for a new worker. Never store private or API responses.
 registerRoute(new NavigationRoute(async ({ request }) => {
+  if (oldHost) {
+    const url = new URL(request.url);
+    return Response.redirect('https://www.akuntansihub.my.id' + url.pathname + url.search, 308);
+  }
   let response;
   try {
     response = await fetch(request, { cache: 'no-cache' });
