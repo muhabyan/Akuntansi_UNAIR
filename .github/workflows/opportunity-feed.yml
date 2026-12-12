@@ -9,12 +9,14 @@ on:
     paths:
       - '.github/workflows/opportunity-feed.yml'
       - 'lib/opportunity-feed.mjs'
+      - 'src/data/opportunitiesDaily.json'
       - 'scripts/update-opportunity-feed.mjs'
       - 'scripts/test-opportunity-feed.mjs'
   pull_request:
     paths:
       - '.github/workflows/opportunity-feed.yml'
       - 'lib/opportunity-feed.mjs'
+      - 'src/data/opportunitiesDaily.json'
       - 'scripts/update-opportunity-feed.mjs'
       - 'scripts/test-opportunity-feed.mjs'
 

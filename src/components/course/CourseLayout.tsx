@@ -749,7 +749,17 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
   const [isSortedAsc, setIsSortedAsc] = useState(true);
   const [selectedMeetingTm, setSelectedMeetingTm] = useState<number | null>(initialTm);
   const [selectedReviewKey, setSelectedReviewKey] = useState<ReviewReadingKey | null>(null);
-  const [courseContent, setCourseContent] = useState<LoadedCourseContent | null>(null);
+  const [sourceContent, setCourseContent] = useState<LoadedCourseContent | null>(null);
+  // A review can be replaced independently of the regular readings.
+  const uts = sourceContent?.reviews.uts;
+  const uas = sourceContent?.reviews.uas;
+  const courseContent = useMemo(() => {
+    if (!sourceContent) return null;
+    const reviews = { ...sourceContent.reviews };
+    if (uts) reviews.uts = uts;
+    if (uas) reviews.uas = uas;
+    return studentCopy(course.code, { ...sourceContent, reviews });
+  }, [course.code, sourceContent, uts, uas]);
   const [isLoadingContent, setIsLoadingContent] = useState(true);
   const [contentError, setContentError] = useState<string | null>(null);
 
@@ -780,7 +790,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     loadCourseContent(course.code)
       .then((loaded) => {
         if (!isActive) return;
-        setCourseContent(studentCopy(course.code, loaded));
+        setCourseContent(loaded);
         setIsLoadingContent(false);
       })
       .catch(() => {

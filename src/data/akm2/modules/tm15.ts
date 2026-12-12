@@ -184,11 +184,11 @@ export const TM15_READING: Reading = {
       "caption": "Kieso IFRS 5e, halaman PDF 1388.",
       "lines": [
         {
-          "account": "Equity Investment - Hawthorne",
+          "account": "Equity Investment (Hawthorne)",
           "debit": "€3.250"
         },
         {
-          "account": "Unrealized Holding Gain - OCI",
+          "account": "Unrealized Holding Gain or Loss - Equity",
           "credit": "€3.250",
           "isCredit": true
         }
@@ -230,11 +230,11 @@ export const TM15_READING: Reading = {
           "caption": "Kieso IFRS 5e, halaman PDF 1389.",
           "lines": [
             {
-              "account": "Unrealized Holding Loss - OCI",
+              "account": "Unrealized Holding Gain or Loss - Equity",
               "debit": "€1.500"
             },
             {
-              "account": "Equity Investment - Hawthorne",
+              "account": "Equity Investment (Hawthorne)",
               "credit": "€1.500",
               "isCredit": true
             }
@@ -250,7 +250,7 @@ export const TM15_READING: Reading = {
               "debit": "€22.500"
             },
             {
-              "account": "Equity Investment - Hawthorne",
+              "account": "Equity Investment (Hawthorne)",
               "credit": "€22.500",
               "isCredit": true
             }
@@ -309,7 +309,7 @@ export const TM15_READING: Reading = {
           "caption": "Kieso IFRS 5e, halaman PDF 1452, E16.20.",
           "lines": [
             {
-              "account": "Equity Investment - Pirates",
+              "account": "Equity Investment (Pirates)",
               "debit": "£200.000"
             },
             {
@@ -322,10 +322,10 @@ export const TM15_READING: Reading = {
         {
           "kind": "journal",
           "title": "Interpretasi: bagian laba Pirates",
-          "caption": "Kieso IFRS 5e, halaman PDF 1452, E16.20 dan metode halaman PDF 1391.",
+          "caption": "Kieso IFRS 5e, halaman PDF 1452, E16.20. Metode ekuitas dibahas pada halaman PDF 1391-1392.",
           "lines": [
             {
-              "account": "Equity Investment - Pirates",
+              "account": "Equity Investment (Pirates)",
               "debit": "£20.000"
             },
             {
@@ -338,14 +338,14 @@ export const TM15_READING: Reading = {
         {
           "kind": "journal",
           "title": "Interpretasi: penerimaan dividen",
-          "caption": "Kieso IFRS 5e, halaman PDF 1452, E16.20 dan metode halaman PDF 1391.",
+          "caption": "Kieso IFRS 5e, halaman PDF 1452, E16.20. Metode ekuitas dibahas pada halaman PDF 1391-1392.",
           "lines": [
             {
               "account": "Cash",
               "debit": "£5.000"
             },
             {
-              "account": "Equity Investment - Pirates",
+              "account": "Equity Investment (Pirates)",
               "credit": "£5.000",
               "isCredit": true
             }
