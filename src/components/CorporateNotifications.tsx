@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, Calendar, MessageSquare, Info, Check, Trash2, X } from 'lucide-react';
+import { Bell, Calendar, MessageSquare, Info, Check, Trash2, X, History } from 'lucide-react';
 import { useNotification, type AppNotification } from '../contexts/NotificationContext';
 import '../styles/notification-bell.css';
 
@@ -58,8 +58,14 @@ export default function CorporateNotifications({ open, onOpenChange }: Props) {
 
   function activateNotification(notification: AppNotification) {
     if (!notification.isRead) markAsRead(notification.id);
+    if (notification.link === '#patch-notes') return openHistory();
     closePanel();
     if (notification.link) window.location.assign(notification.link);
+  }
+
+  function openHistory() {
+    closePanel();
+    window.dispatchEvent(new Event('akuntansihub:release-notes'));
   }
 
   return (
@@ -111,6 +117,9 @@ export default function CorporateNotifications({ open, onOpenChange }: Props) {
             )}
           </div>
           <div className="notification-reminders px-4 pb-3 text-xs text-muted">
+            <button type="button" className="flex w-full min-h-11 items-center gap-2 font-semibold text-ink" onClick={openHistory}>
+              <History size={15} aria-hidden="true" /> Riwayat pembaruan
+            </button>
             {permission === 'default' && <button type="button" className="min-h-11 font-semibold text-accent" onClick={enableReminders}>Aktifkan pengingat perangkat</button>}
             {permission === 'denied' && <p>Notifikasi perangkat diblokir. Pengingat tetap muncul di kotak masuk ini.</p>}
             {permission === 'granted' && <p>Pengingat perangkat aktif selama aplikasi terbuka.</p>}

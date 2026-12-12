@@ -5,9 +5,10 @@ const FlashcardTab = lazy(() => import('../FlashcardTab'));
 
 interface FlashcardGridProps {
   course: Course;
+  initialPhase?: 'uts' | 'uas';
 }
 
-export default function FlashcardGrid({ course }: FlashcardGridProps) {
+export default function FlashcardGrid({ course, initialPhase }: FlashcardGridProps) {
   return (
     <div className="animate-fade-in-up">
       <Suspense
@@ -18,7 +19,7 @@ export default function FlashcardGrid({ course }: FlashcardGridProps) {
           </div>
         }
       >
-        <FlashcardTab course={course} />
+        <FlashcardTab course={course} initialPhase={initialPhase} />
       </Suspense>
     </div>
   );

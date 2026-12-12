@@ -1,0 +1,104 @@
+/* The index keeps the same layout as the study workspace. */
+.course-index {
+  --folio-mark: #aa4920;
+  --folio-display: Georgia, Cambria, "Times New Roman", serif;
+  color: var(--study-ink);
+}
+.dark .course-index { --folio-mark: #eda479; }
+.course-index .course-cover {
+  border-radius: 15px;
+  background: #183e33;
+  color: #fff9ec;
+}
+.dark .course-index .course-cover { background: #203d34; color: #ece6d9; }
+.course-cover .folio-print {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  width: 36%;
+  height: 104%;
+  pointer-events: none;
+  color: #ffac71;
+  opacity: .68;
+  z-index: -1;
+}
+.course-cover .course-cover-main { isolation: isolate; }
+.course-cover .course-cover-title h1 {
+  font: 500 clamp(2.1rem, 4.8vw, 4.15rem)/1.05 var(--folio-display);
+  letter-spacing: -.037em;
+  max-width: min(22ch, 70%);
+  text-wrap: balance;
+}
+.course-cover .course-cover-title > p {
+  font-size: .75rem;
+  letter-spacing: .105em;
+  font-weight: 650;
+  text-transform: uppercase;
+  color: #f4c29c;
+}
+.course-cover .course-cover-toggle { background: #163a31e8; border: 1px solid #b4cabc55; }
+.course-cover .course-cover-toggle:is(:hover,:focus-visible) { background: #35564a; }
+.course-cover .course-cover-info { max-width: 62%; }
+.course-cover .course-cover-progress { min-width: 0; max-width: 100%; }
+.course-cover .course-cover-progress progress::-webkit-progress-value { background: #f3a46d; }
+.course-cover .course-cover-progress progress::-moz-progress-bar { background: #f3a46d; }
+.course-index .course-index-search { border: 1px solid var(--study-line); border-radius: 0 0 15px 15px; }
+.course-index :is(.course-section-links, .course-meetings, .course-resume, .practice-panel) { border-radius: 13px; }
+.course-index .course-resume { margin-bottom: 14px; padding-block: clamp(15px, 2vw, 24px); }
+.course-index .course-resume h2,
+.course-index .course-section-heading h2,
+.course-index .practice-panel-heading h3 {
+  font-family: var(--folio-display);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  color: var(--study-ink);
+  overflow-wrap: anywhere;
+}
+.course-index .course-resume h2 { font-size: clamp(1.4rem, 2.35vw, 1.9rem); }
+.course-index .course-section-heading { scroll-margin-top: calc(var(--site-header-h, 64px) + 22px); }
+.course-index .course-section-heading h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.course-index .course-resume > div > p:first-child,
+.course-index .course-meetings article[aria-current] button > div > span:first-child { color: var(--folio-mark); }
+.course-index .course-meetings > article { padding-block: 1rem; }
+.course-index .course-meetings > article h3 { overflow-wrap: anywhere; }
+.course-index .course-meetings > article[aria-current] { box-shadow: inset 3px 0 var(--folio-mark); }
+.course-index .course-meetings button > .line-clamp-1 { color: var(--study-muted); }
+.course-index .course-section-links button { border-radius: 8px; }
+.folio-phase { margin-left: auto; font-size: .73rem; font-weight: 650; }
+.folio-finals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .5rem;
+  align-items: center;
+  padding: .35rem 0 .7rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--study-line);
+  font-size: .88rem;
+}
+.folio-finals > span { font-weight: 650; color: var(--folio-mark); margin-right: .35rem; }
+.folio-finals > button {
+  min-height: 44px;
+  padding: .4rem .75rem;
+  background: var(--study-page);
+  border: 1px solid var(--study-line);
+  color: var(--study-accent);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.folio-finals > button:is(:hover,:focus-visible) { color: var(--study-cover-ink); background: var(--study-action); }
+.course-index .semester-practice :is(select,input,textarea) { max-width: 100%; min-width: 0; }
+.course-index .semester-practice .practice-field { min-width: 0; }
+.course-index .semester-practice .practice-field select { text-overflow: ellipsis; }
+@media (max-width: 690px) {
+  .course-cover .course-cover-title { display: contents; }
+  .course-cover .course-cover-title > p { align-self: center; letter-spacing: .055em; line-height: 1.65; }
+  .course-cover .course-cover-title h1 { grid-column: 1 / -1; grid-row: 2; max-width: 100%; margin-top: 0; }
+  .course-cover .course-cover-toggle { grid-column: 2; grid-row: 1; }
+  .course-cover .course-cover-info { max-width: 100%; }
+  .course-cover .folio-print { right: -13%; width: 68%; opacity: .15; }
+  .course-index .course-meetings > article { padding-inline: 7px; column-gap: 7px; }
+  .course-index .course-meetings button > .line-clamp-1 { -webkit-line-clamp: 2; }
+  .folio-finals > span { flex-basis: 100%; }
+  .folio-finals > button { font-size: .83rem; padding-inline: .6rem; flex: 1 1 auto; }
+}

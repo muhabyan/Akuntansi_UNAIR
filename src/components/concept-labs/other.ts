@@ -1,0 +1,123 @@
+import type { Decision, Model } from './lessons'
+import { fmt } from './format'
+
+export const other: Record<string, Model | Decision> = {
+  'AKK106/3': {
+    title: 'Dari sewa dibayar di muka ke beban',
+    prompt: 'Pada 1 Januari, studio membayar sewa 12 bulan di muka dan mencatat seluruhnya sebagai aset. Manfaat sewa merata. Belum ada jurnal penyesuaian. Tentukan jumlah yang harus dipindahkan ke beban saat tutup buku.',
+    x: ['Waktu terpakai', 'bulan', 0, 12, 1, 3], y: ['Sewa setahun', 'juta', 12, 120, 12, 36],
+    result: 'Beban sewa kumulatif', unit: 'juta rupiah',
+    calc: (m, rent) => rent*m/12,
+    explain: (m, a, r) => `Sewa per bulan Rp${a/12} juta × ${m} bulan = Rp${r} juta. ` +
+      (r ? `Debit beban sewa dan kredit sewa dibayar di muka masing-masing Rp${r} juta. Sisa aset Rp${a-r} juta. Kas sudah keluar pada Januari.` : 'Belum ada manfaat yang terpakai. Seluruh pembayaran masih berupa aset.'),
+    tryNext: 'Jika sudah dibuat penyesuaian hingga bulan ketiga, berapa tambahan beban untuk menutup bulan keempat?',
+  },
+  'AKK201/7': {
+    title: 'Nilai hari ini dari satu penerimaan',
+    prompt: 'Toko menerima janji pembayaran tunggal Rp100 juta pada akhir masa kontrak. Bunga efektif tahunan tetap dan tidak ada angsuran. Bandingkan nilai kini dengan nominal saat jatuh tempo.',
+    x: ['Jangka waktu', 'tahun', 1, 10, 1, 3], y: ['Tingkat diskonto', '%', 0, 20, 1, 10],
+    result: 'Nilai kini', unit: 'juta rupiah',
+    calc: (t, i) => 100 / (1+i/100)**t,
+    explain: (t, i, v) => `Nilai kini = 100 ÷ (1 + ${fmt(i/100)})^${t} = Rp${fmt(v)} juta. Selisih Rp${fmt(100-v)} juta mencerminkan nilai waktu uang. Kalikan kembali nilai kini dengan faktor bunga majemuk untuk memeriksa hasil.`,
+    tryNext: 'Tetapkan diskonto nol lalu perpanjang kontrak. Mengapa garisnya mendatar?',
+  },
+  'AKM201/2': {
+    title: 'Mengapa biaya per unit turun?',
+    prompt: 'Dalam rentang 100–1.000 unit per bulan, sewa pabrik Rp6 juta tetap. Biaya bahan per unit juga tetap pada setiap skenario. Tidak ada biaya lain.',
+    x: ['Produksi', 'unit', 100, 1000, 25, 500], y: ['Bahan per unit', 'ribu', 5, 40, 1, 18],
+    result: 'Biaya rata-rata', unit: 'ribu rupiah per unit',
+    calc: (q, v) => 6000/q+v,
+    explain: (q, v, r) => `Sewa per unit = 6.000 ÷ ${fmt(q)} = ${fmt(6000/q)} ribu. Ditambah bahan ${v} ribu, biaya per unit Rp${fmt(r)} ribu. Total biaya justru mencapai Rp${fmt(6+q*v/1000)} juta karena bahan mengikuti volume.`,
+    tryNext: 'Gandakan volume dari 500 ke 1.000 unit. Komponen biaya per unit mana yang menjadi separuh?',
+  },
+  'PJK201/4': {
+    title: 'Dua bukti untuk dua pekerjaan',
+    prompt: 'Tim administrasi menemukan bukti penerimaan pembayaran sebesar Rp8 juta, salinan draf SPT, dan tangkapan layar halaman masuk aplikasi. Tugasmu memeriksa apakah arsip cukup untuk menunjukkan pembayaran dan pelaporan periode yang sama.',
+    start: 'Periksa berkas',
+    options: [
+      ['Tandai keduanya selesai berdasarkan nominal setoran', 'Status pelaporan belum terjawab.', 'Nominal bisa cocok dengan draf. Telusuri bukti penerimaan SPT dan identitas periode secara terpisah.'],
+      ['Tandai keduanya belum dilakukan dan ulangi pembayaran', 'Ada risiko setoran ganda.', 'Kekurangan bukti pelaporan tidak membatalkan bukti pembayaran. Periksa dulu kecocokan identitas, jenis pajak dan masa pada setoran.'],
+      ['Cocokkan rincian setoran dan cari bukti penerimaan SPT untuk masa yang sama', 'Status masing-masing bisa dibuktikan.', 'Hubungkan kedua bukti dengan periode dan identitas yang tepat. Bila arsip masih kurang, catat status belum terverifikasi dan periksa riwayat pengiriman.'],
+    ],
+    tryNext: 'Jika bukti penerimaan SPT yang ditemukan berasal dari masa sebelumnya, apa yang boleh kamu nyatakan tentang arsip periode ini?',
+  },
+  'AKA103/1': {
+    title: 'Grafik yang hanya memuat kabar baik',
+    prompt: 'Penjualan naik dari Rp100 juta menjadi Rp110 juta. Retur naik dari Rp2 juta menjadi Rp15 juta. Atasan meminta kamu menampilkan pertumbuhan penjualan bruto saja dalam ringkasan untuk investor.',
+    start: 'Pilih cara menyajikan',
+    options: [
+      ['Tampilkan pertumbuhan bruto 10% saja', 'Angka benar, arah bersih tersembunyi.', 'Penjualan bersih justru turun dari Rp98 juta menjadi Rp95 juta. Pembaca berisiko keliru menilai kinerja.'],
+      ['Tampilkan bruto, retur, dan penjualan bersih berdampingan', 'Pembaca dapat memeriksa perubahan Rp3 juta.', 'Penyajian lengkap membantu pembaca menilai alasan perubahan. Jelaskan pula apakah kebijakan retur dan periode yang dibandingkan konsisten.'],
+      ['Ganti judul menjadi “mutu produk memburuk”', 'Kamu melampaui bukti.', 'Retur bisa naik karena perubahan kebijakan pengembalian, pengiriman, atau mutu. Telusuri alasannya sebelum menyimpulkan penyebab.'],
+    ],
+    tryNext: 'Tuliskan judul yang akurat dalam satu kalimat jika ruang laporan sangat terbatas.',
+  },
+  'MNU101/2': {
+    title: 'Janji kemasan ramah lingkungan',
+    prompt: 'Dari 10.000 kemasan toko, 6.000 menggunakan 50% bahan daur ulang. Kemasan lain tidak memakainya. Semua kemasan berbobot sama. Tim pemasaran mengusulkan klaim “60% bahan kami hasil daur ulang”.',
+    start: 'Pilih isi label',
+    options: [
+      ['Pakai angka 60% untuk proporsi bahan', 'Satuan yang dihitung berubah.', 'Angka 60% menghitung kemasan yang mengandung bahan daur ulang. Proporsi bahan terhadap seluruh berat kemasan hanya 60% × 50% = 30%.'],
+      ['Nyatakan 30% dari total berat kemasan periode ini berasal dari bahan daur ulang', 'Klaim memiliki dasar hitung yang jelas.', 'Simpan catatan berat, volume produksi dan keterangan pemasok. Jelaskan cakupan periode agar pembaca tidak mengira setiap kemasan mengandung 30%.'],
+      ['Tempel label 50% pada semua kemasan', 'Sebanyak 4.000 label akan keliru.', 'Label tersebut hanya sesuai untuk 6.000 kemasan tertentu. Identifikasi kelompok yang memenuhi syarat sebelum memberi label per unit.'],
+    ],
+    tryNext: 'Jika berat tiap jenis kemasan berbeda, data apa yang kamu perlukan untuk menghitung klaim berdasarkan berat?',
+  },
+  'EKT109/3': {
+    title: 'Antrean pembeli atau sisa stok?',
+    prompt: 'Pasar ilustratif memiliki permintaan harian Qd = 100 − 2P + A dan penawaran Qs = 20 + 2P. Harga P dalam ribu rupiah. A adalah tambahan permintaan pada setiap harga.',
+    x: ['Harga', 'ribu', 5, 40, 1, 15], y: ['Tambahan permintaan', 'unit', 0, 40, 4, 0],
+    result: 'Permintaan dikurangi penawaran', unit: 'unit',
+    calc: (p, a) => 80-4*p+a,
+    explain: (p, a, d) => `Pada harga Rp${p} ribu, pembeli meminta ${100-2*p+a} unit dan penjual menawarkan ${20+2*p} unit. ` +
+      (d > 0 ? `Ada kekurangan ${d} unit.` : d < 0 ? `Ada kelebihan penawaran ${-d} unit.` : 'Pasar berada di titik keseimbangan.'),
+    tryNext: 'Cari harga keseimbangan ketika A = 0 lalu A = 20. Bedakan gerakan sepanjang kurva permintaan dengan pergeseran kurva.',
+  },
+  'MAS122/2': {
+    title: 'Satu transaksi besar menggeser rata-rata',
+    prompt: 'Lima nilai transaksi yang sudah diurutkan adalah Rp10 ribu, Rp12 ribu, nilai tengah pilihanmu, Rp20 ribu, dan transaksi terbesar. Periksa ukuran yang paling peka terhadap transaksi ekstrem.',
+    x: ['Transaksi terbesar', 'ribu', 20, 200, 1, 100], y: ['Transaksi tengah', 'ribu', 12, 20, 1, 15],
+    result: 'Rata-rata', unit: 'ribu rupiah',
+    calc: (max, mid) => (42+max+mid)/5,
+    explain: (m, t, r) => `(10 + 12 + ${t} + 20 + ${m}) ÷ 5 = ${fmt(r)} ribu. Median tetap Rp${t} ribu selama urutan tengah tidak berubah. Selisih rata-rata terhadap median Rp${fmt(r-t)} ribu.`,
+    tryNext: 'Naikkan transaksi terbesar Rp50 ribu. Mengapa rata-rata hanya naik Rp10 ribu?',
+  },
+  'AKK202/3': {
+    title: 'Berapa beban depresiasi mesin?',
+    prompt: 'Mesin seharga Rp120 juta siap digunakan pada awal tahun. Gunakan metode garis lurus untuk satu tahun penuh tanpa perubahan estimasi atau penurunan nilai.',
+    x: ['Umur manfaat', 'tahun', 2, 12, 1, 5], y: ['Nilai residu', 'juta', 0, 60, 5, 20],
+    result: 'Beban per tahun', unit: 'juta rupiah',
+    calc: (life, residual) => (120-residual)/life,
+    explain: (t, s, r) => `Jumlah yang disusutkan = 120 − ${s} = ${120-s} juta. Bagi ${t} tahun untuk memperoleh Rp${fmt(r)} juta per tahun. Nilai tercatat akhir tahun pertama Rp${fmt(120-r)} juta.`,
+    tryNext: 'Pertahankan residu Rp20 juta lalu gandakan umur dari 5 menjadi 10 tahun. Apakah jumlah seluruh depresiasi ikut berubah?',
+  },
+  'SII306/5': {
+    title: 'Mengapa omzet naik setelah tabel digabung?',
+    prompt: 'Tabel faktur menyimpan F1 senilai Rp300 ribu dan F2 senilai Rp200 ribu. Tabel detail memiliki tiga baris untuk F1 dan dua untuk F2. Analis menggabungkan kedua tabel melalui ID faktur.',
+    start: 'Hitung omzet',
+    options: [
+      ['Jumlahkan kolom total faktur setelah penggabungan', 'Hasilnya Rp1,3 juta.', 'F1 muncul tiga kali dan F2 dua kali. Hubungan satu ke banyak menggandakan nilai yang seharusnya dijumlahkan sekali per faktur.'],
+      ['Jumlahkan nilai unik tanpa memperhatikan ID faktur', 'Hasil kebetulan Rp500 ribu.', 'Jika ada dua faktur senilai sama, salah satunya akan hilang. Identitas transaksi ditentukan oleh kunci faktur.'],
+      ['Jumlahkan tabel faktur dengan satu baris per ID', 'Omzet Rp500 ribu.', 'Jika memerlukan rincian, kelompokkan dahulu detail menurut ID lalu gabungkan hasilnya. Cocokkan jumlah faktur dan omzet sebelum serta sesudah penggabungan.'],
+    ],
+    tryNext: 'Tambahkan F3 senilai Rp200 ribu. Berapa selisih antara hasil penjumlahan nilai unik dan hasil berdasarkan ID?',
+  },
+  'PJK301/2': {
+    title: 'Biaya persediaan dari dua pembelian',
+    prompt: 'Toko membeli 100 unit dengan harga Rp10 ribu lalu 100 unit lagi pada harga pilihanmu. Penjualan terjadi setelah kedua pembelian. Gunakan rata-rata tertimbang untuk latihan penghitungan biaya persediaan.',
+    x: ['Barang terjual', 'unit', 0, 200, 5, 150], y: ['Harga pembelian kedua', 'ribu', 5, 30, 1, 14],
+    result: 'Harga pokok penjualan', unit: 'ribu rupiah',
+    calc: (sold, p) => sold*(10+p)/2,
+    explain: (n, p, r) => `Rata-rata = (100 × 10 + 100 × ${p}) ÷ 200 = ${fmt((10+p)/2)} ribu per unit. Biaya ${n} unit terjual Rp${fmt(r)} ribu dan persediaan akhir Rp${fmt(100*(10+p)-r)} ribu. Jumlah keduanya harus sama dengan total biaya pembelian.`,
+    tryNext: 'Pada pembelian kedua Rp14 ribu, jual 150 unit. Bandingkan dengan perhitungan yang membebankan 100 unit pertama lebih dulu.',
+  },
+  'AKM301/2': {
+    title: 'Kapan gerai mulai mencetak laba?',
+    prompt: 'Gerai menjual satu jenis menu seharga Rp30 ribu per porsi. Biaya tetap Rp6 juta per bulan. Dalam kapasitas yang tersedia, biaya variabel per porsi konstan dan seluruh porsi terjual.',
+    x: ['Penjualan', 'porsi', 0, 1500, 25, 750], y: ['Biaya variabel per porsi', 'ribu', 10, 25, 1, 20],
+    result: 'Laba operasi', unit: 'juta rupiah',
+    calc: (q, v) => q*(30-v)/1000-6,
+    explain: (q, v, r) => `Kontribusi per porsi Rp${30-v} ribu. Laba = ${fmt(q)} × ${30-v} ribu − Rp6 juta = Rp${fmt(r)} juta. Diperlukan minimal ${fmt(Math.ceil(6000/(30-v)))} porsi agar tidak rugi.`,
+    tryNext: 'Uji penjualan 600 porsi saat biaya variabel Rp20 ribu. Berapa tambahan porsi agar laba menjadi Rp1 juta?',
+  },
+}

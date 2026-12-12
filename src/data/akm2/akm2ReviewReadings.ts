@@ -310,7 +310,7 @@ export const AKK202_REVIEW_UTS_READING: Reading = {
       ['TM1', 'Shalla Company: biaya pinjaman 2025', 'General WAAE \\$200,000; capitalization rate 11.5%; kapitalisasi neto \\$95,500'],
       ['TM1', 'Pesawat komersial €100.000.000: depresiasi komponen', '€8.000.000 per tahun; nilai buku neto €92.000.000'],
       ['TM1', 'Revaluasi peralatan (metode eliminasi)', 'Surplus OCI €50.000; depresiasi berikutnya €212.500; transfer AOCI €12.500'],
-      ['TM1', 'Interest-free loan grant', 'Loan Payable \\$6.499.300; Deferred Grant Revenue \\$3.500.700; amortisasi tahunan \\$584.937'],
+      ['TM1', 'Interest-free loan grant', 'Pokok USD 10.000.000 jatuh tempo dalam 10 tahun. Pada bunga efektif 9%, nilai awal pinjaman USD 4.224.108 dan hibah tangguhan USD 5.775.892. Bunga dan pendapatan hibah tahun pertama masing-masing USD 380.170.'],
       ['TM2', 'Instinct Enterprises: penggantian pipa', 'Loss £14.000; kas neto £124.000'],
       ['TM2', 'Hanoi Ltd.: depresiasi komponen traktor', '£8.400 per tahun'],
       ['TM2', 'Shipaway Co.: overhaul dry-dock', 'Depresiasi awal \\$10.800.000 per tahun; overhaul baru \\$1.125.000 per tahun'],

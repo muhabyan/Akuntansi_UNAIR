@@ -5,11 +5,12 @@ const QuizView = lazy(() => import('../QuizView'));
 
 interface QuizCardProps {
   course: Course;
+  initialSetId?: string;
   selectedSetId?: string;
   onSelectedSetIdChange?: (setId: string) => void;
 }
 
-export default function QuizCard({ course, selectedSetId, onSelectedSetIdChange }: QuizCardProps) {
+export default function QuizCard({ course, initialSetId, selectedSetId, onSelectedSetIdChange }: QuizCardProps) {
   return (
     <div className="animate-fade-in-up">
       <Suspense
@@ -23,6 +24,7 @@ export default function QuizCard({ course, selectedSetId, onSelectedSetIdChange 
         <QuizView
           course={course}
           mode="exam"
+          initialSetId={initialSetId}
           selectedSetId={selectedSetId}
           onSelectedSetIdChange={onSelectedSetIdChange}
         />

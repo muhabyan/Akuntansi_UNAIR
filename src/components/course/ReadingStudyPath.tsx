@@ -29,10 +29,11 @@ const exercises = new Set<ContentBlock['kind']>([
   'self-check', 'practice-box', 'solution-reveal', 'interactive-match', 'table-fill', 'journal-builder', 't-account-builder', 'builder',
 ]);
 
-export default function ReadingStudyPath({ reading, courseCode, hasDecision = false, workshop }: {
+export default function ReadingStudyPath({ reading, courseCode, hasDecision = false, hasLab = false, workshop }: {
   reading: Reading;
   courseCode: string;
   hasDecision?: boolean;
+  hasLab?: boolean;
   workshop?: { exampleId: string; practiceId: string };
 }) {
   const targets = new Map<string, string>();
@@ -47,6 +48,7 @@ export default function ReadingStudyPath({ reading, courseCode, hasDecision = fa
   }
 
   add('Baca konsep', block => concepts.has(block.kind) && !(block.kind === 'section' && block.layer === 'latihan'));
+  if (hasLab) targets.set('concept-lab', 'Coba simulasi');
   if (workshop) {
     targets.set(workshop.exampleId, 'Lihat contoh hitung');
     targets.set(workshop.practiceId, 'Coba latihan hitung');
@@ -57,7 +59,7 @@ export default function ReadingStudyPath({ reading, courseCode, hasDecision = fa
 
   return (
     <nav className="reading-study-path" aria-label="Jalan pintas dalam materi">
-      {targets.size > 1 && [...targets].map(([id, label]) => (
+      {(hasLab || targets.size > 1) && [...targets].map(([id, label]) => (
         <a key={id} href={`#${id}`} onClick={event => jumpToReadingBlock(event, id)}><ArrowDownRight size={16} aria-hidden="true" />{label}</a>
       ))}
       <ReadingScheduleAction courseCode={courseCode} tm={reading.tm} />

@@ -176,7 +176,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<CourseTabId>(() =>
     (readingMeeting(window.location.search) ?? 0) > 7 ? 'tm8-14' : 'tm1-7');
   const [activeQuizSetId, setActiveQuizSetId] = useState<string | null>(null);
-  const [readingTm, setReadingTm] = useState(() => initialRoute.course ? readingMeeting(window.location.search) : null);
+  const [readingTm, setReadingTm] = useState(() => initialRoute.course ? readingMeeting(window.location.search, initialRoute.course.code) : null);
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
 
@@ -500,7 +500,7 @@ export default function App() {
         setActiveView('home');
       }
       
-      const meeting = routeState.course ? readingMeeting(window.location.search) : null;
+      const meeting = routeState.course ? readingMeeting(window.location.search, routeState.course.code) : null;
       setActiveTab((meeting ?? 0) > 7 ? 'tm8-14' : 'tm1-7');
       setReadingTm(meeting);
       setSelectedReportId(null);
@@ -584,7 +584,9 @@ export default function App() {
       let targetTm: number | null = null;
       let targetQuizSetId: string | null = null;
 
-      if (activityId.startsWith('tm-')) {
+      if (activityId === 'pra-uas') {
+        targetTab = 'tm8-14';
+      } else if (activityId.startsWith('tm-')) {
         targetTm = readingMeeting(`tm=${encodeURIComponent(activityId.slice(3))}`);
         if (targetTm !== null && targetTm > 7) targetTab = 'tm8-14';
       } else if (activityId.includes('quiz') || activityId.includes('kuis')) {
@@ -698,7 +700,7 @@ export default function App() {
 
   return (
     <NotificationProvider>
-      <UpdateNotifier />
+      <UpdateNotifier announce={isHomeLanding || Boolean(activeSemester && !selectedCourse)} />
       <ScheduleNotifier />
       {showEntrance && <HomeEntrance onEnter={enterHome} />}
       <div ref={pageShell} data-account={activeView === 'login' || undefined} data-guide={isGuideView || undefined} data-opportunities={isOpportunitiesView || undefined} data-home={isHomeLanding || undefined} data-corporate={isCorporatePreview || undefined} data-studio-course={isStudioCourse || undefined} className="relative isolate min-h-screen bg-[rgb(var(--color-bg-page))] text-[rgb(var(--color-text-main))] font-sans transition-colors duration-200">
@@ -864,7 +866,7 @@ export default function App() {
         <p className="mt-1">Developed by <span className="font-semibold text-blue-500 dark:text-blue-400">Muhammad Abyan Hafizh</span></p>
         <p className="mt-3 font-bold tracking-widest text-blue-600/80 dark:text-blue-400/80 uppercase text-[10px] md:text-xs">Excellence with Morality</p>
       </footer>}
-      {!isAccountView && <PWAPrompt />}
+      <PWAPrompt />
     </div>
     </NotificationProvider>
   );

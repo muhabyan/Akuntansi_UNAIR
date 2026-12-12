@@ -1,3 +1,4 @@
+import { teachingNumber } from '../../lib/meetingNumber';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowLeft, BookOpen, Check, Clock, Maximize, Minimize, Target } from 'lucide-react';
@@ -146,7 +147,7 @@ function LayeredEntry({ courseName, reading, onBack, badge, phase }: { courseNam
 
 export default function CourseHeader({ courseName, courseCode, reading, onBack, showZenControl = true, editorialReading = false, postUtsLabel = 'TM 8-14', reviewKind }: CourseHeaderProps) {
   const [zenMode, setZenMode] = useState(false);
-  const context = getReadingContext(reading, postUtsLabel, reviewKind);
+  const context = getReadingContext({ ...reading, tm: teachingNumber(courseCode ?? '', reading.tm) }, postUtsLabel, reviewKind);
 
   useEffect(() => {
     const handleFullscreenChange = () => {

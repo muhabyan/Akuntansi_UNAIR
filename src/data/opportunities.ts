@@ -9,6 +9,7 @@ export type OpportunityStatus = 'open' | 'upcoming' | 'review' | 'watch' | 'clos
 
 export interface Opportunity {
   id: string;
+  updatedAt?: string;
   kind: OpportunityKind;
   title: string;
   organization: string;
@@ -29,6 +30,7 @@ export interface Opportunity {
 
 export interface WatchedOpportunity {
   id: string;
+  updatedAt?: string;
   kind: OpportunityKind;
   title: string;
   organization: string;
@@ -165,8 +167,10 @@ function isDailyOpportunity(value: unknown): value is Opportunity {
   if (!value || typeof value !== 'object') return false;
   const item = value as Partial<Opportunity>;
   const registration = item.registration;
-  if (!item.id || !/^daily-[a-z0-9-]{3,90}$/.test(item.id) ||
+  if (typeof item.id !== 'string' || !/^daily-[a-z0-9-]{3,90}$/.test(item.id) ||
     (item.kind !== 'lomba' && item.kind !== 'beasiswa') || !validDay(item.checked) ||
+    [item.updatedAt, item.eligibilityPending, item.benefit, item.fee, registration?.wave, registration?.closesAt]
+      .some(field => field !== undefined && typeof field !== 'string') ||
     !isList([item.title, item.organization, item.category, item.participants, item.description]) ||
     !isList(item.requirements) || !isList(item.preparation) || !isPublicLink(item.source) ||
     !registration || !validDay(registration.closes) ||
@@ -178,10 +182,15 @@ function isDailyOpportunity(value: unknown): value is Opportunity {
 }
 
 const listings: unknown[] = Array.isArray(dailyFeed.listings) ? dailyFeed.listings : [];
-const dailyItems = listings.filter(isDailyOpportunity);
-const records = new Map(curatedOpportunities.map(item => [item.id, item]));
-for (const item of dailyItems) if (!records.has(item.id)) records.set(item.id, item);
-export const opportunities = Array.from(records.values());
+export function directoryWithListings(live: unknown[] = []) {
+  const records = new Map(curatedOpportunities.map(item => [item.id, item]));
+  for (const item of [...live, ...listings].filter(isDailyOpportunity)) {
+    if (!records.has(item.id)) records.set(item.id, item);
+  }
+  return Array.from(records.values());
+}
+
+export const opportunities = directoryWithListings();
 export const lastOpportunityCheck = opportunities.reduce((latest, item) => item.checked > latest ? item.checked : latest, '');
 
 const campusDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -217,9 +226,9 @@ export function opportunityStatus(item: OpportunityRecord, day: string): Opportu
 
 const statusOrder: Record<OpportunityStatus, number> = { open: 0, upcoming: 1, review: 2, watch: 3, closed: 4 };
 
-export function findOpportunities(query: string, status: OpportunityStatus | 'all', month: string, today: string) {
+export function findOpportunities(query: string, status: OpportunityStatus | 'all', month: string, today: string, directory = opportunities) {
   const tokens = query.toLocaleLowerCase('id-ID').normalize('NFKC').trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  return opportunities
+  return directory
     .filter(item => {
       if (status !== 'all' && opportunityStatus(item, today) !== status) return false;
       if (month && !opportunityDate(item).startsWith(month)) return false;

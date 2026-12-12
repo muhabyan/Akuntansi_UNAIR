@@ -2,6 +2,24 @@ import { ArrowLeft, ChevronDown, ChevronUp, ExternalLink, Search } from 'lucide-
 import { useId, useState } from 'react';
 import { SEMESTERS } from '../../data/courseData';
 import type { Course } from '../../types';
+import './course-edition.css';
+
+// A folded leaf printed with fine lines, varied slightly by discipline.
+function FolioPrint({ code }: { code: string }) {
+  const pitch = Array.from(code).reduce((n, ch) => n + ch.charCodeAt(0), 0) % 44;
+  return <svg aria-hidden="true" className="folio-print" viewBox="0 0 360 245" fill="none" stroke="currentColor" strokeWidth=".95">
+    {[1, -1].map(side => (
+      <g key={side} transform={side === 1 ? 'translate(160 184) rotate(-13)' : 'translate(160 184) rotate(-13) scale(-1 1)'}>
+        {Array.from({length: 31}, (_, n) => {
+          const t = n / 30;
+          const x = 27 + (126 + side * 12) * t;
+          const y = -172 + pitch * side * .38 + t * (73 + pitch);
+          return <path key={n} d={`M0 0 C${52 * t} -86 ${x - 36} ${y + 66} ${x} ${y} Q${x + 26} ${y + 79} 0 0`} />;
+        })}
+      </g>
+    ))}
+  </svg>;
+}
 
 interface CoverProps {
   course: Course;
@@ -20,6 +38,7 @@ export default function CourseOverviewCover({ course, onBack, completedCount, to
     <button type="button" onClick={onBack} className="study-course-back"><ArrowLeft size={16} /> Kembali</button>
     <header className="course-cover" data-expanded={expanded}>
       <div className="course-cover-main">
+        {expanded && <FolioPrint code={course.code} />}
         <div className="course-cover-title">
           <p>{[semester && `Semester ${semester.number}`, course.code, `${course.sks} SKS`].filter(Boolean).join(' · ')}</p>
           <h1>{course.name}</h1>

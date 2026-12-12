@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
-  findOpportunities, formatOpportunityDate, lastOpportunityCheck, opportunities, opportunityDate, opportunityMonthLabel, opportunityStatus, todayInJakarta,
+  directoryWithListings, findOpportunities, formatOpportunityDate, opportunityDate, opportunityMonthLabel, opportunityStatus, todayInJakarta,
   type OpportunityRecord, type OpportunityKind, type OpportunityStatus,
 } from '../data/opportunities';
 import '../styles/opportunities.css';
@@ -19,6 +19,21 @@ function DateLabel({ day }: { day: string }) {
   return <time dateTime={day}>{formatOpportunityDate(day)}</time>;
 }
 
+function NewLabel({ updatedAt }: { updatedAt?: string }) {
+  const [revision, tick] = useState(0);
+  const start = updatedAt && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(updatedAt) ? Date.parse(updatedAt) : NaN;
+  const end = start + 86_400_000;
+  const now = Date.now();
+  const next = now < start ? start : now < end ? end : null;
+  useEffect(() => {
+    if (next === null) return;
+    const wait = Math.min(86_400_000, Math.max(0, next - Date.now()));
+    const timer = window.setTimeout(() => tick(count => count + 1), wait);
+    return () => window.clearTimeout(timer);
+  }, [next, revision]);
+  return now >= start && now < end ? <span className="opportunity-new">Baru</span> : null;
+}
+
 function openingDay(item: OpportunityRecord) {
   return 'registration' in item ? item.registration.opens || item.checked : opportunityDate(item);
 }
@@ -30,7 +45,7 @@ function OpportunityResult({ item, today, onSelect }: {
   return <li className="directory-result" data-status={status}>
     <button type="button" onClick={event => onSelect(item, event.currentTarget, event.detail > 0)} aria-haspopup="dialog">
       <span className="directory-result-info">
-        <span className="directory-result-category">{item.kind === 'lomba' ? 'Lomba' : 'Beasiswa'} · {item.category}</span>
+        <span className="directory-result-category"><NewLabel updatedAt={item.updatedAt} />{item.kind === 'lomba' ? 'Lomba' : 'Beasiswa'} · {item.category}</span>
         <strong>{item.title}</strong>
         <span>{item.participants}</span>
       </span>
@@ -75,7 +90,7 @@ function OpportunityDetails({ item, today, viaPointer, onClose }: { item: Opport
         </button>
       </header>
       <div className="opportunity-dialog-body">
-        <h2 id="opportunity-dialog-title">{item.title}</h2>
+        <h2 id="opportunity-dialog-title"><NewLabel updatedAt={item.updatedAt} />{item.title}</h2>
         <p className="opportunity-detail-organizer">{item.organization}</p>
         <p>{item.description}</p>
         {'watch' in item ? (
@@ -131,29 +146,60 @@ const INITIAL_RESULTS = 8;
 
 interface CampusAnnouncementFeed {
   checkedOn: string | null;
-  items: { title: string; url: string; source: string; kind: OpportunityKind; stale: boolean; deadline: string | null; publishedOn?: string | null }[];
+  items: { title: string; url: string; source: string; kind: OpportunityKind; stale: boolean; deadline: string | null; publishedOn?: string | null; updatedAt?: string }[];
+  listings?: unknown[];
   availableSources: number;
   totalSources: number;
 }
 
-function CampusAnnouncements({ today }: { today: string }) {
+function useOpportunityFeed() {
   const [feed, setFeed] = useState<CampusAnnouncementFeed | null>(null);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch('/api/opportunity-announcements', { signal: controller.signal })
-      .then(async response => {
+    let controller: AbortController | undefined;
+    async function refresh() {
+      if (document.hidden || controller) return;
+      controller = new AbortController();
+      const timeout = window.setTimeout(() => {
+        if (controller && !controller.signal.aborted) {
+          setUnavailable(true);
+          controller.abort();
+        }
+      }, 10_000);
+      try {
+        const response = await fetch('/api/opportunity-announcements', { signal: controller.signal, cache: 'no-cache' });
         if (!response.ok) throw new Error('Sumber sedang tidak tersedia');
         const data: CampusAnnouncementFeed = await response.json();
-        if (!controller.signal.aborted) setFeed(data);
-      })
-      .catch(() => {
+        if (!Array.isArray(data.items) || (data.listings !== undefined && !Array.isArray(data.listings))) throw new Error('Data tidak valid');
+        if (!controller.signal.aborted) {
+          setFeed(data);
+          setUnavailable(false);
+        }
+      } catch {
         if (!controller.signal.aborted) setUnavailable(true);
-      });
-    return () => controller.abort();
+      } finally {
+        window.clearTimeout(timeout);
+        controller = undefined;
+      }
+    }
+    refresh();
+    const timer = window.setInterval(refresh, 15_000);
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('online', refresh);
+    return () => {
+      controller?.abort();
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('online', refresh);
+    };
   }, []);
+  return { feed, unavailable };
+}
 
+function CampusAnnouncements({ today, feed, unavailable }: { today: string } & ReturnType<typeof useOpportunityFeed>) {
   const cutoff = new Date(new Date(`${today}T00:00:00Z`).getTime() - 120 * 86_400_000).toISOString().slice(0, 10);
   const available = feed?.items.filter(item => item.deadline ? item.deadline >= today : !item.publishedOn || item.publishedOn >= cutoff) ?? [];
   return <aside id="pantauan-kampus" className="opportunity-campus" aria-labelledby="opportunity-campus-title">
@@ -166,7 +212,7 @@ function CampusAnnouncements({ today }: { today: string }) {
     {available.length > 0 && <ul className="opportunity-campus-list">
       {available.map(item => <li key={item.url}>
         <a href={item.url} target="_blank" rel="noopener noreferrer">
-          <span>{item.source} · {item.kind === 'beasiswa' ? 'Beasiswa' : 'Lomba'}</span>
+          <span><NewLabel updatedAt={item.updatedAt} />{item.source} · {item.kind === 'beasiswa' ? 'Beasiswa' : 'Lomba'}</span>
           <strong>{item.title}</strong>
           <small>
             {item.publishedOn && <>Terbit <DateLabel day={item.publishedOn} /> · </>}
@@ -177,13 +223,16 @@ function CampusAnnouncements({ today }: { today: string }) {
       </li>)}
     </ul>}
     {unavailable && <p className="opportunity-last-check">
-      Hasil pantauan sedang tidak tersedia. Arsip resmi tetap bisa dibuka di bawah.
+      {feed ? 'Pembaruan tertunda. Hasil terakhir tetap ditampilkan.' : 'Hasil pantauan sedang tidak tersedia. Arsip resmi tetap bisa dibuka di bawah.'}
     </p>}
     {feed && !available.length && <p role="status">Belum ada pengumuman yang dapat ditampilkan dari sumber pantauan.</p>}
   </aside>;
 }
 
 export default function OpportunitiesView() {
+  const { feed, unavailable } = useOpportunityFeed();
+  const opportunities = directoryWithListings(feed?.listings);
+  const lastOpportunityCheck = opportunities.reduce((latest, item) => item.checked > latest ? item.checked : latest, '');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('active');
   const [kind, setKind] = useState<OpportunityKind | 'all'>('all');
@@ -205,12 +254,12 @@ export default function OpportunitiesView() {
     };
   }, []);
 
-  const filtered = findOpportunities(query, filter === 'active' ? 'all' : filter, month, today).filter(item =>
+  const filtered = findOpportunities(query, filter === 'active' ? 'all' : filter, month, today, opportunities).filter(item =>
     (kind === 'all' || item.kind === kind) && (filter !== 'active' || !['watch', 'closed'].includes(opportunityStatus(item, today))));
   const hasFilters = Boolean(query.trim() || filter !== 'active' || month || kind !== 'all');
   const months = [...new Set(opportunities.map(item => opportunityDate(item).slice(0, 7)))].sort();
-  const open = findOpportunities('', 'open', '', today);
-  const deadlines = open.length ? open.slice(0, 3) : findOpportunities('', 'upcoming', '', today)
+  const open = findOpportunities('', 'open', '', today, opportunities);
+  const deadlines = open.length ? open.slice(0, 3) : findOpportunities('', 'upcoming', '', today, opportunities)
     .sort((a, b) => openingDay(a).localeCompare(openingDay(b))).slice(0, 3);
   const openDetail = (item: OpportunityRecord, button: HTMLButtonElement, viaPointer: boolean) => {
     trigger.current = button;
@@ -303,12 +352,12 @@ export default function OpportunitiesView() {
             {deadlines.length ? <ul>{deadlines.map(item => <li key={item.id}>
               <button type="button" aria-haspopup="dialog" onClick={event => openDetail(item, event.currentTarget, event.detail > 0)}>
                 <DateLabel day={open.length ? opportunityDate(item) : openingDay(item)} />
-                <strong>{item.title}</strong>
+                <strong><NewLabel updatedAt={item.updatedAt} />{item.title}</strong>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </button>
             </li>)}</ul> : <p>Belum ada jadwal yang terverifikasi.</p>}
           </section>
-        <CampusAnnouncements today={today} />
+        <CampusAnnouncements today={today} feed={feed} unavailable={unavailable} />
         <aside className="opportunity-sources" aria-labelledby="opportunity-sources-title">
           <h2 id="opportunity-sources-title">Jelajahi sumber</h2>
           {lastOpportunityCheck && <p className="opportunity-last-check">Verifikasi terbaru <DateLabel day={lastOpportunityCheck} /></p>}
@@ -320,7 +369,7 @@ export default function OpportunitiesView() {
         </aside>
         </div>
       </div>
-      {detail && <OpportunityDetails item={detail.item} viaPointer={detail.viaPointer} today={today} onClose={() => {
+      {detail && <OpportunityDetails item={opportunities.find(item => item.id === detail.item.id) ?? detail.item} viaPointer={detail.viaPointer} today={today} onClose={() => {
         setDetail(null);
         trigger.current?.focus({ preventScroll: true });
       }} />}

@@ -31,34 +31,14 @@ export default class ErrorBoundary extends Component<Props, State> {
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Uncaught error in ErrorBoundary:', error, errorInfo);
 
-    // Cek apakah error disebabkan oleh gagal muat chunk dynamic import (misal setelah deploy/update)
-    const isChunkLoadError =
-      error?.message?.includes('Failed to fetch dynamically imported module') ||
-      error?.message?.includes('Loading chunk') ||
-      error?.message?.includes('Importing a module script failed') ||
-      error?.name === 'ChunkLoadError';
 
-    if (isChunkLoadError) {
-      const storageKey = 'chunk_reload_attempted';
-      const hasAttempted = sessionStorage.getItem(storageKey);
-
-      if (!hasAttempted) {
-        sessionStorage.setItem(storageKey, 'true');
-        window.location.reload();
-        return;
-      } else {
-        sessionStorage.removeItem(storageKey);
-      }
-    }
   }
 
   private handleReload = () => {
-    sessionStorage.removeItem('chunk_reload_attempted');
     window.location.reload();
   };
 
   private handleGoHome = () => {
-    sessionStorage.removeItem('chunk_reload_attempted');
     if (this.props.onReset) {
       this.setState({ hasError: false, error: null });
       this.props.onReset();

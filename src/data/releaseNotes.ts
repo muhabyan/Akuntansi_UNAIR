@@ -12,6 +12,19 @@ export interface AppRelease {
 
 export const RELEASES: AppRelease[] = [
   {
+    version: 'v1.4.0',
+    date: '12 Desember 2026',
+    headline: '47 simulasi interaktif dan pintasan UAS',
+    notes: [
+      'Materi tersusun dari TM 1 sampai 14. UTS dan UAS dihitung terpisah.',
+      'Tersedia 47 simulasi interaktif. Gunakan pintasan UAS untuk langsung membuka latihan akhir semester.',
+      'Tampilan bacaan diperbarui agar materi lebih mudah dibaca di ponsel maupun laptop.',
+      'Peluang baru mendapat label “Baru” selama 24 jam pertama.',
+      'Buka Perpajakan I atau II untuk melihat pembaruan dari DJP dan JDIH Kementerian Keuangan.',
+      'Pembaruan aplikasi berjalan otomatis tanpa memuat ulang kuis yang sedang dikerjakan.',
+    ],
+  },
+  {
     version: 'v1.3.9',
     date: '14 Oktober 2026',
     headline: 'Akuntansi Sektor Publik menuju UAS sesuai RPP',

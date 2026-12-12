@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import opportunityAnnouncements from '../api/opportunity-announcements.js';
 import { collectFeed, findPublicationDay, findRegistrationDeadline, parseSourceIndex, readBounded, SOURCES, validFeed } from '../lib/opportunity-feed.mjs';
 
 const now = new Date('2026-12-10T22:17:00Z');
@@ -64,5 +65,52 @@ test('bounded responses and snapshots cannot deliver unexpected links', async ()
     })),
   };
   assert.equal(validFeed(snapshot), false);
+});
+
+test('stamp new content, keep identical or unavailable copies, and reset only edited records', async () => {
+  const title = 'Beasiswa Riset Akuntansi';
+  const pages = new Map([
+    [scholarship.url, index(first, title)], [first, detail],
+    [competition.url, index(second, 'Lomba Akuntansi Nasional')], [second, detail],
+  ]);
+  const fetcher = async url => pages.has(url) ? html(pages.get(url)) : html('error', 503);
+  const daily = { id: 'daily-riset', title, checked: '2026-12-10', registration: { opens: '', closes: '2026-12-18' } };
+  const initial = await collectFeed(null, { now, fetcher, listings: [daily] });
+  assert.ok(validFeed(initial));
+  const stamp = now.toISOString();
+  assert.equal(initial.sources[0].items[0].updatedAt, stamp);
+  assert.equal(initial.listings[0].updatedAt, stamp);
+
+  const later = new Date('2026-12-11T22:17:10Z');
+  pages.delete(first);
+  const same = await collectFeed(initial, { now: later, fetcher, listings: [{
+    ...daily, title: '  Beasiswa  Riset Akuntansi ', checked: '2026-12-11', registration: { closes: '2026-12-18', opens: '' },
+  }] });
+  assert.deepEqual(same.sources[0].items, initial.sources[0].items);
+  assert.equal(same.sources[1].items[0].updatedAt, stamp);
+  assert.equal(same.listings[0].updatedAt, stamp);
+
+  pages.set(first, detail.replace('18', '19'));
+  const changed = await collectFeed(same, { now: later, fetcher, listings: [{ ...daily, title: title + ' Nasional' }] });
+  assert.equal(changed.sources[0].items[0].updatedAt, later.toISOString());
+  assert.equal(changed.sources[1].items[0].updatedAt, stamp);
+  assert.equal(changed.listings[0].updatedAt, later.toISOString());
+  delete changed.sources[1].items[0].updatedAt;
+  const migrated = await collectFeed(changed, { now: later, fetcher });
+  assert.equal(migrated.sources[1].items[0].updatedAt, undefined);
+  migrated.sources[1].items[0].updatedAt = '2026-12-11';
+  assert.equal(validFeed(migrated), false);
+});
+
+test('API passes through per-item timestamps, independent of the time of the GET', async t => {
+  const fetcher = async url => html(url === scholarship.url ? index(first, 'Beasiswa Akuntansi') :
+    url === competition.url ? index(second, 'Lomba Akuntansi Nasional') : detail);
+  const snapshot = await collectFeed(null, { fetcher, now, listings: [{ id: 'daily-abc' }] });
+  t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify(snapshot), { headers: { 'content-type': 'text/plain' } }));
+  const result = await opportunityAnnouncements({ method: 'GET' }, {
+    setHeader() {}, status(code) { assert.equal(code, 200); return this; }, json(data) { return data; },
+  });
+  assert.equal(result.items[0].updatedAt, now.toISOString());
+  assert.equal(result.listings[0].updatedAt, now.toISOString());
 });
 

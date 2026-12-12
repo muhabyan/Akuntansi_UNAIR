@@ -112,5 +112,11 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/tax-regulations",
+      "schedule": "37 22 * * *"
+    }
   ]
 }

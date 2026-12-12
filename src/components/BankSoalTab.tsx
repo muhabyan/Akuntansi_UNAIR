@@ -1,3 +1,4 @@
+import { studentCopy } from '../lib/meetingNumber';
 // Wrapper lazy: bank soal esai/kasus. AKBI dan AKM I memakai paket praktik UTS/UAS terpisah.
 import EssayBank from './EssayBank';
 import { useState } from 'react';
@@ -5,10 +6,11 @@ import { getBankSoal, getBankSoalSets } from '../data/banksoal/nonPte';
 import { hasQuiz } from '../data/quizzes';
 import QuizView from './QuizView';
 import type { Course } from '../types';
-import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
+import { offersMeetingPractice } from './course/practiceEdition';
 import '../styles/semester-three-practice.css';
 
-export default function BankSoalTab({ course }: { course: Course }) {
+export default function BankSoalTab({ course, initialPhase }: { course: Course; initialPhase?: 'uts' | 'uas' }) {
+  const [phase, setPhase] = useState(initialPhase ?? 'all');
   const [practiceKind, setPracticeKind] = useState<'cases' | 'choice'>('cases');
   if (course.code === 'AKM201' || course.code === 'AKK201' || course.code === 'PJK201') {
     const sets = getBankSoalSets(course.code);
@@ -33,10 +35,12 @@ export default function BankSoalTab({ course }: { course: Course }) {
 
   const bank = getBankSoal(course.code);
   const mcq = hasQuiz(course.code);
+  const phases = getBankSoalSets(course.code).filter(set => (set.id === 'uts' || set.id === 'uas') && set.items.length);
+  const selected = phases.find(set => set.id === phase);
   if (!mcq && bank.length === 0) {
     return <div className="text-center py-16 text-slate-500 animate-fade-in-up">Bank soal untuk mata kuliah ini belum tersedia.</div>;
   }
-  if ((usesSemesterThreePractice(course.code) || course.code === 'MAS122' || course.code === 'MNU101') && mcq && bank.length > 0) {
+  if ((offersMeetingPractice(course.code) || course.code === 'MAS122' || course.code === 'MNU101') && mcq && bank.length > 0) {
     return (
       <div className="semester-practice semester-bank space-y-5">
         <div className="practice-toggle" role="group" aria-label="Jenis latihan">
@@ -45,8 +49,17 @@ export default function BankSoalTab({ course }: { course: Course }) {
           </button>
           <button type="button" aria-pressed={practiceKind === 'choice'} onClick={() => setPracticeKind('choice')}>Pilihan dan isian</button>
         </div>
-        <div hidden={practiceKind !== 'cases'}><EssayBank items={bank} compact /></div>
-        <div hidden={practiceKind !== 'choice'}><QuizView course={course} mode="practice" /></div>
+        <div hidden={practiceKind !== 'cases'}>
+          {phases.length > 1 && <label className="practice-field mb-4">
+            <span>Paket kasus</span>
+            <select value={selected?.id ?? 'all'} onChange={event => setPhase(event.target.value)}>
+              <option value="all">Semua kasus ({bank.length})</option>
+              {phases.map(set => <option key={set.id} value={set.id}>Pra-{set.id.toUpperCase()} ({set.items.length})</option>)}
+            </select>
+          </label>}
+          <EssayBank key={selected?.id ?? 'all'} items={studentCopy(course.code,selected?.items ?? bank)} compact />
+        </div>
+        <div hidden={practiceKind !== 'choice'}><QuizView course={course} mode="practice" initialSetId={initialPhase} /></div>
       </div>
     );
   }

@@ -1,7 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { HomeWordmark, StudioWordmark } from './brand/HomeWordmarks';
-import SurfaceCanvas from './SurfaceCanvas';
 import '../styles/home-footer.css';
 
 interface HomeFooterProps {
@@ -77,7 +76,6 @@ export default function HomeFooter({ onOpenGuide, onOpenTour = openStudyTour }: 
   return (
     <footer ref={footer} id="footer" className="ah-footer">
       <div className="ah-footer-sheet">
-        <SurfaceCanvas surface="footer" />
         <div className="ah-footer-inner">
           <div className="ah-footer-head">
             <div className="ah-footer-identity">

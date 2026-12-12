@@ -1,3 +1,4 @@
+import { teachingNumber } from '../lib/meetingNumber';
 // =============================================================
 // src/components/SearchBar.tsx
 // Pencarian mata kuliah + materi (tanpa backend). Memfilter ALL_COURSES.
@@ -53,9 +54,9 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
 
       if (courseHasDraftReadings(course.code)) continue;
       for (const material of [...(course.materiTM1_7 ?? []), ...(course.materiTM8_14 ?? [])]) {
-        if (meeting && material.tm !== Number(meeting[1])) continue;
+        if (meeting && teachingNumber(course.code,material.tm) !== Number(meeting[1])) continue;
         const title = material.title.toLowerCase();
-        if (matches(title) || (!inCourse && matches(`${courseText} ${title} tm ${material.tm} tm${material.tm}`))) {
+        if (matches(title) || (!inCourse && matches(`${courseText} ${title} tm ${teachingNumber(course.code,material.tm)} tm${teachingNumber(course.code,material.tm)}`))) {
           materialResults.push({ course, semesterTitle, material });
         }
       }
@@ -161,7 +162,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
                       {result.material?.title ?? result.course.name}
                     </span>
                     <span className="mt-0.5 block text-xs leading-snug text-secondary">
-                      {result.material ? `${result.course.name} · Pertemuan ${result.material.tm}` : `${result.semesterTitle} · ${result.course.code}`}
+                      {result.material ? `${result.course.name} · Pertemuan ${teachingNumber(result.course.code,result.material.tm)}` : `${result.semesterTitle} · ${result.course.code}`}
                     </span>
                   </span>
                   <ChevronRight size={15} aria-hidden="true" className="shrink-0 text-muted" />

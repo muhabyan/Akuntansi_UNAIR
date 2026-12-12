@@ -1,5 +1,6 @@
 // Registry bank soal non-PTE. Data EKT109 dimuat lewat lazy branch terpisah.
 import type { BankSoal } from '../../types';
+import { AKK106_BANK } from '../akdas/foundationBank';
 import { AKK201_BANK, AKK201_BANK_UTS, AKK201_BANK_UAS } from './akk201';
 import { AKM201_BANK, AKM201_BANK_UTS, AKM201_BANK_UAS, AKM201_BANK_BATCH3_JOB_ORDER, AKM201_BANK_BATCH4_PROCESS_COSTING, AKM201_BANK_BATCH5_QUALITY_LOSS, AKM201_BANK_BATCH6_JOINT_COST, AKM201_BANK_BATCH7_MATERIALS, AKM201_BANK_BATCH8_LABOR, AKM201_BANK_BATCH9_OVERHEAD, AKM201_BANK_BATCH10_DEPARTMENTALIZATION, AKM201_BANK_BATCH11_ABC } from './akm201';
 import { MNU101_BANK } from './mnu101';
@@ -16,9 +17,10 @@ import { PJK301_BANK, PJK301_BANK_UTS, PJK301_BANK_UAS } from './pjk301';
 import { MNK201_BANK, MNK201_BANK_UTS, MNK201_REVIEW_UTS_BANK, MNK201_BANK_UAS } from './mnk201';
 import { AKA201_BANK, AKA201_BANK_UTS, AKA201_BANK_UAS } from './aka201';
 import { SII306_BANK, SII306_BANK_UTS, SII306_BANK_UAS } from './sii306';
-import { MNU307_BANK, MNU307_BANK_UTS } from './mnu307';
+import { MNU307_BANK, MNU307_BANK_UTS, MNU307_BANK_UAS } from './mnu307';
 
 const REGISTRY: Record<string, BankSoal[]> = {
+  AKK106: AKK106_BANK,
   AKK201: AKK201_BANK, AKM201: AKM201_BANK,
   MNU101: MNU101_BANK, AKA103: AKA103_BANK, MAS122: MAS122_BANK, PJK201: PJK201_BANK,
   // Semester 3
@@ -42,6 +44,12 @@ export function hasBankSoal(code: string): boolean { return (REGISTRY[code]?.len
 
 
 export function getBankSoalSets(code: string): { id: string; label: string; items: BankSoal[] }[] {
+  if (code === 'AKK106') {
+    return [
+      { id: 'uts', label: 'Studi kasus UTS (TM 1–7)', items: AKK106_BANK.slice(0, 7) },
+      { id: 'uas', label: 'Studi kasus UAS (TM 8–14)', items: AKK106_BANK.slice(7) },
+    ];
+  }
   if (code === 'AKK201') {
     return [
       { id: 'uts', label: 'Bank Soal Praktik UTS AKM I (TM 1-7)', items: AKK201_BANK_UTS },
@@ -63,7 +71,7 @@ export function getBankSoalSets(code: string): { id: string; label: string; item
   if (code === 'MNU108' || code === 'MNM101' || code === 'MNM201') {
     return [
       { id: 'uts', label: 'Bank Soal Kasus Pra-UTS Pengantar Manajemen (TM 1–7)', items: MNM101_BANK_UTS },
-      { id: 'uas', label: 'Bank Soal Kasus Pra-UAS Pengantar Manajemen (TM 9–14)', items: MNM101_BANK_UAS },
+      { id: 'uas', label: 'Bank Soal Kasus Pra-UAS Pengantar Manajemen (TM 9–15)', items: MNM101_BANK_UAS },
       { id: 'all', label: 'Kompilasi Seluruh Kasus Pengantar Manajemen (14 TM)', items: MNM101_BANK },
     ];
   }
@@ -105,7 +113,7 @@ export function getBankSoalSets(code: string): { id: string; label: string; item
   if (code === 'AKA201') {
     return [
       { id: 'uts', label: 'Bank Soal Kasus Pra-UTS Pengauditan Berbasis Risiko I (TM 1–7)', items: AKA201_BANK_UTS },
-      { id: 'uas', label: 'Bank Soal Kasus Pra-UAS Pengauditan Berbasis Risiko I (TM 9–14)', items: AKA201_BANK_UAS },
+      { id: 'uas', label: 'Bank Soal Kasus Pra-UAS Pengauditan Berbasis Risiko I (TM 9–15)', items: AKA201_BANK_UAS },
       { id: 'all', label: 'Kompilasi Seluruh Kasus Pengauditan I (14 TM)', items: AKA201_BANK },
     ];
   }
@@ -118,7 +126,8 @@ export function getBankSoalSets(code: string): { id: string; label: string; item
   }
   if (code === 'MNU307') {
     return [
-      { id: 'uts', label: 'Bank Soal Kasus Pra-UTS Manajemen Stratejik (TM 1–7)', items: MNU307_BANK_UTS },
+      { id: 'uts', label: 'Bank Soal Kasus Pra-UTS Manajemen Strategik (TM 1-7)', items: MNU307_BANK_UTS },
+      { id: 'uas', label: 'Bank Soal Kasus Pra-UAS Manajemen Strategik (TM 9-15)', items: MNU307_BANK_UAS },
     ];
   }
   const items = getBankSoal(code);

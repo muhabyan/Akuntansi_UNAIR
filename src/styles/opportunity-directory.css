@@ -43,6 +43,18 @@
 .directory-sidebar .opportunity-campus-list a { padding: .65rem 1.45rem .65rem 0; border: 0; border-bottom: 1px solid var(--opp-line); border-radius: 0; background: transparent; }
 .directory-sidebar .opportunity-campus-list small { color: var(--opp-muted); font-size: .82rem; }
 .directory-sidebar .opportunity-campus-list svg { right: 0; }
+.opportunities .opportunity-new, .opportunity-dialog .opportunity-new {
+  display: inline-block;
+  margin-inline-end: .45rem;
+  padding: .15rem .46rem;
+  border-radius: .4rem;
+  background: var(--opp-action);
+  color: var(--opp-action-ink);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  vertical-align: middle;
+}
 .directory-result button:focus-visible, .directory-more:focus-visible, .directory-deadlines button:focus-visible { position: relative; outline: 2px solid var(--opp-action); outline-offset: -2px; }
 .opportunities :is(#hasil-peluang, #tenggat-peluang, #pantauan-kampus) { scroll-margin-top: calc(var(--site-header-h, 64px) + 1rem); }
 

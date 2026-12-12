@@ -1,3 +1,5 @@
+import { teachingNumber, studentCopy } from '../../lib/meetingNumber';
+import TaxRegulationMonitor from './TaxRegulationMonitor';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Award,
@@ -27,6 +29,7 @@ import { semesterThreeCases } from '../../data/courses/semesterThreeCases';
 import ArsipViewerTab from '../ArsipViewerTab';
 
 import CourseSidebar from './CourseSidebar';
+import { offersMeetingPractice } from './practiceEdition';
 import LearningScope from './LearningScope';
 import QuickPractice, { QuickPracticeLink } from './QuickPractice';
 import { useLearningJournal } from '../../hooks/useLearningJournal';
@@ -46,7 +49,8 @@ import BankQuestionList from './BankQuestionList';
 import PrepReadingList from './PrepReadingList';
 import { useEscapeToBack } from './escapeToBack';
 import { readingMeeting, readingPath } from '../../lib/readingLocation';
-import { usesSemesterThreePractice } from '../../lib/semesterThreePractice';
+import ReaderPreferences, { useReaderPreferences } from './ReaderPreferences';
+import ConceptLab, { hasConceptLab } from '../ConceptLab';
 import { keepStudioCourseContext } from '../studio/studio-course-link';
 import { courseHasDraftReadings } from '../../data/courses/readingPublication';
 import { SHARED_FRAME_CLASS, SharedFrameContext, usesSharedFrame } from './readingFrame';
@@ -222,11 +226,13 @@ function ReadingPanel({
   toggle: (key: string) => void;
 }) {
   const reading = useMemo(() => withTableTitles(sourceReading), [sourceReading]);
+  const appearance = useReaderPreferences();
+  const hasLab = !reviewKind && hasConceptLab(courseCode, reading.tm);
   const semester = courseSemesters.get(courseCode);
-  const editorialReading = semester === 2 || semester === 3;
+  const editorialReading = semester === 2 || semester === 3 || offersMeetingPractice(courseCode);
   const decision = semesterThreeCases[courseCode]?.[reading.tm];
   const hasPph21Workshop = courseCode === 'PJK301' && reading.tm === 9;
-  const showMaterialIndex = (semester === 2 || usesSemesterThreePractice(courseCode)) && !reviewKind;
+  const showMaterialIndex = (semester === 2 || offersMeetingPractice(courseCode)) && !reviewKind;
   const readingDocumentRef = useRef<HTMLDivElement>(null);
   const key = materialKey(courseCode, reading.tm);
   useEscapeToBack(reading.layout === 'layered', onBack);
@@ -380,6 +386,7 @@ function ReadingPanel({
     <LearningScope courseCode={courseCode} tm={reading.tm} reading={reading}>
     <div
       className={`learning-reader reading-layout grid min-w-0 gap-6 lg:grid-cols-[minmax(0,64rem)_12.5rem] lg:justify-center${sharedFrame ? ` ${SHARED_FRAME_CLASS}` : ''}`}
+      style={appearance.style}
       data-outline-expanded={desktopOutlineOpen}
       data-editorial-reading={editorialReading || undefined}
     >
@@ -414,9 +421,10 @@ function ReadingPanel({
           </button>
           <div className="min-w-0 flex-1 px-1 text-center">
             <p className="truncate text-[11px] font-semibold text-gray-500 dark:text-gray-400" aria-live="polite">
-              {activeOutlineItem ? readingOutlineLabel(activeOutlineItem) : `TM ${reading.tm}`}
+              {activeOutlineItem ? readingOutlineLabel(activeOutlineItem) : `TM ${teachingNumber(courseCode, reading.tm)}`}
             </p>
           </div>
+          <ReaderPreferences {...appearance} />
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-material-request', { detail: { courseCode, tm: reading.tm } }))}
@@ -437,7 +445,7 @@ function ReadingPanel({
         </div>
 
         <CourseHeader courseName={courseName} courseCode={courseCode} reading={reading} onBack={onBack} showZenControl={false} editorialReading={editorialReading} postUtsLabel={postLabel} reviewKind={reviewKind} />
-        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)}
+        <ReadingStudyPath reading={reading} courseCode={courseCode} hasDecision={Boolean(decision)} hasLab={hasLab}
           workshop={hasPph21Workshop ? { exampleId: PPH21_EXAMPLE_ID, practiceId: PPH21_PRACTICE_ID } : undefined} />
         {showMaterialIndex && !isSimulation && (
           <ReadingMaterialIndex reading={reading} extraTable={hasPph21Workshop
@@ -499,6 +507,7 @@ function ReadingPanel({
           </div>
         </SharedFrameContext.Provider>
 
+        {hasLab && <ConceptLab courseCode={courseCode} tm={reading.tm} />}
         {hasPph21Workshop && <Pph21Workshop />}
         <QuickPractice reading={reading} />
         <footer className="reading-completion reading-prose-block mt-14 border-t border-gray-200 pt-7 dark:border-gray-800 md:mt-16 md:pt-8">
@@ -734,6 +743,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
   const { isDone, toggle } = useStudyProgress();
   const hasDraftReadings = courseHasDraftReadings(course.code);
   const [activeTab, setActiveTab] = useState<TabType>(() => mapInitialTab(initialTab));
+  const [practicePhase, setPracticePhase] = useState<'uas' | 'uts' | undefined>();
   const learningJournal = useLearningJournal();
   const [searchQuery, setSearchQuery] = useState('');
   const [isSortedAsc, setIsSortedAsc] = useState(true);
@@ -745,12 +755,13 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
 
   useEffect(() => {
     setActiveTab(mapInitialTab(initialTab));
+    setPracticePhase(mapInitialTab(initialTab) === 'pra_uas' ? 'uas' : undefined);
     setSearchQuery('');
     setSelectedMeetingTm(initialTm);
     setSelectedReviewKey(null);
     // A TM opened from outside the course page (e.g. the home page's schedule) gets its own history entry like one
     // opened from the list, so Back returns to the course page instead of leaving it.
-    if (initialTm !== null && readingMeeting(window.location.search) !== initialTm) {
+    if (initialTm !== null && readingMeeting(window.location.search, course.code) !== initialTm) {
       try {
         window.history.pushState({ akuntansihub_tm: initialTm, akuntansihub_list_depth: isSiaCourse ? 1 : undefined, courseCode: course.code, fromSemester: window.history.state?.fromSemester }, '', keepStudioCourseContext(readingPath(course.code, initialTm)));
       } catch {
@@ -769,7 +780,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     loadCourseContent(course.code)
       .then((loaded) => {
         if (!isActive) return;
-        setCourseContent(loaded);
+        setCourseContent(studentCopy(course.code, loaded));
         setIsLoadingContent(false);
       })
       .catch(() => {
@@ -785,7 +796,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
 
   const availableTms = useMemo(() => Object.keys(courseContent?.readings ?? {}).map(Number).sort((a, b) => a - b), [courseContent]);
   const postUtsRange = useMemo(() => getPostUtsRange(course), [course]);
-  const postLabel = postUtsLabel(postUtsRange);
+  const postLabel = postUtsLabel({start:8, end:14});
   const utsTms = useMemo(() => availableTms.filter((t) => t >= 1 && t <= 7), [availableTms]);
   const uasTms = useMemo(() => availableTms.filter((t) => inPostUtsRange(t, postUtsRange)), [availableTms, postUtsRange]);
 
@@ -808,7 +819,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
       const matchingTms = allReadings
         .filter(
           (r) =>
-            r.title.toLowerCase().includes(q) ||
+            ('tm ' + teachingNumber(course.code,r.tm)) === q || r.title.toLowerCase().includes(q) ||
             r.intro.toLowerCase().includes(q) ||
             r.blocks.some((b) => blockContainsQuery(b, q))
         )
@@ -818,7 +829,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     }
 
     return [...list].sort((a, b) => (isSortedAsc ? a - b : b - a));
-  }, [activeTab, utsTms, uasTms, searchQuery, allReadings, availableTms, isSortedAsc]);
+  }, [activeTab, utsTms, uasTms, searchQuery, allReadings, availableTms, isSortedAsc, course.code]);
 
   // TM yang ada di katalog tetapi bacaannya belum terbit tampil sebagai "sedang disiapkan" dan ikut dihitung di progres.
   const pendingTms = useMemo(() => {
@@ -950,7 +961,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     if (window.history.state?.akuntansihub_tm || window.history.state?.akuntansihub_review) {
       window.history.back();
     } else {
-      if (readingMeeting(window.location.search) !== null) {
+      if (readingMeeting(window.location.search, course.code) !== null) {
         window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
       }
       setSelectedMeetingTm(null);
@@ -961,7 +972,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
       const previousMeeting = e.state?.akuntansihub_tm;
-      const meeting = readingMeeting(window.location.search) ??
+      const meeting = readingMeeting(window.location.search, course.code) ??
         (Number.isInteger(previousMeeting) && previousMeeting >= 1 && previousMeeting <= 40 ? previousMeeting : null);
       if (meeting !== null) {
         setSelectedMeetingTm(meeting);
@@ -978,16 +989,23 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const switchTab = (id: TabType) => {
+  const switchTab = (id: TabType, requestedPhase?: 'uas' | 'uts') => {
+    if (requestedPhase || id === 'pra_uas' || id === 'pra_uts') {
+      setPracticePhase(requestedPhase ?? (id === 'pra_uas' ? 'uas' : 'uts'));
+    }
     setActiveTab(id);
     setSearchQuery('');
     setSelectedMeetingTm(null);
     setSelectedReviewKey(null);
-    if (readingMeeting(window.location.search) !== null) {
+    if (readingMeeting(window.location.search, course.code) !== null) {
       window.history.replaceState(window.history.state, '', keepStudioCourseContext(window.location.pathname));
     }
-    if (usesSemesterThreePractice(course.code) && isPracticeTab(id)) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    if (isPracticeTab(id)) {
+      requestAnimationFrame(() => {
+        const heading = document.querySelector<HTMLElement>('.course-index-content .course-section-heading');
+        heading?.focus({ preventScroll: true });
+        heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
     }
   };
 
@@ -1074,9 +1092,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
             />
           ) : (
             <>
-              {!searchQuery && !(usesSemesterThreePractice(course.code) && isPracticeTab(activeTab)) && (
+              {!searchQuery && (activeTab === 'pra_uts' || activeTab === 'pra_uas') && (
                 <UniversalCourseDashboard
-                  nextTm={nextTm}
+                  nextTm={nextTm === null ? null : teachingNumber(course.code, nextTm)}
                   nextTitle={nextTm === null ? undefined : courseContent.readings[nextTm]?.title}
                   isComplete={isCourseComplete}
                   completedCount={stats.completed}
@@ -1087,7 +1105,17 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
                 />
               )}
 
-              <div className="course-section-heading">
+              {!searchQuery && offersMeetingPractice(course.code) && uasTms.length > 0 &&
+                (activeTab === 'pra_uts' || activeTab === 'pra_uas') && (
+                <nav className="folio-finals" aria-label="Persiapan UAS">
+                  <span>Persiapan UAS</span>
+                  {activeTab !== 'pra_uas' && <button type="button" onClick={() => switchTab('pra_uas')}>Baca {postLabel}</button>}
+                  <button type="button" onClick={() => switchTab('quiz', 'uas')}>Kuis UAS</button>
+                  <button type="button" onClick={() => switchTab('bank_soal', 'uas')}>Kasus UAS</button>
+                  {tabs.some(t => t.id === 'flashcards') && <button type="button" onClick={() => switchTab('flashcards', 'uas')}>Flashcard UAS</button>}
+                </nav>
+              )}
+              <div className="course-section-heading" tabIndex={-1}>
                 {searchQuery ? (
                   <div>
                     
@@ -1117,6 +1145,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
                 )}
               </div>
 
+              {(course.code === 'PJK201' || course.code === 'PJK301') && !searchQuery &&
+                (activeTab === 'pra_uts' || activeTab === 'pra_uas' || activeTab === 'referensi') &&
+                <TaxRegulationMonitor courseCode={course.code} expanded={activeTab === 'referensi'} />}
               {isPteCourse && activeTab === 'pra_uas' && !searchQuery && (
                 <PtePraUasToolkit
                   formulaCount={pteToolkitMetrics.formulaCount}
@@ -1148,13 +1179,13 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
 
                         if (!reading) {
                           const pending = pendingTms.find((item) => item.tm === tmNum);
-                          return pending ? <PendingMaterialCard key={`pending-${tmNum}`} tmNum={tmNum} title={pending.title} /> : null;
+                          return pending ? <PendingMaterialCard key={`pending-${tmNum}`} tmNum={teachingNumber(course.code, tmNum)} title={pending.title} /> : null;
                         }
 
                         return (
                           <MaterialCard
                             key={tmNum}
-                            tmNum={tmNum}
+                            tmNum={teachingNumber(course.code, tmNum)}
                             reading={reading}
                             checked={checked}
                             current={tmNum === nextTm && !checked}
@@ -1188,9 +1219,9 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
                 </div>
               )}
 
-              {activeTab === 'quiz' && !searchQuery && (isPteCourse ? <PteQuizCard course={course} /> : <QuizCard course={course} />)}
-              {activeTab === 'flashcards' && !searchQuery && <FlashcardGrid course={course} />}
-              {activeTab === 'bank_soal' && !searchQuery && <BankQuestionList course={course} />}
+              {activeTab === 'quiz' && !searchQuery && (isPteCourse ? <PteQuizCard course={course} /> : <QuizCard key={course.code} course={course} initialSetId={practicePhase} />)}
+              {activeTab === 'flashcards' && !searchQuery && <FlashcardGrid key={course.code} course={course} initialPhase={practicePhase} />}
+              {activeTab === 'bank_soal' && !searchQuery && <BankQuestionList key={course.code} course={course} initialPhase={practicePhase} />}
 
               {activeTab === 'referensi' && !searchQuery && (
                 <div className="space-y-6">

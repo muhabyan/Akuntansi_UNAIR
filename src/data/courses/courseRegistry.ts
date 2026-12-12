@@ -4,7 +4,9 @@
 // Batch 8: hanya data course yang sedang dibuka yang diunduh/diparse.
 // =============================================================
 import type { Reading, ContentBlock, CalloutVariant } from '../../types';
+import type { PjkPracticeQuestion } from '../perpajakan/perpajakanPraUAS';
 import { REVIEW_UAS_TM, REVIEW_UTS_TM } from '../../lib/postUts';
+import { courseHasDraftReadings } from './readingPublication';
 
 /** 'prep:<slug>' keys are the "Persiapan UTS" pages; they live in `reviews` and are listed, in order, by `prep`. */
 export type ReviewReadingKey = 'uts' | 'uas' | `prep:${string}`;
@@ -84,6 +86,7 @@ interface PerpajakanUasSource {
     sourceFile?: string;
     lawBasis?: string;
     body_markdown?: string;
+    practice?: PjkPracticeQuestion[];
     pages?: Array<{
       blocks: Array<{ k: string; text?: string; items?: string[] }>;
     }>;
@@ -522,6 +525,13 @@ function buildPjkContent(perpajakanPraUTS: PerpajakanUtsSource, perpajakanPraUAS
       });
     }
 
+    if (module.practice?.length) {
+      blocks.push({ kind: 'h2', text: 'Cek pemahaman' });
+      for (const { question, answer, signal } of module.practice) {
+        blocks.push({ kind: 'self-check', question, answer: [{ kind: 'p', text: answer }], signal });
+      }
+    }
+
     readings[module.tm] = {
       tm: module.tm,
       title: module.title,
@@ -541,6 +551,7 @@ function buildPjkContent(perpajakanPraUTS: PerpajakanUtsSource, perpajakanPraUAS
 }
 
 async function resolveCourseContent(courseCode: string): Promise<LoadedCourseContent> {
+  if (courseHasDraftReadings(courseCode)) return { readings: {}, reviews: {} };
   switch (courseCode) {
     case 'MNU307': {
       const module = await import('../manstrat/manstratData');
@@ -676,8 +687,12 @@ async function resolveCourseContent(courseCode: string): Promise<LoadedCourseCon
       return { readings: module.MAS122_READINGS, reviews: module.MAS122_REVIEW_READINGS };
     }
     case 'AKK106': {
-      const module = await import('../akdas/akdasPraUTS');
-      return { readings: buildAkk106Readings(module.akdasPraUTS as AkdasSource), reviews: {} };
+      const [{ akdasPraUTS }, { akdasPraUAS }] = await Promise.all([
+        import('../akdas/akdasPraUTS'),
+        import('../akdas/akdasPraUAS'),
+      ]);
+      const meetings = [...akdasPraUTS.meetings, ...akdasPraUAS.meetings];
+      return { readings: buildAkk106Readings({ meetings }), reviews: {} };
     }
     case 'PJK201': {
       const [praUts, praUas, pjkReview] = await Promise.all([
@@ -692,17 +707,6 @@ async function resolveCourseContent(courseCode: string): Promise<LoadedCourseCon
     case 'SII306': {
       const module = await import('../sia/siaReadings');
       return { readings: module.SII306_READINGS, reviews: module.SII306_REVIEW_READINGS };
-    }
-    case 'AGX101':
-    case 'NOP103':
-    case 'BAI101':
-    case 'NOP104':
-    case 'SIP107':
-    case 'PHP103':
-    case 'MNM107':
-    case 'MNM106': {
-      const module = await import('../pdb/pdbReadings');
-      return { readings: module[`${courseCode}_READINGS`], reviews: {} };
     }
     default:
       return { readings: {}, reviews: {} };

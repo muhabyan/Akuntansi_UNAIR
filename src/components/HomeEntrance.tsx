@@ -22,10 +22,7 @@ const entranceKey = 'ah:beranda-dibuka-v4';
 const reducedMotion = '(prefers-reduced-motion: reduce)';
 
 export function shouldShowEntrance() {
-  if (window.location.pathname !== '/' || window.location.hash) return false;
-  if (window.location.search === '?intro=1') return true;
-  if (window.location.search) return false;
-  try { return sessionStorage.getItem(entranceKey) !== '1'; } catch { return true; }
+  return window.location.pathname === '/' && window.location.search === '?intro=1';
 }
 
 export default function HomeEntrance({ onEnter }: { onEnter: () => void }) {

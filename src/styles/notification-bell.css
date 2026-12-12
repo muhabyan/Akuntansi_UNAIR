@@ -13,3 +13,69 @@
 .notification-item > svg { flex: none; margin-top: 2px; }
 .notification-message { display: grid; gap: 4px; }
 .notification-message > span { line-height: 1.45; }
+.notification-panel { max-height: calc(100dvh - 5.75rem - env(safe-area-inset-top)); overflow-y: auto; }
+.release-notice, .release-history {
+  --release-paper: #fbfcf8;
+  --release-text: #18382e;
+  --release-line: #d4ded4;
+  --release-accent: #236341;
+  color: var(--release-text);
+  background: var(--release-paper);
+  border: 1px solid var(--release-line);
+  border-radius: 18px;
+  box-shadow: 0 12px 45px #152a2024;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.dark :is(.release-notice, .release-history) {
+  --release-paper: #192c25;
+  --release-text: #eff5ee;
+  --release-line: #466251;
+  --release-accent: #a8dfb9;
+}
+.release-notice {
+  position: fixed;
+  z-index: 80;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  right: 1.25rem;
+  width: min(22rem, calc(100% - 2.5rem));
+  display: flex;
+  align-items: flex-start;
+}
+@media (max-width: 48rem) {
+  .release-notice { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+.release-details { flex: 1; padding: 14px 0 14px 18px; text-align: left; }
+.release-details :is(strong, span) { display: block; }
+.release-more, .release-history section > p {
+  color: var(--release-accent);
+  font-size: .78rem;
+  font-weight: 650;
+}
+.release-more { margin-top: .36rem; text-decoration: underline; text-underline-offset: 3px; }
+.release-history {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: 85dvh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.release-history::backdrop { background: #0c22199e; }
+.release-history header, .release-history h2 { display: flex; gap: 8px; align-items: center; }
+.release-history header {
+  position: sticky;
+  top: 0;
+  padding: 7px 10px 7px 22px;
+  justify-content: space-between;
+  background: var(--release-paper);
+  border-bottom: 1px solid var(--release-line);
+}
+.release-history h2, .release-history h3 { font-size: 1rem; font-weight: 650; }
+.release-history section { padding: 20px 22px; }
+.release-history h3 { margin: 4px 0 12px; }
+.release-history ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 20px; }
+.release-history li + li { margin-top: 7px; }
+.release-history details { border-top: 1px solid var(--release-line); }
+.release-history summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+:is(.release-notice, .release-history) :focus-visible { outline: 2px solid var(--release-accent); outline-offset: -4px; border-radius: 12px; }

@@ -76,19 +76,41 @@ assert.deepEqual(emptyContent.readings, {}, 'MNS301 no longer resolves to any re
 assert.deepEqual(emptyContent.reviews, {}, 'MNS301 no longer resolves to any reviews');
 
 const cards = getFlashcards('MNU307');
-assert.equal(cards.length, 176);
+assert.equal(cards.length, 218);
 assert.equal(manstrat[0].flashcardCount, cards.length, 'catalog flashcardCount matches the deck');
-for (const card of cards) assert.match(card.id, /^mns301-tm\d{2}-\d{2}$/, 'flashcard ids keep their old prefix (SRS state continuity, not shown to students)');
+const originalCards = cards.filter(card => card.phase === 'pra-uts');
+assert.equal(originalCards.length, 176);
+for (const card of originalCards) assert.match(card.id, /^mns301-tm\d{2}-\d{2}$/, 'flashcard ids keep their old prefix (SRS state continuity, not shown to students)');
+assert.equal(new Set(cards.map(card => card.id)).size, cards.length);
 assert.deepEqual(getFlashcards('MNS301'), [], 'no flashcards are served under MNS301 any more');
 
-assert.equal(getQuiz('MNU307').length, 132);
+assert.equal(getQuiz('MNU307').length, 174);
 assert.deepEqual(getQuiz('MNS301'), [], 'no quiz is served under MNS301 any more');
-assert.deepEqual(getQuizSets('MNU307').map((set) => set.id), ['tm1-3', 'tm4-5', 'tm6-7', 'uts']);
+assert.deepEqual(getQuizSets('MNU307').map((set) => set.id), ['tm1-3', 'tm4-5', 'tm6-7', 'uts', 'uas']);
 assert.deepEqual(getQuizSets('MNS301'), [], 'no quiz sets are served under MNS301 any more');
 
-assert.ok(getBankSoal('MNU307').length > 0);
+assert.equal(getBankSoal('MNU307').length, 28);
 assert.deepEqual(getBankSoal('MNS301'), [], 'no bank soal is served under MNS301 any more');
-assert.deepEqual(getBankSoalSets('MNU307').map((set) => set.id), ['uts']);
+const banks = getBankSoalSets('MNU307');
+assert.deepEqual(banks.map((set) => set.id), ['uts', 'uas']);
+assert.deepEqual(banks.map(set => set.items.length), [14, 14]);
+assert.deepEqual(banks.flatMap(set => set.items), getBankSoal('MNU307'));
+for (let tm = 9; tm <= 15; tm++) {
+  const group = cards.filter(card => card.phase === 'pra-uas' && card.tm === tm);
+  const exercises = banks[1].items.filter(item => item.scope.startsWith(`TM ${tm}:`));
+  assert.equal(group.length, 6);
+  assert.equal(exercises.length, 2);
+  const topic = getQuizSets('MNU307').find(set => set.id === 'uas').items.find(q => q.tm === tm).topic;
+  for (const card of group) {
+    assert.equal(card.topic, topic);
+    assert.ok(card.id.startsWith(`mnu307-uas-${tm}-`) && card.front && card.back.includes('hal. C'));
+  }
+  for (const item of exercises) {
+    assert.ok(item.scope.endsWith(topic) && item.context.includes('hal. C'));
+    assert.ok(item.data.length >= 2 && item.instructions.length === 3 && item.answerGuide.length > 200);
+    assert.equal(item.rubric.reduce((sum, row) => sum + parseInt(row, 10), 0), 100);
+  }
+}
 assert.deepEqual(getBankSoalSets('MNS301'), [], 'no bank soal sets are served under MNS301 any more');
 
 // ---- The quiz sourceRef citations (shown nowhere today, but read as plain text) cite MNU307, not MNS301.

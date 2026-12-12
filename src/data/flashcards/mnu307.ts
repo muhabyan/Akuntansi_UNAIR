@@ -1,9 +1,10 @@
 // src/data/flashcards/mnu307.ts
-// Flashcard Manajemen Stratejik (MNU307): 176 kartu TM 1–7, setiap kartu memuat [hal. X].
+// Manajemen Strategik (MNU307), kartu konsep pra-UTS dan studi kasus pra-UAS.
 // Sumber: Dess dkk. (2024) Ch. 1–12; Kim & Mauborgne (2005); Kaplan & Norton (2004).
 import type { AdvancedStudyCard } from '../../types';
+import { MNU307_FC_UAS } from './mnu307Uas';
 
-export const MNU307_FC: AdvancedStudyCard[] = [
+const MNU307_FC_UTS: AdvancedStudyCard[] = [
   {
     "id": "mns301-tm01-01",
     "phase": "pra-uts",
@@ -1589,3 +1590,5 @@ export const MNU307_FC: AdvancedStudyCard[] = [
     "back": "Define shareholder value gap; reconcile customer value proposition; establish value time line; identify value-creating processes; create strategic asset readiness; identify and fund strategic initiatives [SM hal. PDF 355-356]."
   }
 ];
+
+export const MNU307_FC = [...MNU307_FC_UTS, ...MNU307_FC_UAS];

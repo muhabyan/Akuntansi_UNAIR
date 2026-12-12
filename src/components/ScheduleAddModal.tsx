@@ -1,3 +1,4 @@
+import { teachingNumber } from '../lib/meetingNumber';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Calendar, Check, X } from 'lucide-react';
 import { ALL_COURSES } from '../data/courseData';
@@ -56,7 +57,7 @@ export default function ScheduleAddModal({
   const meetings = selectedCourse && publishedMeetingCount(selectedCourse)
     ? [...(selectedCourse.materiTM1_7 ?? []), ...(selectedCourse.materiTM8_14 ?? [])]
     : [];
-  const options = meetings.map(material => ({ id: `tm-${material.tm}`, label: `TM ${material.tm} · ${material.title}` }));
+  const options = meetings.map(material => ({ id: `tm-${material.tm}`, label: `TM ${teachingNumber(selectedCourse?.code ?? '',material.tm)} · ${material.title}` }));
   if (selectedCourse) options.push(...activities);
   if (selectedCourse?.flashcardCount || selectedCourse?.flashcards?.length) {
     options.push({ id: 'flashcard', label: 'Flashcard' });
