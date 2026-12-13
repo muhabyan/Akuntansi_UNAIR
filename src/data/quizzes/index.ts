@@ -81,6 +81,12 @@ export function hasQuiz(courseCode: string): boolean {
 
 
 export function getQuizSets(courseCode: string): { id: string; label: string; items: QuizQuestion[] }[] {
+  if (courseCode === 'AKK106') {
+    return [
+      { id: 'uts', label: 'Kuis UTS (TM 1–7)', items: AKK106_QUIZ.filter(q => q.tm !== undefined && q.tm <= 7) },
+      { id: 'uas', label: 'Kuis UAS (TM 8–14)', items: AKK106_QUIZ.filter(q => q.tm !== undefined && q.tm > 7) },
+    ];
+  }
   if (courseCode === 'AKK201') {
     return [
       { id: 'uts', label: 'Kuis UTS: Praktik Interaktif TM 1-7', items: AKK201_QUIZ_UTS },
@@ -132,7 +138,7 @@ export function getQuizSets(courseCode: string): { id: string; label: string; it
   if (courseCode === 'MNU108' || courseCode === 'MNM101' || courseCode === 'MNM201') {
     return [
       { id: 'uts', label: 'Kuis Praktik Pra-UTS Pengantar Manajemen (TM 1–7)', items: MNM101_QUIZ_UTS },
-      { id: 'uas', label: 'Kuis Praktik Pra-UAS Pengantar Manajemen (TM 9–14)', items: MNM101_QUIZ_UAS },
+      { id: 'uas', label: 'Kuis Praktik Pra-UAS Pengantar Manajemen (minggu 9–15)', items: MNM101_QUIZ_UAS },
       { id: 'all', label: 'Kompilasi Kuis Lengkap Pengantar Manajemen (14 TM)', items: MNM101_QUIZ },
     ];
   }
@@ -174,7 +180,7 @@ export function getQuizSets(courseCode: string): { id: string; label: string; it
   if (courseCode === 'AKA201') {
     return [
       { id: 'uts', label: 'Kuis Praktik Pra-UTS Pengauditan Berbasis Risiko I (TM 1–7)', items: AKA201_QUIZ_UTS },
-      { id: 'uas', label: 'Kuis Praktik Pra-UAS Pengauditan Berbasis Risiko I (TM 9–14)', items: AKA201_QUIZ_UAS },
+      { id: 'uas', label: 'Kuis Praktik Pra-UAS Pengauditan Berbasis Risiko I (minggu 9–15)', items: AKA201_QUIZ_UAS },
       { id: 'all', label: 'Kompilasi Kuis Lengkap Pengauditan I (14 TM)', items: AKA201_QUIZ },
     ];
   }

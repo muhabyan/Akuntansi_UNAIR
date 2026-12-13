@@ -90,6 +90,16 @@ interface PerpajakanUasSource {
   }>;
 }
 
+const accountingOpeners: Record<number, string> = {
+  1: "Pemilik menyetor modal dan membeli peralatan. Telusuri dampaknya pada aset, liabilitas, dan ekuitas sebelum menyusun laporan.",
+  2: "Mulai dari bukti transaksi, tentukan dua akun yang berubah, lalu ikuti nilainya dari jurnal ke buku besar dan neraca saldo.",
+  3: "Kas sudah dibayar, tetapi manfaatnya baru terpakai sebagian. Berapa yang menjadi beban periode ini dan berapa yang masih menjadi aset?",
+  4: "Setelah penyesuaian, akun mana yang harus kembali ke nol? Ikuti perpindahan laba ke ekuitas dan periksa neraca saldo setelah penutupan.",
+  5: "Satu penjualan barang bisa mengubah pendapatan dan persediaan sekaligus. Pisahkan harga jual dari biaya barang yang keluar.",
+  6: "Dua kelompok barang dibeli dengan harga berbeda. Bandingkan dampak pemilihan metode biaya pada persediaan akhir dan laba kotor.",
+  7: "Saldo kas di buku dan di bank berbeda. Tentukan selisih yang cukup direkonsiliasi dan selisih yang memerlukan jurnal.",
+};
+
 function buildAkk106Readings(akdasPraUTS: AkdasSource): Record<number, Reading> {
   const readings: Record<number, Reading> = {};
   akdasPraUTS.meetings.forEach((meeting) => {
@@ -183,7 +193,7 @@ function buildAkk106Readings(akdasPraUTS: AkdasSource): Record<number, Reading> 
       tm: meeting.meeting,
       title: meeting.title,
       ref: meeting.references?.join(', '),
-      intro: meeting.topicGroup,
+      intro: accountingOpeners[meeting.meeting] ?? meeting.topicGroup,
       objectives: meeting.learningObjectives,
       blocks
     };
@@ -464,6 +474,23 @@ function buildAkbiFormulaBank(readings: Record<number, Reading>, reviews: Partia
   ];
 }
 
+const taxOpeners: Record<number, string> = {
+  1: "Ketika pemerintah mengubah pajak, apa yang terjadi pada penerimaan dan perilaku masyarakat? Hubungkan fungsi pajak dengan tujuan kebijakan fiskal.",
+  2: "Dua orang membayar jumlah pajak berbeda. Telusuri dasar pengenaan, struktur tarif, dan pihak yang melakukan pemungutan sebelum membandingkan bebannya.",
+  3: "Seseorang bekerja di satu negara dan menerima penghasilan dari negara lain. Petakan domisili, sumber penghasilan, dan perjanjian yang relevan.",
+  4: "Mulai dari tiga pertanyaan. Siapa pihak yang dikenai pajak, apa objeknya, dan bagaimana identitas perpajakannya dicatat?",
+  5: "Setoran sudah dilakukan, tetapi apakah SPT juga sudah diterima? Cocokkan masa pajak dan bukti setiap tahap.",
+  6: "Ikuti jejak satu transaksi dari pencatatan sampai pelaporan digital. Di mana kesalahan input bisa muncul dan bagaimana cara mendeteksinya?",
+  7: "Dari catatan penjualan harian, data apa yang masih dibutuhkan untuk menelusuri biaya, aset, dan utang usaha?",
+  8: "Bandingkan tujuan penelitian, pemeriksaan, dan penyidikan. Gunakan jenis bukti serta hasil setiap proses untuk membedakannya.",
+  9: "Mulai dari selisih antara pajak terutang dan kredit pajak. Tentukan dokumen yang diterima, dasar koreksi, dan kemungkinan tindak lanjut.",
+  10: "Identifikasi keputusan atau tindakan yang dipersoalkan sebelum memilih jalur sengketa. Periksa pihak tujuan, tenggat, dan dokumen pendukung.",
+  11: "Perhatikan tanggal penyampaian dan pemberitahuan surat. Gunakan peristiwa yang tepat sebagai titik awal setiap tenggat penagihan.",
+  12: "Mulai dari jenis dokumen, tujuan penggunaan, dan saat dokumen ditandatangani. Periksa ketiganya sebelum menilai kewajiban bea meterai.",
+  13: "Kelompokkan transaksi menurut objek pajak provinsi, pihak yang dibebani, dan dasar pengenaannya.",
+  14: "Bandingkan orang yang memiliki tanah dengan orang yang baru memperoleh hak atas tanah. Apa perbedaan peristiwa yang perlu dinilai untuk PBB-P2 dan BPHTB?",
+};
+
 function buildPjkContent(perpajakanPraUTS: PerpajakanUtsSource, perpajakanPraUAS: PerpajakanUasSource): LoadedCourseContent {
   const readings: Record<number, Reading> = {};
 
@@ -481,7 +508,7 @@ function buildPjkContent(perpajakanPraUTS: PerpajakanUtsSource, perpajakanPraUAS
       tm: block.order,
       title: block.title,
       ref: 'Regulasi s.d. Juni 2026',
-      intro: `Modul Perpajakan I Tatap Muka ${block.order}: ${block.topics?.join(', ') || block.title}.`,
+      intro: taxOpeners[block.order] ?? block.title,
       objectives: block.topics || [],
       blocks: parsedBlocks
     };
@@ -526,7 +553,7 @@ function buildPjkContent(perpajakanPraUTS: PerpajakanUtsSource, perpajakanPraUAS
       tm: module.tm,
       title: module.title,
       ref: `Regulasi s.d. ${perpajakanPraUAS.dateBasis || 'Juni 2026'}`,
-      intro: `Modul Perpajakan I Tatap Muka ${module.tm} — sinkron dari materi kompilasi TM8-14 berbasis regulasi s.d. ${perpajakanPraUAS.dateBasis || 'Juni 2026'}.`,
+      intro: taxOpeners[module.tm] ?? module.title,
       objectives: [],
       blocks
     };
@@ -676,8 +703,12 @@ async function resolveCourseContent(courseCode: string): Promise<LoadedCourseCon
       return { readings: module.MAS122_READINGS, reviews: module.MAS122_REVIEW_READINGS };
     }
     case 'AKK106': {
-      const module = await import('../akdas/akdasPraUTS');
-      return { readings: buildAkk106Readings(module.akdasPraUTS as AkdasSource), reviews: {} };
+      const [{ akdasPraUTS }, { akdasPraUAS }] = await Promise.all([
+        import('../akdas/akdasPraUTS'),
+        import('../akdas/akdasPraUAS'),
+      ]);
+      const meetings = [...akdasPraUTS.meetings, ...akdasPraUAS.meetings];
+      return { readings: buildAkk106Readings({ meetings }), reviews: {} };
     }
     case 'PJK201': {
       const [praUts, praUas, pjkReview] = await Promise.all([
@@ -778,7 +809,14 @@ const contentCache = new Map<string, Promise<LoadedCourseContent>>();
 export function loadCourseContent(courseCode: string): Promise<LoadedCourseContent> {
   const cached = contentCache.get(courseCode);
   if (cached) return cached;
-  const promise = resolveCourseContent(courseCode).then(normalizePostUtsContent).catch((error: unknown) => {
+  const promise = resolveCourseContent(courseCode).then(normalizePostUtsContent).then(async content => {
+    if (!Object.keys(content.readings).length) return content;
+    const { withPractice } = await import('./appliedPractice');
+    const enriched = withPractice(courseCode, content);
+    if (courseCode !== 'AKK202' && courseCode !== 'SII306') return enriched;
+    const { examReview } = await import('./examReview');
+    return { ...enriched, reviews: { ...enriched.reviews, uas: examReview[courseCode] } };
+  }).catch((error: unknown) => {
     contentCache.delete(courseCode);
     throw error;
   });

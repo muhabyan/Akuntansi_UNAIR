@@ -368,7 +368,7 @@ export const TM11_READING: Reading = {
               "debit": "HKD750.000"
             },
             {
-              "account": "Unrealized Holding Gain - Income",
+              "account": "Unrealized Holding Gain or Loss - Income",
               "credit": "HKD750.000",
               "isCredit": true
             }

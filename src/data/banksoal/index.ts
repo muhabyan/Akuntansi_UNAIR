@@ -18,6 +18,14 @@ export interface BankSoalCatalogEntry {
 }
 
 const CATALOG: Record<string, BankSoalCatalogEntry> = {
+  AKK106: { code: 'AKK106', count: 14, loader: 'non-pte' },
+  AKK202: { code: 'AKK202', count: 23, loader: 'non-pte' },
+  MNU108: { code: 'MNU108', count: 21, loader: 'non-pte' },
+  AKK203: { code: 'AKK203', count: 21, loader: 'non-pte' },
+  SII306: { code: 'SII306', count: 14, loader: 'non-pte' },
+  PJK301: { code: 'PJK301', count: 21, loader: 'non-pte' },
+  MNK102: { code: 'MNK102', count: 22, loader: 'non-pte' },
+  AKA201: { code: 'AKA201', count: 42, loader: 'non-pte' },
   AKK201: { code: 'AKK201', count: 33, loader: 'non-pte' },
   AKM201: { code: 'AKM201', count: 51, loader: 'non-pte' },
   PJK201: { code: 'PJK201', count: 80, loader: 'non-pte' },

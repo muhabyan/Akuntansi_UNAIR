@@ -389,26 +389,51 @@ export const TM1_READING: Reading = {
       kind: 'example',
       title: 'Interest-Free Loan Grant',
       blocks: [
-        { kind: 'p', text: 'Pinjaman pemerintah USD 10.000.000, 10 tahun, bunga 0%, dengan suku bunga pasar 9%. Nilai kini USD 6.499.300; manfaat hibah USD 3.500.700. Amortisasi tahunan yang diverifikasi: USD 584.937.' },
+        { kind: 'p', text: 'Pemerintah meminjamkan USD 10.000.000 tanpa bunga. Seluruh pokok dibayar pada akhir tahun ke-10. Suku bunga pasar efektif 9% per tahun. Dalam ilustrasi ini perusahaan memiliki keyakinan memadai bahwa syarat hibah akan dipenuhi dan hibah mengompensasi biaya bunga (IAS 20 paragraf 7, 10A dan 12).' },
+        { kind: 'callout', variant: 'info', title: 'Periksa jumlah periode', text: 'Contoh TechSmart dalam Kieso IFRS edisi ke-5, Bab 9, contoh 3 tentang hibah biaya pinjaman (PDF hlm. 777) menyebut sepuluh tahun, tetapi memakai faktor 0,64993 untuk lima tahun. Angka USD 6.499.300 dalam buku berasal dari faktor lima tahun itu. Bandingkan dua dasar perhitungan berikut. Gunakan satu dasar saja untuk seluruh jurnal.' },
+        {
+          kind: 'table',
+          headers: ['Pos (USD)', 'Angka cetak Kieso, hlm. 777', 'Sesuai tenor 10 tahun'],
+          rows: [
+            ['Faktor nilai kini pada 9%', '0,64993 (5 tahun)', '1 / (1,09)^10'],
+            ['Nilai awal utang wesel', '6.499.300', '4.224.108'],
+            ['Hibah tangguhan', '3.500.700', '5.775.892'],
+            ['Beban bunga tahun pertama', '584.937', '380.170'],
+            ['Pendapatan hibah tahun pertama', '584.937', '380.170'],
+          ],
+        },
         {
           kind: 'journal',
-          caption: 'Pengakuan awal pinjaman dan hibah',
+          caption: 'Mengikuti angka cetak. Penerimaan kas untuk pinjaman dan hibah dicatat dalam dua bagian.',
+          lines: [
+            { account: 'Cash', debit: '$6.499.300' },
+            { account: 'Notes Payable', credit: '$6.499.300', isCredit: true },
+            { account: 'Cash', debit: '$3.500.700' },
+            { account: 'Deferred Grant Revenue', credit: '$3.500.700', isCredit: true }
+          ]
+        },
+        { kind: 'p', text: 'Dalam kedua cara, kas yang diterima tetap USD 10.000.000. Perbedaannya ada pada pembagian antara utang dan hibah. Untuk latihan berikut, gunakan tenor sepuluh tahun yang tertulis pada soal.' },
+        { kind: 'p', text: 'Nilai kini = USD 10.000.000 ÷ (1,09)¹⁰ ≈ USD 4.224.108. Selisih antara kas yang diterima dan nilai kini pinjaman menjadi hibah tangguhan sebesar USD 5.775.892. Semua angka jurnal dibulatkan ke dolar terdekat.' },
+        {
+          kind: 'journal',
+          caption: 'Tenor 10 tahun. Pengakuan awal pinjaman dan hibah dalam satu jurnal.',
           lines: [
             { account: 'Cash', debit: '$10.000.000' },
-            { account: 'Loan Payable', credit: '$6.499.300', isCredit: true },
-            { account: 'Deferred Grant Revenue', credit: '$3.500.700', isCredit: true }
+            { account: 'Notes Payable', credit: '$4.224.108', isCredit: true },
+            { account: 'Deferred Grant Revenue', credit: '$5.775.892', isCredit: true }
           ]
         },
         {
           kind: 'journal',
-          caption: 'Pengakuan tahunan: dampak neto laba rugi $0',
+          caption: 'Akhir tahun pertama. Bunga efektif dan pendapatan hibah saling mengimbangi.',
           lines: [
-            { account: 'Interest Expense', debit: '$584.937' },
-            { account: 'Deferred Grant Revenue', debit: '$584.937' },
-            { account: 'Loan Payable', credit: '$584.937', isCredit: true },
-            { account: 'Grant Revenue', credit: '$584.937', isCredit: true }
+            { account: 'Interest Expense', debit: '$380.170' },
+            { account: 'Notes Payable', credit: '$380.170', isCredit: true },
+            { account: 'Deferred Grant Revenue', debit: '$380.170' },
+            { account: 'Grant Revenue', credit: '$380.170', isCredit: true }
           ]
-        }
+        },
+        { kind: 'p', text: 'Bunga tahun pertama = 9% × USD 4.224.108 ≈ USD 380.170. Saldo pinjaman menjadi USD 4.604.278. Tahun kedua, bunga naik menjadi USD 414.385 karena dasar pengenaannya bertambah. Pada akhir tahun ke-10 sebelum pelunasan, saldo pinjaman mencapai USD 10.000.000 dan saldo hibah tangguhan habis.' }
       ]
     },
     { kind: 'callout', variant: 'info', title: 'Donated assets', text: 'Aset yang diterima sebagai sumbangan diukur pada nilai wajar dengan kredit Grant Revenue. Jika entitas memberikan aset, akui Contribution Expense sebesar nilai wajar dan selisih antara nilai wajar serta nilai buku sebagai gain/loss disposal.' },

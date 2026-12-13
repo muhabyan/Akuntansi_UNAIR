@@ -497,7 +497,7 @@ export const SEMESTERS: Semester[] = [
           {
             code: 'AKK106', newCode: 'FEB25603003', name: 'Akuntansi Keuangan Dasar', sks: 3, iconKey: 'calculator',
             references: AKK106_REF,
-            materiTM1_7: AKK106_TM1_7, materiTM8_14: AKK106_TM8_14, flashcardCount: 84, featureBadge: 'Flashcard + Modul Belajar'
+            materiTM1_7: AKK106_TM1_7, materiTM8_14: AKK106_TM8_14, flashcardCount: 84, featureBadge: 'Flashcard + Bank Soal + Kuis'
           },
         ],
       },
