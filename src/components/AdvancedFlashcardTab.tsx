@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { BookOpenCheck, Filter, Layers3, Star } from 'lucide-react';
 import FlashcardDeck from './FlashcardDeck';
 import type { Course, FlashcardPhase, FlashcardCategory, AdvancedStudyCard } from '../types';
-import { offersMeetingPractice } from './course/practiceEdition';
+import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
 import '../styles/semester-three-practice.css';
 
 const PHASE_OPTIONS: Array<{ value: 'all' | FlashcardPhase; label: string }> = [
@@ -11,12 +11,9 @@ const PHASE_OPTIONS: Array<{ value: 'all' | FlashcardPhase; label: string }> = [
   { value: 'pra-uas', label: 'Pra-UAS · TM 8–14' },
 ];
 
-export default function AdvancedFlashcardTab({ course, cards, initialPhase }: { course: Course; cards: AdvancedStudyCard[]; initialPhase?: 'uts' | 'uas' }) {
-  const semesterPractice = offersMeetingPractice(course.code);
-  const [phase, setPhase] = useState<'all' | FlashcardPhase>(() => {
-    const requested = initialPhase === 'uas' ? 'pra-uas' : initialPhase === 'uts' ? 'pra-uts' : 'all';
-    return cards.some(card => card.phase === requested) ? requested : 'all';
-  });
+export default function AdvancedFlashcardTab({ course, cards }: { course: Course, cards: AdvancedStudyCard[] }) {
+  const semesterPractice = usesSemesterThreePractice(course.code);
+  const [phase, setPhase] = useState<'all' | FlashcardPhase>('all');
   const [tm, setTm] = useState<'all' | number>('all');
   const [category, setCategory] = useState<'all' | FlashcardCategory>('all');
   const [showStarredOnly, setShowStarredOnly] = useState(false);

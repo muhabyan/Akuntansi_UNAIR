@@ -80,15 +80,12 @@ export default defineConfig({
     malformedUriGuard(),
     react(),
     VitePWA({
-      // The client registers directly. The autoUpdate helper would reload active quizzes.
-      injectRegister: false,
-      strategies: 'injectManifest',
-      srcDir: 'src',
-      filename: 'sw.js',
+      registerType: 'prompt',
       includeAssets: ['brand/akuntansihub-icon.svg', 'brand/kanit-medium.woff2', 'brand/inter.woff2'],
-      injectManifest: {
-        globPatterns: ['index.html', 'assets/**/*.{js,css,woff2}'],
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      workbox: {
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        navigateFallbackDenylist: [/^\/arsip-uas/],
       },
       manifest: {
         name: 'AkuntansiHub | S1 Akuntansi FEB UNAIR',

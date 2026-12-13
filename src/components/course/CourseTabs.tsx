@@ -13,7 +13,6 @@ interface CourseTabsProps<Id extends string> {
 
 export default function CourseTabs<Id extends string>({ tabs, learningIds, activeTab, onTabChange, searchQuery }: CourseTabsProps<Id>) {
   const selector = useId();
-  const phaseName = (id: Id) => id === 'pra_uts' ? 'UTS' : id === 'pra_uas' ? 'UAS' : '';
   const groups = [
     { title: 'Materi pertemuan', tabs: tabs.filter(tab => learningIds.includes(tab.id)) },
     { title: 'Latihan dan sumber', tabs: tabs.filter(tab => !learningIds.includes(tab.id)) },
@@ -28,7 +27,7 @@ export default function CourseTabs<Id extends string>({ tabs, learningIds, activ
         }}>
           {searchQuery && <option value="" disabled>Hasil pencarian</option>}
           {groups.map(group => group.tabs.length > 0 && <optgroup key={group.title} label={group.title}>
-            {group.tabs.map(tab => <option key={tab.id} value={tab.id}>{phaseName(tab.id) && `${phaseName(tab.id)} · `}{tab.label}</option>)}
+            {group.tabs.map(tab => <option key={tab.id} value={tab.id}>{tab.label}</option>)}
           </optgroup>)}
         </select>
       </label>
@@ -38,7 +37,7 @@ export default function CourseTabs<Id extends string>({ tabs, learningIds, activ
           <p>{group.title}</p>
           {group.tabs.map(tab => <button key={tab.id} type="button" onClick={() => onTabChange(tab.id)}
             aria-current={!searchQuery && activeTab === tab.id ? 'page' : undefined}>
-            {tab.icon}<span>{tab.label}</span>{phaseName(tab.id) && <small className="folio-phase">{phaseName(tab.id)}</small>}
+            {tab.icon}<span>{tab.label}</span>
           </button>)}
         </div>)}
       </div>

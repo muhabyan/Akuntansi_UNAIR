@@ -497,7 +497,7 @@ export const SEMESTERS: Semester[] = [
           {
             code: 'AKK106', newCode: 'FEB25603003', name: 'Akuntansi Keuangan Dasar', sks: 3, iconKey: 'calculator',
             references: AKK106_REF,
-            materiTM1_7: AKK106_TM1_7, materiTM8_14: AKK106_TM8_14, flashcardCount: 84, featureBadge: 'Flashcard + Bank Soal + Kuis'
+            materiTM1_7: AKK106_TM1_7, materiTM8_14: AKK106_TM8_14, flashcardCount: 84, featureBadge: 'Flashcard + Modul Belajar'
           },
         ],
       },
@@ -696,7 +696,7 @@ export const SEMESTERS: Semester[] = [
             code: 'MNU307', name: 'Manajemen Strategik', sks: 3, iconKey: 'briefcase', prasyarat: 'MNU101 (L)',
             references: MNU307_REF,
             materiTM1_7: MNU307_TM1_7, materiTM8_14: MNU307_TM8_14,
-            flashcardCount: 218, featureBadge: 'Flashcard + Bank Soal + Kuis',
+            flashcardCount: 176, featureBadge: 'Flashcard + Bank Soal + Kuis',
           },
           { code: 'AKA306', name: 'Pengantar Praktik Pengauditan', sks: 3, iconKey: 'award', prasyarat: 'AKA202 (T)', materiTM1_7: [], materiTM8_14: [] },
           { code: 'AKS301', name: 'Accounting Data Analytics', sks: 3, iconKey: 'chart', prasyarat: 'SII203 (T)', materiTM1_7: [], materiTM8_14: [] },

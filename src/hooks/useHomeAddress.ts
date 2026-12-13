@@ -15,14 +15,12 @@ export function useHomeAddress(enabled: boolean) {
   useLayoutEffect(() => {
     if (!enabled) return;
     let frame = 0;
-    const goToHash = (event?: HashChangeEvent) => {
-      const behavior = event && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'smooth' : 'instant';
+    const goToHash = () => {
       const id = window.location.hash.slice(1);
       if (!id || id === 'beranda' || id === 'home-top') {
-        window.scrollTo({ top: 0, behavior });
+        window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (sections.some(([slug, target]) => slug === id || target === id)) {
-        document.getElementById(homeAnchor(id))?.scrollIntoView({ block: 'start', behavior });
+        document.getElementById(homeAnchor(id))?.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     };
     const updateAddress = () => {

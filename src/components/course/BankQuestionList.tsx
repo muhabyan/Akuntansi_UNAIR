@@ -6,10 +6,9 @@ const PteBankSoalTab = lazy(() => import('../PteBankSoalTab'));
 
 interface BankQuestionListProps {
   course: Course;
-  initialPhase?: 'uts' | 'uas';
 }
 
-export default function BankQuestionList({ course, initialPhase }: BankQuestionListProps) {
+export default function BankQuestionList({ course }: BankQuestionListProps) {
   return (
     <div className="animate-fade-in-up">
       <Suspense
@@ -20,7 +19,7 @@ export default function BankQuestionList({ course, initialPhase }: BankQuestionL
           </div>
         }
       >
-        {course.code === 'EKT109' ? <PteBankSoalTab /> : <BankSoalTab course={course} initialPhase={initialPhase} />}
+        {course.code === 'EKT109' ? <PteBankSoalTab /> : <BankSoalTab course={course} />}
       </Suspense>
     </div>
   );

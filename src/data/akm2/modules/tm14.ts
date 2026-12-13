@@ -252,7 +252,7 @@ export const TM14_READING: Reading = {
           "caption": "Kieso IFRS 5e, halaman PDF 1377-1378.",
           "lines": [
             {
-              "account": "Unrealized Holding Gain or Loss - Equity",
+              "account": "Unrealized Holding Loss - OCI",
               "debit": "£1.732"
             },
             {

@@ -1,4 +1,3 @@
-import StudyUtilityDock from './StudyUtilityDock';
 import { useState, useEffect, useCallback } from 'react';
 import { Play, Pause, RotateCcw, Timer, X, Coffee, Brain } from 'lucide-react';
 import { useDraggableWidget } from '../hooks/useDraggableWidget';
@@ -118,8 +117,6 @@ export default function PomodoroTimer() {
 
   return (
     <>
-      <StudyUtilityDock timer={{ time: formatTime(timeLeft), running: isRunning, focus: mode === 'focus',
-        progress, toggle: toggleTimer, reset: resetTimer, showFull: openPanel }} />
       {/* Expanded Panel */}
       <div 
         id="pomodoro-panel"

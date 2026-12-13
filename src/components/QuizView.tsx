@@ -1,4 +1,3 @@
-import { studentCopy, teachingNumber } from '../lib/meetingNumber';
 // =============================================================
 // src/components/QuizView.tsx
 // Kuis interaktif: pilihan, multi-select, isian teks dan angka laporan,
@@ -13,14 +12,13 @@ import type { Course, QuizQuestion } from '../types';
 import { getQuizDatasetFingerprint, isQuizResponseCorrect, normalizeQuizNumber } from '../lib/quizExamIntegrity';
 import { getExamSessionKey, readStoredExamSession, saveStoredExamSession } from '../data/quizSession';
 import { renderText } from './course/MarkdownContent';
-import { offersMeetingPractice } from './course/practiceEdition';
+import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
 import '../styles/semester-three-practice.css';
 
 interface QuizViewProps {
   course: Course;
   mode: 'exam' | 'practice';
   quizSetsOverride?: QuizSet[];
-  initialSetId?: string;
   selectedSetId?: string;
   onSelectedSetIdChange?: (setId: string) => void;
 }
@@ -44,7 +42,7 @@ function formatTimeLeft(totalSeconds: number): string {
 }
 
 function getExamDurationSeconds(courseCode: string, setId: string): number {
-  if (offersMeetingPractice(courseCode) && /^tm-\d+$/.test(setId)) return 20 * 60;
+  if (usesSemesterThreePractice(courseCode) && /^tm-\d+$/.test(setId)) return 20 * 60;
   if (courseCode === 'AKM201' && ['uts', 'uas'].includes(setId)) return AKBI_EXAM_DURATION_SECONDS;
   return DEFAULT_EXAM_DURATION_SECONDS;
 }
@@ -219,18 +217,15 @@ export default function QuizView({
   course,
   mode,
   quizSetsOverride,
-  initialSetId,
   selectedSetId,
   onSelectedSetIdChange,
 }: QuizViewProps) {
-  const registeredQuizSets = useMemo(() => studentCopy(course.code,getQuizSets(course.code)),  [course.code]);
-  const semesterPractice = offersMeetingPractice(course.code) && !quizSetsOverride;
+  const registeredQuizSets = useMemo(() => getQuizSets(course.code), [course.code]);
+  const semesterPractice = usesSemesterThreePractice(course.code) && !quizSetsOverride;
   const meetingSets = useMemo(() => {
     if (!semesterPractice) return [];
     const groups = new Map<number, QuizQuestion[]>();
-    const compilation = registeredQuizSets.find(set => set.id === 'all');
-    const questions = compilation?.items ?? registeredQuizSets
-      .filter(set => set.id === 'uts' || set.id === 'uas').flatMap(set => set.items);
+    const questions = registeredQuizSets.find(set => set.id === 'all')?.items ?? [];
     for (const question of questions) {
       if (question.tm === undefined) continue;
       const group = groups.get(question.tm) ?? [];
@@ -239,12 +234,12 @@ export default function QuizView({
     }
     return [...groups.entries()].sort(([a], [b]) => a - b).map(([tm, items]) => ({
       id: `tm-${tm}`,
-      label: `TM ${teachingNumber(course.code,tm)}`,
+      label: `TM ${tm}`,
       items,
     }));
-  }, [registeredQuizSets, semesterPractice, course.code]);
+  }, [registeredQuizSets, semesterPractice]);
   const quizSets = useMemo(() => quizSetsOverride ?? [...registeredQuizSets, ...meetingSets], [quizSetsOverride, registeredQuizSets, meetingSets]);
-  const defaultSetId = quizSets.find(set => set.id === initialSetId)?.id ?? quizSets[0]?.id ?? 'all';
+  const defaultSetId = quizSets[0]?.id ?? 'all';
   const [activeSetId, setActiveSetId] = useState<string>(defaultSetId);
   const validControlledSetId = selectedSetId !== undefined && quizSets.some((set) => set.id === selectedSetId)
     ? selectedSetId
@@ -548,7 +543,7 @@ export default function QuizView({
       const confirmed = window.confirm('Pindah set akan menghapus jawaban dan timer pada set aktif. Lanjutkan?');
       if (!confirmed) return;
     }
-    if (validControlledSetId === undefined) setActiveSetId(id);
+    if (selectedSetId === undefined) setActiveSetId(id);
     onSelectedSetIdChange?.(id);
     setPicks({});
     setFillAnswers({});

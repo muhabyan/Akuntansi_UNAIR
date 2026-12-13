@@ -1,9 +1,7 @@
 // src/data/banksoal/mnu307.ts
-// Bank soal Manajemen Strategik (MNU307). Dua kasus per pertemuan.
+// Bank soal kasus Manajemen Stratejik (MNU307): 14 kasus TM 1–7 (dua kasus per TM, perusahaan rekaan).
 // Sumber: Dess dkk. (2024) Ch. 1–12; Kim & Mauborgne (2005); Kaplan & Norton (2004).
 import type { BankSoal } from '../../types';
-import { MNU307_BANK_UAS } from './mnu307Uas';
-export { MNU307_BANK_UAS };
 
 export const MNU307_BANK_UTS: BankSoal[] = [
   {
@@ -431,4 +429,4 @@ export const MNU307_BANK_UTS: BankSoal[] = [
   }
 ];
 
-export const MNU307_BANK: BankSoal[] = [...MNU307_BANK_UTS, ...MNU307_BANK_UAS];
+export const MNU307_BANK: BankSoal[] = [...MNU307_BANK_UTS];

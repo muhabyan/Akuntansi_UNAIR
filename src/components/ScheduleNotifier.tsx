@@ -1,4 +1,3 @@
-import { teachingNumber } from '../lib/meetingNumber';
 import { useEffect } from 'react';
 import { localScheduleDate, scheduleTimestamp, useStudySchedule } from '../hooks/useStudySchedule';
 import { useNotification } from '../contexts/NotificationContext';
@@ -47,7 +46,7 @@ export default function ScheduleNotifier() {
         const tm = schedule.activity_id.startsWith('tm-')
           ? readingMeeting(`tm=${encodeURIComponent(schedule.activity_id.slice(3))}`) : null;
         const coursePath = `/course/${encodeURIComponent(schedule.course_code)}`;
-        const activity = tm ? `TM ${teachingNumber(schedule.course_code,tm)}` : activityLabels[schedule.activity_id] ?? 'Sesi belajar';
+        const activity = tm ? `TM ${tm}` : activityLabels[schedule.activity_id] ?? 'Sesi belajar';
         const day = schedule.date === localScheduleDate() ? 'Hari ini' : 'Besok';
         addNotification({
           type: 'schedule',

@@ -1,4 +1,3 @@
-import { teachingNumber } from '../lib/meetingNumber';
 // =============================================================
 // src/components/SearchBar.tsx
 // Pencarian mata kuliah + materi (tanpa backend). Memfilter ALL_COURSES.
@@ -10,13 +9,6 @@ import { courseHasDraftReadings } from '../data/courses/readingPublication';
 import { CourseIcon } from '../lib/icons';
 import type { Course, Material } from '../types';
 
-const synonyms: Record<string,string[]> = {
-  piutang: ['receivable'], utang: ['liabilit', 'payable', 'debt'], persediaan: ['inventor'],
-  obligasi: ['bond'], kas: ['cash'], sewa: ['leas'], penyusutan: ['depreciat'],
-  saham: ['share', 'equity'], aset: ['asset'], pendapatan: ['revenue'], investasi: ['investmen'],
-  biaya: ['cost'], akm: ['akuntansi keuangan menengah'], sia: ['sistem informasi akuntansi'],
-  pbr: ['pengauditan berbasis risiko'], asp: ['akuntansi sektor publik'],
-};
 interface SearchResult {
   course: Course;
   semesterTitle: string;
@@ -50,7 +42,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
     if (value.length < 2) return [];
     const words = value.split(/\s+/);
     const meeting = /\btm\s*(\d{1,2})\b/.exec(value);
-    const matches = (text: string) => words.every(word => text.includes(word) || Boolean(Array.isArray(synonyms[word]) && synonyms[word].some(term => text.includes(term))));
+    const matches = (text: string) => words.every(word => text.includes(word));
     const courseResults: SearchResult[] = [];
     const materialResults: SearchResult[] = [];
 
@@ -61,9 +53,9 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
 
       if (courseHasDraftReadings(course.code)) continue;
       for (const material of [...(course.materiTM1_7 ?? []), ...(course.materiTM8_14 ?? [])]) {
-        if (meeting && teachingNumber(course.code,material.tm) !== Number(meeting[1])) continue;
+        if (meeting && material.tm !== Number(meeting[1])) continue;
         const title = material.title.toLowerCase();
-        if (matches(title) || (!inCourse && matches(`${courseText} ${title} tm ${teachingNumber(course.code,material.tm)} tm${teachingNumber(course.code,material.tm)}`))) {
+        if (matches(title) || (!inCourse && matches(`${courseText} ${title} tm ${material.tm} tm${material.tm}`))) {
           materialResults.push({ course, semesterTitle, material });
         }
       }
@@ -81,7 +73,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
   };
 
   const handleKeys = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!showResults || event.currentTarget.closest('#navbar-compact-search') && event.key === 'Escape') return;
+    if (!showResults) return;
     if (event.key === 'Enter' && event.target === inputRef.current && results.length === 1) {
       event.preventDefault();
       select(results[0]);
@@ -128,7 +120,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          placeholder="Cari mata kuliah atau topik…"
+          placeholder="Cari mata kuliah / topik…"
           className="w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:text-muted"
         />
         {query && (
@@ -169,7 +161,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
                       {result.material?.title ?? result.course.name}
                     </span>
                     <span className="mt-0.5 block text-xs leading-snug text-secondary">
-                      {result.material ? `${result.course.name} · Pertemuan ${teachingNumber(result.course.code,result.material.tm)}` : `${result.semesterTitle} · ${result.course.code}`}
+                      {result.material ? `${result.course.name} · Pertemuan ${result.material.tm}` : `${result.semesterTitle} · ${result.course.code}`}
                     </span>
                   </span>
                   <ChevronRight size={15} aria-hidden="true" className="shrink-0 text-muted" />

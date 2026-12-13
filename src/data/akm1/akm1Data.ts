@@ -5658,8 +5658,8 @@ const tm12: Reading = {
     {
       kind: "callout",
       variant: "info",
-      title: "Pohon dan buah memiliki dasar pengukuran berbeda",
-      text: "Pohon apel yang digunakan untuk menghasilkan buah selama beberapa periode dan hampir tidak mungkin dijual selain sebagai sisa termasuk tanaman produktif (IAS 16). Buah yang tumbuh pada pohon itu termasuk aset biologis (IAS 41). Setelah panen, persediaan buah mengikuti IAS 2.",
+      title: "Catatan kelas tambahan",
+      text: "Blok ini adalah pengayaan praktik yang konsisten dengan Kieso IFRS Chapter 8 untuk memperjelas valuation bases khusus, tanpa mengganti materi inti LCNRV, write-down, recovery, dan purchase commitment.",
     },
     { kind: "h3", text: "Biological Asset vs Agricultural Produce" },
     {
@@ -5667,19 +5667,14 @@ const tm12: Reading = {
       headers: ["Item", "Klasifikasi", "Perlakuan umum"],
       rows: [
         [
-          "Pohon apel produktif",
-          "Aset tetap",
-          "Dengan model biaya, gunakan biaya perolehan dikurangi akumulasi penyusutan dan rugi penurunan nilai.",
-        ],
-        [
-          "Buah yang masih tumbuh di pohon",
-          "Aset biologis",
-          "Ukur pada nilai wajar dikurangi biaya untuk menjual. Perubahannya masuk laba rugi.",
+          "Pohon/sapi/tanaman hidup sebelum panen",
+          "Biological asset",
+          "Diukur pada fair value less costs to sell sesuai ketentuan IFRS terkait biological assets.",
         ],
         [
           "Buah/susu/hasil panen pada saat dipanen",
           "Agricultural produce",
-          "Nilai wajar dikurangi biaya untuk menjual pada tanggal panen menjadi biaya awal persediaan.",
+          "Pada saat panen menjadi dasar pencatatan awal inventory.",
         ],
         [
           "Produk setelah dipanen dan siap dijual/diolah",
@@ -5691,27 +5686,23 @@ const tm12: Reading = {
         "Pemisahan ini mencegah kesalahan mencampur aset biologis dengan persediaan hasil panen.",
     },
     {
-      kind: "p",
-      text: "FreshGarden membeli pohon apel produktif tanpa buah seharga Rp300.000.000 tunai. Gunakan model biaya dan abaikan penyusutan serta penurunan nilai dalam latihan ini. Tepat sebelum panen pertama, nilai wajar seluruh buah dikurangi biaya untuk menjual mencapai Rp70.000.000. Buah senilai Rp65.000.000 dipanen lalu seluruh hasil panen dijual tunai Rp67.000.000. Sisa buah masih tumbuh di pohon.",
-    },
-    {
       kind: "table-fill",
       spec: {
-        title: "FreshGarden - Pohon, buah, dan hasil panen",
+        title: "FreshGarden — Biological Asset dan Agricultural Produce",
         instruction:
-          "Hitung nilai pohon, perubahan nilai buah sebelum panen, persediaan saat panen, penjualan, dan beban pokok penjualan.",
+          "Hitung carrying value pohon apel dan nilai awal inventory buah apel. Angka mengikuti catatan kelas sebagai latihan pengayaan.",
         currency: "Rp",
         headers: ["Output", "Jawaban"],
         rows: [
           {
             id: "fresh-net-change",
-            label: "Kenaikan nilai buah dari pembelian pohon sampai sesaat sebelum panen",
+            label: "Perubahan bersih biological asset",
             cells: [{ id: "fresh-net-change-a", answer: 70000000 }],
           },
           {
             id: "fresh-carrying",
-            label: "Nilai tercatat pohon apel setelah panen",
-            cells: [{ id: "fresh-carrying-a", answer: 300000000 }],
+            label: "Carrying value pohon apel pada 31 Januari 2025",
+            cells: [{ id: "fresh-carrying-a", answer: 370000000 }],
           },
           {
             id: "fresh-inventory",
@@ -5736,15 +5727,14 @@ const tm12: Reading = {
       spec: {
         title: "FreshGarden — Jurnal Pengayaan",
         instruction:
-          "Catat pembelian pohon, pertumbuhan buah, panen, penjualan, dan beban pokok penjualan. Nilai buah yang dipanen sudah tercakup dalam nilai buah sebelum panen.",
+          "Susun jurnal utama untuk pembelian biological asset, perubahan fair value bersih, pengakuan hasil panen sebagai inventory, dan penjualan hasil panen.",
         feedback:
-          "Saat panen, pindahkan Rp65.000.000 dari aset biologis ke persediaan. Sisa buah di pohon bernilai Rp5.000.000. Nilai pohon tetap Rp300.000.000 sesuai asumsi soal. Laba kotor penjualan buah Rp2.000.000 terpisah dari keuntungan pertumbuhan buah.",
+          "Pisahkan objek akuntansi: pohon apel tetap biological asset, sedangkan buah apel saat panen diakui sebagai inventory berdasarkan fair value less costs to sell.",
         currency: "Rp",
         accountChoices: [
-          "Tanaman produktif",
-          "Buah di pohon",
+          "Biological Asset",
           "Cash",
-          "Keuntungan perubahan nilai buah",
+          "Unrealized Holding Gain or Loss—Income",
           "Inventory",
           "Sales Revenue",
           "Cost of Goods Sold",
@@ -5753,7 +5743,7 @@ const tm12: Reading = {
           {
             id: "fresh-buy-dr",
             group: "Membeli pohon apel produktif",
-            account: "Tanaman produktif",
+            account: "Biological Asset",
             debit: 300000000,
           },
           {
@@ -5764,14 +5754,14 @@ const tm12: Reading = {
           },
           {
             id: "fresh-gain-dr",
-            group: "Menilai buah sebelum panen",
-            account: "Buah di pohon",
+            group: "Perubahan fair value bersih",
+            account: "Biological Asset",
             debit: 70000000,
           },
           {
             id: "fresh-gain-cr",
-            group: "Menilai buah sebelum panen",
-            account: "Keuntungan perubahan nilai buah",
+            group: "Perubahan fair value bersih",
+            account: "Unrealized Holding Gain or Loss—Income",
             credit: 70000000,
           },
           {
@@ -5783,7 +5773,7 @@ const tm12: Reading = {
           {
             id: "fresh-harvest-cr",
             group: "Mengakui buah apel saat panen",
-            account: "Buah di pohon",
+            account: "Unrealized Holding Gain or Loss—Income",
             credit: 65000000,
           },
           {

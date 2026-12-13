@@ -14,26 +14,15 @@ interface Props {
 }
 const titles = ['Dasar akuntansi', 'Akuntansi & bisnis', 'Keuangan & sistem', 'Audit & pelaporan', 'Teori & penelitian'];
 const wrap = (n: number, size: number) => ((n % size) + size) % size;
-// Printed curves are live vector paths. Keep the title and controls selectable.
-const covers = Array.from({length:8}, (_,n) => {
-  const paths: string[] = [];
-  for (let i=0; i<28; i++) {
-    const a=i/27;
-    const rx=28+a*65;
-    const ry=83-53*a;
-    paths.push('M '+(-rx)+' 0 a '+rx+' '+ry+' 0 1 0 '+(2*rx)+' 0 a '+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0');
-  }
-  return <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-    {paths.map((path,i) => <path key={i} d={path} transform={'rotate('+(n*23+i*(2+n*.8))+') translate('+(Math.cos(i*.12)*n*4)+' 0)'}/>)}
-  </svg>;
-});
+const posters = Array.from({ length: 8 }, (_, index) => '/brand/reels-v6/sem-' + (index + 1) + '.webp');
+const gifs = Array.from({ length: 8 }, (_, index) => '/brand/reels-v6/sem-' + (index + 1) + '.gif');
 function projectCard(width: number, height: number, left: number, right: number) {
   const stretch = left / right;
   const perspective = (stretch - 1) / width;
   const leftTop = (height - left) / 2;
   const rightTop = (height - right) / 2;
   const slope = (rightTop * stretch - leftTop) / width;
-  // Transform the whole card plane, including its artwork and text.
+  // Transform the whole card plane, including the GIF and live text.
   return `matrix3d(${stretch},${slope},0,${perspective},0,${left / height},0,0,0,0,1,0,0,${leftTop},0,1)`;
 }
 export default function SemesterGallery({ semesters, initialIndex, openIndex, onOpen }: Props) {
@@ -45,8 +34,6 @@ export default function SemesterGallery({ semesters, initialIndex, openIndex, on
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const hold = useRef(false), selected = useRef(openIndex), dragged = useRef(false);
-  const chooseAfterDrag = useRef(choose);
-  chooseAfterDrag.current = choose;
   hold.current = paused;
   selected.current = openIndex;
   const count = semesters.length;
@@ -133,7 +120,7 @@ export default function SemesterGallery({ semesters, initialIndex, openIndex, on
           offset += 50 * dt;
       }
       render();
-      if (visible && !disposed && ((!still && selected.current === null) || destination !== null || Math.abs(velocity) > .25 || drag))
+      if (visible && !disposed && (!still || destination !== null || Math.abs(velocity) > .25))
         frame = requestAnimationFrame(tick);
     }
     function wake() { if (!disposed && visible && !frame && !document.hidden)
@@ -187,10 +174,7 @@ export default function SemesterGallery({ semesters, initialIndex, openIndex, on
       delete stage.dataset.dragging;
       if (stage.hasPointerCapture?.(e.pointerId))
         stage.releasePointerCapture(e.pointerId);
-      if (dragged.current && e.type !== 'pointercancel') {
-        const nearest = wrap(Math.round((offset + velocity * .1) / 196), count);
-        chooseAfterDrag.current(nearest);
-      } else wake();
+      wake();
     }
     function enter() { hover = true; }
     function leave() { hover = false; wake(); }
@@ -238,26 +222,26 @@ export default function SemesterGallery({ semesters, initialIndex, openIndex, on
   }, [initialIndex, count]);
   useLayoutEffect(() => { syncPlayback.current(); }, [paused]);
   function choose(index: number) {
-    if (semesters[index].locked) {
-      select.current(selected.current ?? initialIndex);
-      return;
-    }
     select.current(index);
+    if (semesters[index].locked) return;
     onOpen(index);
   }
   return <div className="semester-reels">
 
   <div className="reel-band" ref={rail} role="group" aria-label="Katalog semester" aria-describedby="archive-gesture-hint">
-   {semesters.map((s, i) => <button key={s.id} type="button" tabIndex={-1} className="reel-card" data-volume={s.number} aria-label={"Buka " + s.title} aria-disabled={s.locked || undefined} aria-expanded={s.locked ? undefined : openIndex === i} onClick={e => { if (!e.detail || !dragged.current)
+   {semesters.map((s, i) => <button key={s.id} type="button" tabIndex={-1} className="reel-card" aria-label={s.title} aria-disabled={s.locked || undefined} aria-expanded={s.locked ? undefined : openIndex === i} onClick={e => { if (!e.detail || !dragged.current)
       choose(i); }}>
-    <span className="folio-spine" aria-hidden="true">{String(s.number).padStart(2, '0')}</span>
-    <span className="folio-orbit" data-spinning={onscreen && !paused && !reduced || undefined}>{covers[i]}</span>
+    <span className="reel-art" style={{ backgroundImage: 'url("' + posters[i] + '")' }}>
+      {onscreen && !paused && !reduced && <img className="reel-gif" src={gifs[i]} alt="" draggable={false} />}
+    </span>
+    <span className="reel-meta">
       <span className="reel-caption"><b>{s.title}</b><span>{s.locked ? 'Belum tersedia' : titles[i]}</span></span>
       <span className="reel-link" aria-hidden="true">{s.locked ? <LockKeyhole size={14}/> : <ArrowUpRight size={18}/>}</span>
+    </span>
    </button>)}
   </div>
   <div className="ah-shelf-controls" aria-label="Pilih semester">
-   {semesters.map((s, i) => <button key={s.id} type="button" aria-label={s.title + (s.locked ? ', belum tersedia' : '')} disabled={s.locked} aria-pressed={center === i} aria-controls="course-index" onClick={() => choose(i)}>{String(s.number).padStart(2, '0')}</button>)}
+   {semesters.map((s, i) => <button key={s.id} type="button" aria-label={s.title + (s.locked ? ', belum tersedia' : '')} aria-pressed={center === i} aria-controls="course-index" onClick={() => choose(i)}>{String(s.number).padStart(2, '0')}</button>)}
    {!reduced && <button className="reel-pause" type="button" aria-label={paused ? 'Putar katalog' : 'Jeda katalog'} aria-pressed={paused} onClick={() => setPaused(v => !v)}>{paused ? <Play size={15}/> : <Pause size={15}/>}</button>}
   </div>
  </div>;

@@ -15,8 +15,6 @@ import LearningScope from './course/LearningScope';
 import QuickPractice, { QuickPracticeLink } from './course/QuickPractice';
 import CourseHeader from './course/CourseHeader';
 import ReadingOutline, { buildReadingOutline } from './course/ReadingOutline';
-import ReaderPreferences, { useReaderPreferences } from './course/ReaderPreferences';
-import ConceptLab, { hasConceptLab } from './ConceptLab';
 import ReadingStudyPath, { studyBlockId } from './course/ReadingStudyPath';
 import '../styles/learning-reader.css';
 
@@ -195,10 +193,10 @@ function Block({ block }: { block: ContentBlock }) {
       );
     }
     case 'p':
-      return <p className="reading-ink text-gray-700 dark:text-gray-200 leading-[1.7] mb-3.5 text-[15px] [&_strong]:text-gray-900 dark:[&_strong]:text-white">{renderText(block.text)}</p>;
+      return <p className="text-gray-700 dark:text-gray-200 leading-[1.7] mb-3.5 text-[15px] [&_strong]:text-gray-900 dark:[&_strong]:text-white">{renderText(block.text)}</p>;
     case 'ul':
       return (
-        <ul className="reading-ink my-4 space-y-2.5 pl-1 text-[15px] leading-relaxed text-gray-700 dark:text-gray-200">
+        <ul className="my-4 space-y-2.5 pl-1 text-[15px] leading-relaxed text-gray-700 dark:text-gray-200">
           {block.items.map((it, i) => (
             <li key={i} className="flex items-start gap-2.5">
               <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500 dark:bg-blue-400" aria-hidden="true" />
@@ -209,7 +207,7 @@ function Block({ block }: { block: ContentBlock }) {
       );
     case 'ol':
       return (
-        <ol className="reading-ink my-4 space-y-2.5 pl-1 text-[15px] leading-relaxed text-gray-700 dark:text-gray-200">
+        <ol className="my-4 space-y-2.5 pl-1 text-[15px] leading-relaxed text-gray-700 dark:text-gray-200">
           {block.items.map((it, i) => (
             <li key={i} className="flex items-start gap-2.5">
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-mono text-[11px] font-bold border border-blue-200/60 dark:border-blue-800/60" aria-hidden="true">
@@ -365,8 +363,6 @@ function Block({ block }: { block: ContentBlock }) {
 }
 
 export default function ReadingView({ course, tm, onBack, onSelectTm }: ReadingViewProps) {
-  const appearance = useReaderPreferences();
-  const hasLab = hasConceptLab(course.code, tm);
   const [courseContent, setCourseContent] = useState<LoadedCourseContent | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -442,14 +438,10 @@ export default function ReadingView({ course, tm, onBack, onSelectTm }: ReadingV
   return (
     <LearningScope key={`${course.code}:${tm}`} courseCode={course.code} tm={tm} reading={reading}>
     <div className="-mt-16 mx-auto max-w-7xl px-4 md:px-8">
-      <div style={appearance.style} className="learning-reader reading-layout grid min-w-0 gap-8 lg:grid-cols-[minmax(0,48rem)_16.5rem] xl:grid-cols-[minmax(0,50rem)_17.5rem] lg:justify-center xl:gap-10">
+      <div className="learning-reader reading-layout grid min-w-0 gap-8 lg:grid-cols-[minmax(0,48rem)_16.5rem] xl:grid-cols-[minmax(0,50rem)_17.5rem] lg:justify-center xl:gap-10">
         <article data-learning-reading className="min-w-0 pb-6">
-          <div className="reading-toolbar sticky z-30 mb-4 flex items-center gap-2 border">
-            <span className="ml-3 flex-1 truncate text-sm">{course.code} · TM {tm}</span>
-            <ReaderPreferences {...appearance} />
-          </div>
           <CourseHeader courseName={course.name} reading={reading} onBack={onBack} />
-          <ReadingStudyPath reading={reading} courseCode={course.code} hasLab={hasLab} />
+          <ReadingStudyPath reading={reading} courseCode={course.code} />
           <QuickPracticeLink />
 
           <div className="mb-6"><TTSPlayer title={reading.title} intro={reading.intro} blocks={reading.blocks} /></div>
@@ -463,7 +455,6 @@ export default function ReadingView({ course, tm, onBack, onSelectTm }: ReadingV
             ))}
           </div>
 
-          {hasLab && <ConceptLab courseCode={course.code} tm={tm} />}
           <QuickPractice reading={reading} />
           <footer className="reading-completion mt-14 border-t border-gray-200 pt-7 dark:border-gray-800 md:mt-16 md:pt-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">Selesai membaca?</p>

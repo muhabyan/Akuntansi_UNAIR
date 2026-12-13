@@ -1,8 +1,7 @@
-import OpeningLedger from './OpeningLedger';
-import { teachingNumber } from '../lib/meetingNumber';
-import CampusIndex from './CampusIndex';
+import HomeHero from './HomeHero';
+import SemesterGallery from './SemesterGallery';
 import CorporateStudyHero from './CorporateStudyHero';
-import { ArrowRight, CalendarDays, PanelRightOpen } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, ChevronRight, Layers, Plus } from 'lucide-react';
 import { SEMESTERS } from '../data/courseData';
 import { courseHasDraftReadings } from '../data/courses/readingPublication';
 import { useState, useMemo } from 'react';
@@ -10,7 +9,7 @@ import type { Course } from '../types';
 import '../styles/home-archive.css';
 import '../styles/home-corporate.css';
 import { materialKey, useStudyProgress } from '../hooks/useStudyProgress';
-import { openStudyTools } from './StudyUtilityDock';
+import { studyTools } from './StudyUtilityDock';
 import StudyScheduleWidget from './StudyScheduleWidget';
 import { useLearningJournal } from '../hooks/useLearningJournal';
 import { useAuth } from '../contexts/AuthContext';
@@ -69,6 +68,7 @@ export default function HomeView({ corporatePreview = false, onCourse, onSelectS
   });
   const [openIndex, setOpenIndex] = useState<number | null>(initialSelection);
   const semester = openIndex === null ? undefined : SEMESTERS[openIndex];
+  const courses = semester?.groups.flatMap(group => group.courses) ?? [];
   function selectCorporateSemester(id: string) {
     const index = SEMESTERS.findIndex(item => item.id === id && !item.locked);
     if (index === -1) return;
@@ -90,8 +90,37 @@ export default function HomeView({ corporatePreview = false, onCourse, onSelectS
           canContinue={canContinue}
         />
       ) : (
-        <CampusIndex canContinue={canContinue} lastSemester={initialIndex} onCourse={onCourse}
-          onSelectSemester={onSelectSemester} onOpenCourseDirectly={onOpenCourseDirectly} />
+      <div className="study-sequence ah-sequence">
+        <HomeHero canContinue={canContinue} />
+        <section id="course-catalog" className="archive-catalog" tabIndex={-1} aria-labelledby="archive-catalog-title">
+          <div className="archive-catalog-heading">
+            <h2 id="archive-catalog-title">Katalog semester</h2>
+            <p id="archive-gesture-hint">Geser untuk menjelajah. Pilih semester untuk membuka daftar mata kuliah.</p>
+          </div>
+          <div className="archive-catalog-grid">
+              <SemesterGallery semesters={SEMESTERS} initialIndex={initialIndex} openIndex={openIndex}
+                onOpen={index => setOpenIndex(previous => previous === index ? null : index)} />
+            <div className="archive-index" id="course-index" aria-labelledby={semester ? 'course-index-title' : undefined} hidden={!semester}>
+              {semester && <>
+                    <div className="archive-index-heading">
+                      <div><h3 id="course-index-title" aria-live="polite">{semester.title}</h3></div>
+                      <p>{courses.length} mata kuliah / {semester.totalSks} SKS</p>
+                    </div>
+                    <div key={semester.id} className="archive-list">
+                      {courses.map(course => (
+                        <button type="button" className="archive-row" key={course.code} onClick={() => onCourse(course)}>
+                          <small>{course.code}</small><span>{course.name}</span><ChevronRight size={16} aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
+                    <div className="archive-index-actions">
+                      <button type="button" className="archive-link" onClick={() => onSelectSemester(semester.id)}>Buka ruang semester <ArrowUpRight size={15} aria-hidden="true" /></button>
+                    </div>
+              </>}
+            </div>
+          </div>
+        </section>
+      </div>
       )}
       <section id="continue-learning" className="archive-shelf ah-study">
         <div className="archive-shelf-heading">
@@ -114,31 +143,32 @@ export default function HomeView({ corporatePreview = false, onCourse, onSelectS
             </div>
             <div className="archive-reading-info">
               <small>{course.code}</small><h3>{course.name}</h3>
-              <p>{last ? 'Bacaan terakhir' : 'Materi berikutnya'} · TM {teachingNumber(course.code, target.tm)} · {target.title}</p>
+              <p>{last ? 'Bacaan terakhir' : 'Materi berikutnya'} · TM {target.tm} · {target.title}</p>
               <progress aria-label={'Progres ' + course.name} max={materials.length} value={completed} />
               <small> {completed}/{materials.length} TM</small>
             </div>
             <div className="archive-reading-actions">
-              <button className="archive-primary" type="button" aria-label={`Lanjutkan ${course.name}, TM ${teachingNumber(course.code, target.tm)}`} onClick={() => onOpenCourseDirectly?.(course.code, 'tm-' + target.tm)}>
+              <button className="archive-primary" type="button" aria-label={`Lanjutkan ${course.name}, TM ${target.tm}`} onClick={() => onOpenCourseDirectly?.(course.code, 'tm-' + target.tm)}>
                 Lanjutkan <ArrowRight size={16} aria-hidden="true" />
               </button>
               {last && next && completed > 0 && next.tm !== last.tm && (
                 <button className="archive-link" onClick={() => onOpenCourseDirectly?.(course.code, 'tm-' + next.tm)}>
-                  Lanjut ke TM {teachingNumber(course.code, next.tm)} <ArrowRight size={16} />
+                  Lanjut ke TM {next.tm} <ArrowRight size={16} />
                 </button>
               )}
             </div>
           </article>
         ))}
         {!canContinue && <div className="archive-empty"><p>Materi yang terakhir kamu baca akan muncul di sini.</p><a className="archive-link" href="#course-catalog">Cari materi <ArrowRight size={16} aria-hidden="true" /></a></div>}
-        <button type="button" className="archive-link folio-open-tools" aria-haspopup="dialog" onClick={openStudyTools}>
-          <PanelRightOpen size={17} aria-hidden="true" /> Alat belajar
-        </button>
+        <details className="archive-tools">
+          <summary><span><Layers size={17} aria-hidden="true" />Alat belajar</span><Plus size={17} aria-hidden="true" /></summary>
+          <div>{studyTools.map(({ label, icon: Icon, event }) => (
+            <button type="button" key={event} onClick={() => window.dispatchEvent(new Event(event))}>
+              <Icon size={18} aria-hidden="true" />{label}
+            </button>
+          ))}</div>
+        </details>
         </section>
-        </div>
-        <div className="ledger-workshop">
-          <div><h3>Latihan jurnal</h3><p>Pilih tanggal transaksi untuk melihat akun mana yang berubah saat pelanggan membayar.</p></div>
-          <OpeningLedger />
         </div>
       </section>
     </div>

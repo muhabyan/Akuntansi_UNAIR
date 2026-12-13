@@ -1,5 +1,4 @@
 import type { AdvancedStudyCard } from '../../types';
-import { AKK106_FC } from './akk106';
 import { AKK201_FC } from './akk201';
 import { AKM201_FC } from './akm201';
 import { MNU101_FC } from './mnu101';
@@ -29,7 +28,6 @@ import { MNM107_FC } from './mnm107';
 import { MNM106_FC } from './mnm106';
 
 const FLASHCARD_REGISTRY: Record<string, AdvancedStudyCard[]> = {
-  AKK106: AKK106_FC,
   AGX101: AGX101_FC as AdvancedStudyCard[],
   NOP103: NOP103_FC as AdvancedStudyCard[],
   BAI101: BAI101_FC as AdvancedStudyCard[],

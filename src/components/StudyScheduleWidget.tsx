@@ -1,4 +1,3 @@
-import { teachingNumber } from '../lib/meetingNumber';
 import { useEffect, useRef, useState } from 'react';
 import { Calendar, Check, ChevronRight, Clock, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -28,8 +27,8 @@ function normalizeCourseCode(code: string) {
   return aliases[code.toLowerCase()] ?? canonicalCourseCode(code.toUpperCase());
 }
 
-function activityLabel(id: string, code: string) {
-  return id.startsWith('tm-') ? `Tatap muka ${teachingNumber(code,Number(id.slice(3)))}` : activities[id] ?? id;
+function activityLabel(id: string) {
+  return id.startsWith('tm-') ? `Tatap muka ${id.slice(3)}` : activities[id] ?? id;
 }
 
 interface Editor {
@@ -118,7 +117,7 @@ export default function StudyScheduleWidget({ onOpenCourseDirectly }: StudySched
           className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-elevated disabled:cursor-default disabled:hover:bg-transparent">
           <span className="min-w-0 flex-1">
             <span className="block break-words font-bold">{title}</span>
-            <span className="block text-sm text-muted">{activityLabel(schedule.activity_id,code)}</span>
+            <span className="block text-sm text-muted">{activityLabel(schedule.activity_id)}</span>
             <time dateTime={`${schedule.date}T${schedule.time}`} className="mt-1 flex items-center gap-1.5 text-sm text-muted">
               <Clock size={14} className="shrink-0" aria-hidden="true" />
               {dateLabel} · {schedule.time.slice(0, 5)}

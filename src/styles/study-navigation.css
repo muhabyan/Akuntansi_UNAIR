@@ -198,7 +198,7 @@ nav[data-study-nav] :is(.glass-menu-section .eyebrow, .ah-quiz-index h2) { font-
     color: var(--nav-muted);
   }
 }
-@media (width >= 64rem) {
+@media (width >= 80rem) {
   nav[data-study-nav] .corporate-island-content .ah-nav-search-button {
     width: auto;
     gap: 8px;

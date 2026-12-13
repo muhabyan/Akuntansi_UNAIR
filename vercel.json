@@ -2,39 +2,6 @@
   "version": 2,
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "akuntansi-unair.vercel.app"
-        }
-      ],
-      "destination": "https://www.akuntansihub.my.id/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "akuntansi-unair-muhabyans-projects.vercel.app"
-        }
-      ],
-      "destination": "https://www.akuntansihub.my.id/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "akuntansi-unair-git-main-muhabyans-projects.vercel.app"
-        }
-      ],
-      "destination": "https://www.akuntansihub.my.id/",
-      "permanent": true
-    },
-    {
       "source": "/:path*",
       "has": [
         {
@@ -43,14 +10,7 @@
         }
       ],
       "destination": "https://www.akuntansihub.my.id/:path*",
-      "permanent": true,
-      "missing": [
-        {
-          "type": "header",
-          "key": "service-worker",
-          "value": "script"
-        }
-      ]
+      "permanent": true
     },
     {
       "source": "/:path*",
@@ -61,14 +21,7 @@
         }
       ],
       "destination": "https://www.akuntansihub.my.id/:path*",
-      "permanent": true,
-      "missing": [
-        {
-          "type": "header",
-          "key": "service-worker",
-          "value": "script"
-        }
-      ]
+      "permanent": true
     },
     {
       "source": "/:path*",
@@ -79,14 +32,7 @@
         }
       ],
       "destination": "https://www.akuntansihub.my.id/:path*",
-      "permanent": true,
-      "missing": [
-        {
-          "type": "header",
-          "key": "service-worker",
-          "value": "script"
-        }
-      ]
+      "permanent": true
     },
     {
       "source": "/panduan",
@@ -165,12 +111,6 @@
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
-    }
-  ],
-  "crons": [
-    {
-      "path": "/api/tax-regulations",
-      "schedule": "37 22 * * *"
     }
   ]
 }

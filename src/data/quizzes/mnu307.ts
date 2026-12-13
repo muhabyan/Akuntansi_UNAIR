@@ -1,10 +1,8 @@
 // src/data/quizzes/mnu307.ts
-// Kuis Manajemen Strategik (MNU307). Pra-UTS TM 1-7 dan studi kasus pra-UAS TM 9-15.
+// Kuis Manajemen Stratejik (MNU307): pilihan ganda, 132 soal TM 1–7.
 // Sumber: Dess dkk. (2024) Strategic Management 11e Ch. 1–12; Kim & Mauborgne (2005) Blue Ocean Strategy; Kaplan & Norton (2004) Strategy Maps.
+// Setiap soal memuat rujukan halaman. Set Pra-UAS (TM 9–15, studi kasus) belum disusun.
 import type { QuizQuestion } from '../../types';
-import { MNU307_QUIZ_UAS } from './mnu307Uas';
-
-export { MNU307_QUIZ_UAS };
 
 export const MNU307_QUIZ_UTS: QuizQuestion[] = [
   {
@@ -2649,4 +2647,4 @@ export const MNU307_QUIZ_UTS: QuizQuestion[] = [
   }
 ];
 
-export const MNU307_QUIZ: QuizQuestion[] = [...MNU307_QUIZ_UTS, ...MNU307_QUIZ_UAS];
+export const MNU307_QUIZ: QuizQuestion[] = [...MNU307_QUIZ_UTS];

@@ -54,9 +54,9 @@ function paintEntrance(c: CanvasRenderingContext2D, w: number, h: number, t: num
 /** Two banks of engraved lines bend and open like a ribbon of guilloché. */
 function paintFooter(c: CanvasRenderingContext2D, w: number, h: number, dark: boolean) {
   const wash = c.createLinearGradient(0, h * .80, w, h * .15);
-  wash.addColorStop(0, dark ? '#11192e' : '#1b2b54');
-  wash.addColorStop(.58, dark ? '#17284c' : '#263f75');
-  wash.addColorStop(1, dark ? '#242146' : '#252957');
+  wash.addColorStop(0, dark ? '#11251d' : '#1a382d');
+  wash.addColorStop(.58, dark ? '#1a372a' : '#214637');
+  wash.addColorStop(1, dark ? '#153025' : '#1c3d30');
   c.fillStyle = wash;
   c.fillRect(0, 0, w, h);
 
@@ -86,46 +86,49 @@ export function paintSurface(c: CanvasRenderingContext2D, w: number, h: number, 
     paintFooter(c, w, h, dark);
     return;
   }
-  // Two engraved bands around the wordmark. The wipe uses the original
-  // pointer field, so the cover and the lettering break up together.
-  c.fillStyle = dark ? '#111a30' : '#f7f5ee';
-  c.fillRect(0,0,w,h);
-  const mobile = w < 720;
-  const strips = mobile ? 46 : 70;
-  for (const bottom of [false,true]) {
-    const phase = t*.31 + (bottom ? 0 : 2.3);
-    const gradient = c.createLinearGradient(0,0,w,0);
-    const colors = bottom
-      ? (dark ? ['#a69eff','#659bff','#69ddc6'] : ['#7356bd','#285dcc','#07867f'])
-      : (dark ? ['#82d7cf','#a6a3ff','#ff9d77'] : ['#187c83','#715fc4','#dc521f']);
-    colors.forEach((color,i)=>gradient.addColorStop(i/2,color));
-    c.save();
-    if (bottom) { c.translate(0,h); c.scale(1,-1); }
-    // Reserve the centre for actions even on a short screen or in landscape.
-    const band = clamp((h - (mobile ? 245 : Math.max(245, w*.1 + 145))) / (h * .7), .38, 1);
-    c.scale(1, band);
-    const offset = (bottom ? -.045 : .045) + mouse.x*.028;
-    const crest = .055 * Math.sin(phase) + offset;
-    const span = mobile ? .32 : .29;
-    c.strokeStyle=gradient;
-    for (let i=0;i<=strips;i++) {
-      const d=i/strips;
-      const swing=Math.sin(d*3.75 + phase*.7)*.04;
+  const wash = c.createLinearGradient(0, 0, w, h);
+  wash.addColorStop(0, dark ? '#1b3028' : '#e4ede0');
+  wash.addColorStop(.47, dark ? '#21392f' : '#faf9ef');
+  wash.addColorStop(1, dark ? '#172820' : '#ebe7d4');
+  c.fillStyle = wash;
+  c.fillRect(0, 0, w, h);
+  const lines = w < 720 ? 19 : 34;
+  for (let bank = 0; bank < 2; bank++) {
+    const bottom = bank === 1;
+    function trace(depth: number) {
+      const phase = .18 * t + bank * 2.7;
+      const breeze = Math.sin(phase) * .13;
+      const drift = mouse.y * (3 + depth * 6);
       c.beginPath();
-      const x1=bottom ? .31:.17;
-      const x2=bottom ? .72:.62;
-      const m=mouse.y*.018;
-      const y1=bottom?span-.34*d:span*.96-.19*d;
-      const y2=bottom?span*.96-.18*d:span-.33*d;
-      c.moveTo(-1,h*(y1+swing+m));
-      c.bezierCurveTo(w*(x1+crest+d*.13),h*((bottom ? .38:.03)-d*.26+swing),
-        w*(x2+crest-d*.1),h*((bottom?-.18:.49)+d*(bottom ? .26:-.58)+m),
-        w+1,h*(y2-swing));
-      c.globalAlpha=.64+.26*Math.cos(d*6.28);
-      c.lineWidth=(mobile?1.1:1.35)*(.65+Math.sin(d*Math.PI)*.8);
+      for (let i = 0; i <= 56; i++) {
+        const x = i / 56;
+        const u = x + mouse.x * .011 * (depth + .2);
+        const swell = Math.sin(u * 5.05 + bank * 1.85 + breeze) * (.049 + depth * .018);
+        const fold = Math.sin(u * 8.4 - depth * 1.6 + phase * .35) * .016;
+        const span = .073 + .095 * (.5 + .5 * Math.cos(u * 5.6 + bank + phase * .45));
+        const coast = .09 + swell + fold + depth * span;
+        const y = (bottom ? 1.04 - coast : coast - .085) * h + drift;
+        if (i === 0)
+          c.moveTo(0, y);
+        else
+          c.lineTo(x * w, y);
+      }
+    }
+    const ink = dark ? '#9ab49c' : bottom ? '#316d5c' : '#648774';
+    trace(1);
+    c.lineTo(w, bottom ? h : 0);
+    c.lineTo(0, bottom ? h : 0);
+    c.closePath();
+    c.fillStyle = ink;
+    c.globalAlpha = bottom ? .10 : .06;
+    c.fill();
+    for (let k = 0; k < lines; k++) {
+      trace(k / (lines - 1));
+      c.strokeStyle = ink;
+      c.globalAlpha = (bottom ? .36 : .28) * (.48 + .52 * Math.sin(Math.PI * (k + 1) / (lines + 1)));
+      c.lineWidth = k === lines - 1 ? 1.25 : .8;
       c.stroke();
     }
-    c.restore();
   }
   c.globalAlpha = 1;
 }
