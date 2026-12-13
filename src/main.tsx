@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 import './styles/campus.css';
+import './styles/folio.css';
 import { AuthProvider } from './contexts/AuthContext';
 import { Analytics } from '@vercel/analytics/react';
 import { migrateLegacyCourseStorage } from './lib/legacyCourseCodes';

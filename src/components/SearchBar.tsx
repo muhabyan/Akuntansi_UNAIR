@@ -10,6 +10,13 @@ import { courseHasDraftReadings } from '../data/courses/readingPublication';
 import { CourseIcon } from '../lib/icons';
 import type { Course, Material } from '../types';
 
+const synonyms: Record<string,string[]> = {
+  piutang: ['receivable'], utang: ['liabilit', 'payable', 'debt'], persediaan: ['inventor'],
+  obligasi: ['bond'], kas: ['cash'], sewa: ['leas'], penyusutan: ['depreciat'],
+  saham: ['share', 'equity'], aset: ['asset'], pendapatan: ['revenue'], investasi: ['investmen'],
+  biaya: ['cost'], akm: ['akuntansi keuangan menengah'], sia: ['sistem informasi akuntansi'],
+  pbr: ['pengauditan berbasis risiko'], asp: ['akuntansi sektor publik'],
+};
 interface SearchResult {
   course: Course;
   semesterTitle: string;
@@ -43,7 +50,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
     if (value.length < 2) return [];
     const words = value.split(/\s+/);
     const meeting = /\btm\s*(\d{1,2})\b/.exec(value);
-    const matches = (text: string) => words.every(word => text.includes(word));
+    const matches = (text: string) => words.every(word => text.includes(word) || Boolean(Array.isArray(synonyms[word]) && synonyms[word].some(term => text.includes(term))));
     const courseResults: SearchResult[] = [];
     const materialResults: SearchResult[] = [];
 
@@ -74,7 +81,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
   };
 
   const handleKeys = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!showResults) return;
+    if (!showResults || event.currentTarget.closest('#navbar-compact-search') && event.key === 'Escape') return;
     if (event.key === 'Enter' && event.target === inputRef.current && results.length === 1) {
       event.preventDefault();
       select(results[0]);
@@ -121,7 +128,7 @@ export default function SearchBar({ onSelectCourse, onSelectMaterial }: SearchBa
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          placeholder="Cari mata kuliah / topik…"
+          placeholder="Cari mata kuliah atau topik…"
           className="w-full bg-transparent text-sm font-semibold text-ink outline-none placeholder:text-muted"
         />
         {query && (

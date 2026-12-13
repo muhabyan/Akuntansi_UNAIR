@@ -32,6 +32,12 @@ async function check(browser,width,dark){
   try {
     await page.goto(origin);
     await screen('home','.campus-opening');
+    const titleY = await page.locator('#archive-title').evaluate(el => {
+      const hero = el.closest('.campus-opening').getBoundingClientRect();
+      const title = el.getBoundingClientRect();
+      return (title.top + title.height / 2 - hero.top) / hero.height;
+    });
+    assert.ok(titleY > .32 && titleY < .68, 'Wordmark overlaps page artwork');
     assert.match(await page.locator('.opening-ledger tbody').innerText(),/Pendapatan jasa/);
     await page.locator('.ledger-days button').last().click();
     assert.match(await page.locator('.opening-ledger tbody').innerText(),/Kas/);
@@ -95,6 +101,46 @@ async function check(browser,width,dark){
     for(const [url,sel] of [['/guide','.study-guide h1'],['/peluang','.directory-header h1'],['/semester/sem2','.semester-room h1'],['/course/AKK106?tm=14','article h1']]){
       await page.goto(origin+url);
       await screen(url.split('/')[1],sel);
+      if (sel === 'article h1') {
+        const offset = await page.locator('article h1').first().evaluate(title => {
+          const article = title.closest('article').getBoundingClientRect();
+          const body = document.body.getBoundingClientRect();
+          return Math.abs(article.left + article.width / 2 - body.left - body.width / 2);
+        });
+        assert.ok(offset < 2, 'Article is off centre by ' + offset);
+        if (width >= 1024) {
+          const search = page.locator('#tour-search .ah-nav-search-button');
+          const before = await search.boundingBox();
+          await search.click();
+          const field = page.locator('#navbar-compact-search input');
+          await field.waitFor();
+          const after = await page.locator('#navbar-compact-search .mobile-search-shell').boundingBox();
+          assert.ok(after.x < before.x - 60 && Math.abs(after.x + after.width - before.x - before.width) < 6);
+          assert.ok(Math.abs(after.y - before.y) < 3, 'Search moved below the navigation');
+          await field.fill('piutang');
+          await page.locator('#navbar-compact-search .mobile-search-results').waitFor();
+          await page.keyboard.press('Escape');
+          await field.waitFor({state:'detached'});
+          assert.ok(await search.evaluate(el => el === document.activeElement));
+        }
+        const openTools = async () => {
+          if (width >= 1024) await page.getByRole('button',{name:'Buka alat belajar',exact:true}).first().click();
+          else {
+            await page.getByText('Menu',{exact:true}).last().click();
+            await page.locator('#navbar-mobile-tools').click();
+          }
+          await page.locator('#study-utility-menu[open]').waitFor();
+        };
+        await openTools();
+        await page.locator('.clock-toggle').click();
+        await page.keyboard.press('Escape');
+        await page.locator('#study-utility-menu[open]').waitFor({state:'hidden'});
+        await openTools();
+        await page.getByRole('button',{name:'Jeda penghitung waktu'}).click();
+        await page.locator('.clock-reset').click();
+        assert.equal(await page.locator('.clock-face strong').innerText(), '25:00');
+        await page.keyboard.press('Escape');
+      }
       if(url==='/guide'){
         await page.locator('.guide-lesson-work .guide-next').click();
         await page.locator('.guide-flip').click();

@@ -17,12 +17,12 @@ import type { Course, CourseTabId } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import ProfileModal from './ProfileModal';
 import CorporateNotifications from './CorporateNotifications';
-import { studyTools } from './StudyUtilityDock';
+import { openStudyTools } from './StudyUtilityDock';
 import '../styles/home-corporate-nav.css';
 import '../styles/navbar-search.css';
 
-type NavMenu = 'materi' | 'quiz' | 'laporan' | 'tools' | null;
-const menuLabels = { materi: 'Materi & Soal', quiz: 'Kuis', laporan: 'Laporan', tools: 'Alat belajar' };
+type NavMenu = 'materi' | 'quiz' | 'laporan' | null;
+const menuLabels = { materi: 'Materi & Soal', quiz: 'Kuis', laporan: 'Laporan' };
 const studySections = ['materi', 'quiz', 'laporan'] as const;
 
 interface NavbarProps {
@@ -400,7 +400,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                     ref={compactSearchTrigger}
                     type="button"
                     className={`navbar-compact-search-trigger hidden h-11 w-11 items-center justify-center rounded-full hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:inline-flex ${corporatePreview ? 'xl:hidden' : 'ah-nav-search-button'}`}
-                    aria-label="Cari mata kuliah atau materi"
+                    aria-label={compactSearchOpen ? "Tutup pencarian" : "Cari mata kuliah atau materi"}
                     aria-expanded={compactSearchOpen}
                     aria-controls={compactSearchOpen ? 'navbar-compact-search' : undefined}
                     onClick={() => {
@@ -409,11 +409,11 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
                       setCompactSearchOpen(value => !value);
                     }}
                   >
-                    <Search size={18} aria-hidden="true" />
-                    {!corporatePreview && <span>Cari materi</span>}
+                    {compactSearchOpen ? <X size={18} aria-hidden="true" /> : <Search size={18} aria-hidden="true" />}
+                    {!corporatePreview && !compactSearchOpen && <span>Cari materi</span>}
                   </button>
                   {compactSearchOpen && (
-                    <div ref={compactSearchPanel} id="navbar-compact-search" className={`navbar-compact-search-panel absolute right-0 top-full z-50 mt-2 w-[22rem] rounded-xl border border-line bg-surface p-2 shadow-md ${corporatePreview ? 'xl:hidden' : ''}`}>
+                    <div ref={compactSearchPanel} id="navbar-compact-search" className={`navbar-compact-search-panel absolute right-0 top-0 z-50 ${corporatePreview ? 'xl:hidden' : ''}`}>
                       <SearchBar {...searchProps} />
                     </div>
                   )}
@@ -522,7 +522,7 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
             <NavBtn id="navbar-mobile-materi" label="Materi & Soal" isActive={activeMenu === 'materi'} controls={megaPanelId} onClick={event => toggleMenu('materi', event.currentTarget)} compact />
             <NavBtn id="navbar-mobile-quiz" label="Kuis" isActive={activeMenu === 'quiz'} controls={megaPanelId} onClick={event => toggleMenu('quiz', event.currentTarget)} compact />
             <NavBtn id="navbar-mobile-laporan" label="Laporan" isActive={activeMenu === 'laporan'} controls={megaPanelId} onClick={event => toggleMenu('laporan', event.currentTarget)} compact />
-            <NavBtn id="navbar-mobile-tools" label="Alat belajar" controls={megaPanelId} onClick={event => toggleMenu('tools', event.currentTarget)} compact />
+            <NavBtn id="navbar-mobile-tools" label="Alat belajar" onClick={() => { closeMenus(); requestAnimationFrame(openStudyTools); }} compact />
             {onSelectGuide && <NavBtn label="Panduan belajar" onClick={() => { closeMenus(); onSelectGuide(); }} compact isActive={isGuide} />}
             
             <div className="corporate-menu-account mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
@@ -577,24 +577,6 @@ export default function Navbar({ onHome, onCatalog, onSelectCourse, onSelectMate
             )}
             {activeMenu === 'materi' && <MegaMenu onSelect={handleSelect} />}
             {activeMenu === 'quiz' && <QuizMegaMenu onSelect={handleSelect} />}
-            {activeMenu === 'tools' && (
-              <ul className="grid gap-1 lg:grid-cols-2">
-                {studyTools.map(({ event, icon: Icon, label }) => (
-                  <li key={event}>
-                    <button
-                      type="button"
-                      className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
-                      onClick={() => {
-                        closeMenus();
-                        window.dispatchEvent(new Event(event));
-                      }}
-                    >
-                      <Icon size={17} aria-hidden="true" /> {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
             {activeMenu === 'laporan' && (
               <LaporanMegaMenu onSelectReport={(reportId) => {
                 onSelectReport(reportId);

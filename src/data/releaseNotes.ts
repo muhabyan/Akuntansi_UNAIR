@@ -12,6 +12,16 @@ export interface AppRelease {
 
 export const RELEASES: AppRelease[] = [
   {
+    version: 'v1.5.0',
+    date: '13 Desember 2026',
+    headline: 'Bacaan lebih terpusat dan Alat Belajar baru',
+    notes: [
+      'Geser sampul semester di beranda untuk memilih mata kuliah.',
+      'Di laptop, kolom pencarian melebar ke kiri dan bacaan tetap di tengah saat daftar isi dibuka.',
+      'Mulai atau jeda Pomodoro langsung dari Alat Belajar.',
+    ],
+  },
+  {
     version: 'v1.4.0',
     date: '12 Desember 2026',
     headline: '47 simulasi interaktif dan pintasan UAS',

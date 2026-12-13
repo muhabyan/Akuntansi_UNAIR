@@ -1,6 +1,7 @@
-import OpeningLedger from './OpeningLedger';
+import HomeHero from './HomeHero';
+import SemesterGallery from './SemesterGallery';
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Check } from 'lucide-react';
 import { SEMESTERS } from '../data/courseData';
 import { publishedMeetingCount } from '../data/courses/readingPublication';
 import { materialKey, useStudyProgress } from '../hooks/useStudyProgress';
@@ -46,29 +47,31 @@ export default function CampusIndex({ canContinue, lastSemester, onCourse, onSel
     setSelection(id);
     try { sessionStorage.setItem(key, id); } catch { /* Selection still works in memory. */ }
   }
-  return <div className="campus">
-    <section className="campus-opening" aria-labelledby="archive-title">
-      <div className="campus-copy">
-        <p className="campus-kicker">S1 Akuntansi <span aria-hidden="true">✳</span> FEB Universitas Airlangga</p>
-        <h1 id="archive-title" tabIndex={-1}>Akuntansi<em>Hub</em></h1>
-        <p className="campus-intro">Pelajari konsep akuntansi lewat contoh jurnal, simulasi kasus, dan latihan per pertemuan.</p>
-        <div className="campus-actions">
-          {canContinue ? <a href="#ruang-belajar">Lanjutkan belajar <ArrowDown size={17}/></a> :
-            <a href="#katalog-semester" onClick={() => { if (!semester) choose(semesters[lastSemester]?.id ?? semesters[0].id); }}>Pilih semester <ArrowDown size={17}/></a>}
-          <a href="#katalog-semester" onClick={() => choose('uas')}>Persiapan UAS <ArrowUpRight size={17}/></a>
-        </div>
-      </div>
-      <OpeningLedger />
-    </section>
+  const selected = semesters.findIndex(item => item.id === selection);
+  const [galleryStart, setGalleryStart] = useState(() => Math.max(0, selected));
+  function toggleExams() {
+    if (semester) {
+      setGalleryStart(selected);
+      choose('uas');
+    } else choose(semesters[galleryStart].id);
+  }
+  return <div className="campus ah-sequence">
+    <HomeHero canContinue={canContinue} onBrowse={() => {
+      if (!semester) toggleExams();
+    }} onExams={() => { if (semester) toggleExams(); }} />
     <section id="course-catalog" tabIndex={-1} className="campus-catalog" aria-labelledby="catalog-title">
       <div className="campus-head">
         <h2 id="catalog-title">Katalog semester</h2>
-        <div role="group" aria-label="Pilih semester atau persiapan UAS">
-          {semesters.map(s => <button key={s.id} type="button" aria-label={s.title} aria-pressed={selection === s.id}
-            onClick={() => choose(s.id)}>{String(s.number).padStart(2,'0')}</button>)}
-          <button type="button" aria-pressed={!semester} onClick={() => choose('uas')}>UAS</button>
-        </div>
+        <button className="exam-link" type="button" aria-pressed={!semester} onClick={toggleExams}>
+          {semester ? 'Persiapan UAS' : 'Semua semester'} <ArrowUpRight size={17} aria-hidden="true" />
+        </button>
       </div>
+      {semester && <>
+        <p className="sr-only" id="archive-gesture-hint">Geser koleksi atau pilih nomor semester untuk melihat mata kuliah.</p>
+        <SemesterGallery semesters={SEMESTERS} initialIndex={galleryStart} openIndex={selected}
+          onOpen={i => choose(SEMESTERS[i].id)} />
+      </>}
+      <div id="course-index">
       <div className="campus-spread" key={selection}>
         <div className="campus-summary">
           <p className="campus-kicker"><BookOpen size={16} aria-hidden="true"/>{semester?.title ?? 'Persiapan UAS'}</p>
@@ -89,6 +92,7 @@ export default function CampusIndex({ canContinue, lastSemester, onCourse, onSel
             <ul>{courses.filter(c => !publishedMeetingCount(c)).map(c => <li key={c.code}>{c.name}</li>)}</ul>
           </details>}
         </div>
+      </div>
       </div>
     </section>
   </div>;

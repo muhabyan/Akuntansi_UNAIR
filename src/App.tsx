@@ -30,7 +30,6 @@ import OnboardingTour from './components/OnboardingTour';
 import AITutorFloating from './components/AITutorFloating';
 import LiveChatFloating from './components/LiveChatFloating';
 import FeedbackFloating from './components/FeedbackFloating';
-import StudyUtilityDock from './components/StudyUtilityDock';
 import UtilityEscapeHandler from './components/UtilityEscapeHandler';
 import AICommandHandler from './components/AICommandHandler';
 import PWAPrompt from './components/PWAPrompt';
@@ -711,7 +710,6 @@ export default function App() {
       <AITutorFloating />
       <LiveChatFloating />
       <FeedbackFloating currentCourse={selectedCourse} currentTm={readingTm} />
-      <StudyUtilityDock />
       <UtilityEscapeHandler />
       </>}
       <AICommandHandler />

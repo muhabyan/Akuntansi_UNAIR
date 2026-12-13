@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import FragmentTitle from './FragmentTitle';
 import SurfaceCanvas from './SurfaceCanvas';
 
-export default function HomeHero({ canContinue = false }: { canContinue?: boolean }) {
+export default function HomeHero({ canContinue, onBrowse, onExams }: { canContinue: boolean; onBrowse: () => void; onExams: () => void }) {
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
     const node = hero.current;
@@ -30,18 +30,17 @@ export default function HomeHero({ canContinue = false }: { canContinue?: boolea
   }, []);
 
   return (
-    <section ref={hero} className="archive-hero" aria-labelledby="archive-title">
+    <section ref={hero} className="archive-hero campus-opening" aria-labelledby="archive-title">
       <div className="ah-hero-frame"><SurfaceCanvas surface="hero" /></div>
       <div className="archive-hero-content">
-        <h1 id="archive-title" tabIndex={-1} ><FragmentTitle mark>AkuntansiHub</FragmentTitle></h1>
-        <p className="ah-hero-description">Ruang belajar mahasiswa Akuntansi UNAIR.</p>
-        {canContinue && <a className="ah-hero-resume" href="#ruang-belajar">
-          Lanjutkan belajar <ArrowUpRight size={16} aria-hidden="true" />
-        </a>}
+        <p className="folio-faculty">S1 Akuntansi <span aria-hidden="true" /> FEB Universitas Airlangga</p>
+        <h1 id="archive-title" tabIndex={-1}><FragmentTitle mark>AkuntansiHub</FragmentTitle></h1>
+        <div className="campus-actions">
+          {canContinue && <a href="#ruang-belajar">Lanjutkan belajar <ArrowUpRight size={17} /></a>}
+          <a href="#katalog-semester" onClick={onBrowse}>Pilih semester <ArrowDown size={17} /></a>
+          <a href="#katalog-semester" onClick={onExams}>Persiapan UAS <ArrowUpRight size={17} /></a>
+        </div>
       </div>
-      <a className="ah-scroll-cue" href="#katalog-semester" aria-label="Gulir ke katalog semester">
-        <ArrowDown size={25} strokeWidth={1.35} aria-hidden="true" />
-      </a>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { teachingNumber } from '../lib/meetingNumber';
 import { useState, useEffect, useRef, useCallback, useMemo, ChangeEvent, FormEvent } from 'react';
 import {
   MessageSquarePlus,
@@ -8,7 +9,6 @@ import {
   Image as ImageIcon,
   Trash2,
   Loader2,
-  Sparkles,
 } from 'lucide-react';
 import { useDraggableWidget } from '../hooks/useDraggableWidget';
 import { ALL_COURSES } from '../data/courseData';
@@ -26,7 +26,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
   const [isOpen, setIsOpen] = useState(false);
   const [reportType, setReportType] = useState<ReportType>('request-materi');
   const [selectedCourseCode, setSelectedCourseCode] = useState<string>(() => currentCourse?.code || 'MNK102');
-  const [tmInput, setTmInput] = useState<string>(() => (currentTm ? String(currentTm) : ''));
+  const [tmInput, setTmInput] = useState<string>(() => (currentCourse && currentTm ? String(teachingNumber(currentCourse.code, currentTm)) : ''));
   const [urgency, setUrgency] = useState<UrgencyLevel>('biasa');
   const [description, setDescription] = useState('');
   const [screenshot, setScreenshot] = useState<string | null>(null);
@@ -75,7 +75,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
     const handleTrigger = (event: Event) => {
       const detail = (event as CustomEvent<{ courseCode?: string; tm?: number; type?: ReportType }>).detail;
       if (detail?.courseCode) setSelectedCourseCode(detail.courseCode);
-      if (detail?.tm) setTmInput(String(detail.tm));
+      if (detail?.tm && detail.courseCode) setTmInput(String(teachingNumber(detail.courseCode, detail.tm)));
       if (detail?.type) setReportType(detail.type);
       openPanel();
     };
@@ -91,10 +91,8 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
   }, [currentCourse?.code]);
 
   useEffect(() => {
-    if (typeof currentTm === 'number') {
-      setTmInput(String(currentTm));
-    }
-  }, [currentTm]);
+    setTmInput(currentCourse && currentTm ? String(teachingNumber(currentCourse.code, currentTm)) : '');
+  }, [currentTm, currentCourse?.code]);
 
   // Cooldown countdown timer
   useEffect(() => {
@@ -173,7 +171,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
     if (cooldown > 0) return;
 
     if (!description.trim() || description.trim().length < 10) {
-      setErrorMessage('Deskripsi minimal 10 karakter agar admin paham materi apa yang kamu butuhkan.');
+      setErrorMessage('Tulis keterangan minimal 10 karakter.');
       return;
     }
 
@@ -246,8 +244,8 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3.5 bg-gray-900 text-white shrink-0 select-none">
             <div className="flex items-center gap-2 font-bold text-sm tracking-wide">
-              <Sparkles size={18} className="text-white" />
-              <span>Request Materi & Feedback</span>
+              <MessageSquarePlus size={18} className="text-white" />
+              <span>Usulan dan koreksi</span>
             </div>
             <button
               type="button"
@@ -263,7 +261,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
 
           {/* Subheader info */}
           <div className="border-b border-line bg-elevated px-4 py-2 text-[11px] leading-tight text-secondary">
-            ⚡ Laporan diteruskan langsung ke bot Telegram pemilik web untuk segera ditinjau dan ditambahkan.
+            Admin menerima laporan ini lewat Telegram. Hindari mencantumkan data pribadi.
           </div>
 
           {/* Body */}
@@ -274,7 +272,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                   <CheckCircle2 size={32} />
                 </div>
                 <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1">
-                  Laporan Berhasil Terkirim!
+                  Laporan terkirim
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-400 mb-5 max-w-[260px] leading-relaxed">
                   {deliveryMessage}
@@ -285,7 +283,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                     onClick={resetForm}
                     className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition"
                   >
-                    Kirim Laporan Lain
+                    Kirim laporan lain
                   </button>
                   <button
                     type="button"
@@ -309,11 +307,12 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                 {/* Report Type Selector */}
                 <div>
                   <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-1.5">
-                    Jenis Laporan
+                    Jenis laporan
                   </label>
                   <div className="grid grid-cols-3 gap-1.5 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-xl">
                     <button
                       type="button"
+                      aria-pressed={reportType === 'request-materi'}
                       onClick={() => setReportType('request-materi')}
                       className={`py-1.5 px-2 text-[11px] font-semibold rounded-lg transition text-center ${
                         reportType === 'request-materi'
@@ -321,10 +320,11 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                           : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                       }`}
                     >
-                      📚 Request
+                      Materi baru
                     </button>
                     <button
                       type="button"
+                      aria-pressed={reportType === 'laporkan-kesalahan'}
                       onClick={() => setReportType('laporkan-kesalahan')}
                       className={`py-1.5 px-2 text-[11px] font-semibold rounded-lg transition text-center ${
                         reportType === 'laporkan-kesalahan'
@@ -332,10 +332,11 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                           : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                       }`}
                     >
-                      🐛 Typo/Salah
+                      Koreksi
                     </button>
                     <button
                       type="button"
+                      aria-pressed={reportType === 'saran-perbaikan'}
                       onClick={() => setReportType('saran-perbaikan')}
                       className={`py-1.5 px-2 text-[11px] font-semibold rounded-lg transition text-center ${
                         reportType === 'saran-perbaikan'
@@ -343,7 +344,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                           : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
                       }`}
                     >
-                      💡 Saran
+                      Saran
                     </button>
                   </div>
                 </div>
@@ -355,12 +356,16 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                       htmlFor="feedback-course"
                       className="block text-[11px] font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-1"
                     >
-                      Mata Kuliah
+                      Mata kuliah
                     </label>
                     <select
                       id="feedback-course"
                       value={selectedCourseCode}
-                      onChange={(e) => setSelectedCourseCode(e.target.value)}
+                      onChange={(e) => {
+                        setSelectedCourseCode(e.target.value);
+                        setTmInput(e.target.value === currentCourse?.code && currentTm
+                          ? String(teachingNumber(e.target.value, currentTm)) : '');
+                      }}
                       className="w-full text-xs px-2.5 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-focus font-medium"
                     >
                       {courseOptions.map((opt) => (
@@ -375,12 +380,12 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                       htmlFor="feedback-tm"
                       className="block text-[11px] font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-1"
                     >
-                      TM Ke-
+                      Nomor TM
                     </label>
                     <input
                       id="feedback-tm" maxLength={32}
                       type="text"
-                      placeholder="Mis: 2"
+                      placeholder="1–14"
                       value={tmInput}
                       onChange={(e) => setTmInput(e.target.value)}
                       className="w-full text-xs px-2.5 py-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-focus font-medium text-center"
@@ -391,11 +396,12 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                 {/* Urgency */}
                 <div>
                   <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-1">
-                    Tingkat Urgensi
+                    Prioritas
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
                     <button
                       type="button"
+                      aria-pressed={urgency === 'biasa'}
                       onClick={() => setUrgency('biasa')}
                       className={`py-1.5 px-2 text-[10px] font-bold rounded-lg border transition ${
                         urgency === 'biasa'
@@ -403,10 +409,11 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                           : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300'
                       }`}
                     >
-                      🟢 Biasa
+                      Biasa
                     </button>
                     <button
                       type="button"
+                      aria-pressed={urgency === 'penting'}
                       onClick={() => setUrgency('penting')}
                       className={`py-1.5 px-2 text-[10px] font-bold rounded-lg border transition ${
                         urgency === 'penting'
@@ -414,10 +421,11 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                           : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300'
                       }`}
                     >
-                      🟡 Penting
+                      Penting
                     </button>
                     <button
                       type="button"
+                      aria-pressed={urgency === 'mendesak'}
                       onClick={() => setUrgency('mendesak')}
                       className={`py-1.5 px-2 text-[10px] font-bold rounded-lg border transition ${
                         urgency === 'mendesak'
@@ -425,7 +433,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                           : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300'
                       }`}
                     >
-                      ⚡ Mau UTS!
+                      Mendesak
                     </button>
                   </div>
                 </div>
@@ -437,14 +445,14 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                       htmlFor="feedback-desc"
                       className="block text-[11px] font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider"
                     >
-                      Deskripsi Kebutuhan
+                      Keterangan
                     </label>
                     <span
                       className={`text-[10px] ${
                         description.length < 10 ? 'text-gray-400' : 'text-emerald-600 dark:text-emerald-400 font-semibold'
                       }`}
                     >
-                      {description.length}/10 min
+                      {description.trim().length < 10 ? 'Minimal 10 karakter' : description.length + '/3000'}
                     </span>
                   </div>
                   <textarea maxLength={3000}
@@ -454,10 +462,10 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                     rows={4}
                     placeholder={
                       reportType === 'request-materi'
-                        ? 'Contoh: Tolong tambahkan penjelasan rumus DuPont 5-step dan contoh latihan soalnya di TM 2, materi sekarang belum ada cara hitungnya...'
+                        ? 'Materi apa yang ingin kamu pelajari? Bagian mana yang perlu contoh tambahan?'
                         : reportType === 'laporkan-kesalahan'
-                        ? 'Contoh: Pada tabel perbandingan TM 1 baris ke-3 ada kesalahan angka debit kredit...'
-                        : 'Contoh: Tampilan tabel di HP akan lebih nyaman jika...'
+                        ? 'Sebutkan bagian yang perlu dikoreksi dan sumber pembanding jika ada.'
+                        : 'Apa yang bisa kami perbaiki agar kamu lebih mudah belajar?'
                     }
                     className="w-full text-xs p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-focus leading-relaxed resize-none"
                   />
@@ -466,7 +474,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                 {/* Screenshot Attachment */}
                 <div>
                   <label className="block text-[11px] font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-1">
-                    Lampiran Gambar (Opsional)
+                    Gambar (opsional)
                   </label>
                   <input
                     ref={fileInputRef}
@@ -504,7 +512,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                       className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-dashed border-gray-300 dark:border-gray-700 hover:border-accent text-gray-500 dark:text-gray-400 hover:text-accent text-xs transition bg-white/50 dark:bg-gray-800/40"
                     >
                       <ImageIcon size={15} />
-                      <span>Upload Screenshot / Catatan Dosen</span>
+                      <span>Lampirkan gambar</span>
                     </button>
                   )}
                 </div>
@@ -525,7 +533,7 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
                   ) : (
                     <>
                       <Send size={15} />
-                      <span>Kirim ke Telegram Admin</span>
+                      <span>Kirim ke admin lewat Telegram</span>
                     </>
                   )}
                 </button>
@@ -540,10 +548,10 @@ export default function FeedbackFloating({ currentCourse, currentTm }: FeedbackF
         ref={draggable.ref}
         {...(draggable.isDesktop ? draggable.handlers : {})}
         type="button"
-        aria-label={isOpen ? 'Tutup Request Materi' : 'Buka Request Materi & Feedback'}
+        aria-label={isOpen ? 'Tutup usulan dan koreksi' : 'Buka usulan dan koreksi'}
         aria-controls="material-feedback-panel"
         aria-expanded={isOpen}
-        title={isOpen ? 'Tutup Request Materi' : 'Minta Tambahan Materi / Laporkan'}
+        title={isOpen ? 'Tutup usulan dan koreksi' : 'Usulan dan koreksi'}
         onClick={(e) => {
           if (draggable.isMoved) {
             e.preventDefault();

@@ -432,7 +432,7 @@ function ReadingPanel({
             title="Minta materi tambahan atau laporkan kesalahan materi"
           >
             <MessageSquarePlus size={15} className="text-accent" />
-            <span className="hidden sm:inline">Request Materi</span>
+            <span className="hidden sm:inline">Usulan dan koreksi</span>
           </button>
           <button
             type="button"
@@ -565,7 +565,7 @@ function UniversalCourseDashboard({
     <section className="course-resume" aria-labelledby="course-next-step-title">
       <div className="relative min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
-          {isComplete ? 'Tinjau kembali' : 'Titik belajar berikutnya'}
+          {isComplete ? 'Tinjau kembali' : 'Lanjutkan belajar'}
         </p>
         <h2 id="course-next-step-title" className="mt-1.5 text-lg font-bold leading-snug text-gray-900 dark:text-white md:text-xl md:leading-snug">
           TM {nextTm} · {nextTitle}
