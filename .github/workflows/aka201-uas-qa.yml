@@ -9,6 +9,7 @@ on:
       - 'src/components/BankSoalTab.tsx'
       - 'src/components/course/CourseLayout.tsx'
       - 'scripts/test-aka201-uas.mjs'
+      - 'scripts/test-aka201-browser.mjs'
       - '.github/workflows/aka201-uas-qa.yml'
 permissions:
   contents: read
@@ -30,3 +31,5 @@ jobs:
       - run: npm ci
       - run: node scripts/test-aka201-uas.mjs
       - run: npm run build
+
+      - run: CHROMIUM_PATH=$(command -v google-chrome || command -v chromium) node scripts/test-aka201-browser.mjs
