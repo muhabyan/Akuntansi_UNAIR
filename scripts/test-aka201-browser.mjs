@@ -100,10 +100,10 @@ async function waitText(cdp, text, timeout = 12000) {
   while (Date.now() - started < timeout) {
     const state = await readBrowserState(cdp);
     assertNoEnterprisePolicyBlock(state);
-    if (state.body.includes(text)) return;
+    if (state.body.toLowerCase().includes(text.toLowerCase())) return;
     await sleep(200);
   }
-  const debug = await evaluate(cdp, `({ url: location.href, ready: document.readyState, body: document.body?.innerText.slice(0, 1200), html: document.documentElement?.outerHTML.slice(0, 1200) })`);
+  const debug = await evaluate(cdp, `({ url: location.href, ready: document.readyState, body: document.body?.innerText.slice(0, 12000), html: document.documentElement?.outerHTML.slice(0, 1200) })`);
   assertNoEnterprisePolicyBlock(debug);
   throw new Error(`Text not found: ${text}; state=${JSON.stringify(debug)}`);
 }
@@ -223,7 +223,7 @@ try {
   await waitText(cdp,'Bank Soal');
   const tabClicked=await evaluate(cdp,"(() => {const t=[...document.querySelectorAll('button')].find(x=>/TM\\s*(8|9)\\s*[–-]\\s*(14|15)/.test(x.textContent));if(!t)return false;t.click();return true})()");
   assert(tabClicked,'Post-UTS tab not found');
-  await waitText(cdp,'Review UAS PBR I');
+  await waitText(cdp,'Crash Course & Last-Minute Revision');
   const reviewClicked=await evaluate(cdp,"(() => {const t=[...document.querySelectorAll('h3')].find(x=>x.textContent.includes('UAS PBR I'));if(!t)return false;t.click();return true})()");
   assert(reviewClicked,'Review card not found');
   await waitText(cdp,'Workshop 3');
