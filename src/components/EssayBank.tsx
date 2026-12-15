@@ -16,6 +16,7 @@ const LABEL: Record<string, string> = {
   journal: 'Jurnal',
   report: 'Laporan',
   worksheet: 'Worksheet',
+  table: 'Tabel',
   'cost-sheet': 'Cost Sheet',
   't-account': 'Akun T',
 };
@@ -46,7 +47,7 @@ function itemMeeting(item: BankSoal) {
   return item.scope?.match(/^TM\s+(\d+)(?=\s*:|$)/i)?.[1];
 }
 
-export default function EssayBank({ items, title = 'Bank Soal Esai & Kasus', compact = false }: { items: BankSoal[]; title?: string; compact?: boolean }) {
+export default function EssayBank({ items, title = 'Bank Soal Esai & Kasus', compact = false, renderAnswer }: { items: BankSoal[]; title?: string; compact?: boolean; renderAnswer?: (item: BankSoal) => ReactNode }) {
   const [open, setOpen] = useState<Record<number, boolean>>({});
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -165,7 +166,7 @@ export default function EssayBank({ items, title = 'Bank Soal Esai & Kasus', com
                 {compact ? (
                   <details className="practice-answer-guide">
                     <summary>Panduan jawaban</summary>
-                    <div className={keepsBreaks(b.answerGuide) ? BREAKS : undefined}>{b.answerGuide}</div>
+                    {renderAnswer ? renderAnswer(b) : <div className={keepsBreaks(b.answerGuide) ? BREAKS : undefined}>{b.answerGuide}</div>}
                   </details>
                 ) : <div className={`rounded-2xl border border-accent/22 bg-accent/10 p-4 text-sm leading-7 text-secondary${keepsBreaks(b.answerGuide) ? ` ${BREAKS}` : ''}`}>
                   <span className="font-black text-accent">Panduan jawaban: </span>{b.answerGuide}

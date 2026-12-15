@@ -2,6 +2,7 @@ import { CONCEPT_ESSAYS } from './uasConcept';
 import { CALCULATION_ESSAYS } from './uasCalculation';
 import { TABLE_ESSAYS } from './uasTable';
 import { CASE_ESSAYS } from './uasCases';
+import { UAS_EXPLANATIONS } from './uasExplanations';
 import type { UasEssay } from './uasEssayTypes';
 import type { BankSoal } from '../../types';
 
@@ -10,12 +11,12 @@ export const UAS_ESSAY_BY_ID = new Map(UAS_ESSAYS.map(item => [item.id, item]));
 export const UAS_BANK: BankSoal[] = UAS_ESSAYS.map(item => ({
   type: item.category === 'concept' ? 'essay' : item.category,
   question: item.id + ' · ' + item.question,
-  scope: item.topic + ' · ' + item.standard,
+  scope: 'TM ' + UAS_EXPLANATIONS[item.id][0] + ': ' + item.topic + ' · ' + item.standard,
   difficulty: item.difficulty,
   estimatedTime: item.minutes + ' menit',
   instructions: item.parts?.map((part, index) => String.fromCharCode(97 + index) + '. ' + part.question + ' (' + part.points + ' poin)') ?? ['Jawab dengan alasan dan bukti yang relevan.'],
   rubric: [item.points + ' poin. ' + item.rubric],
-  answerGuide: item.answer + '\n\nAlternatif: ' + item.alternative + '\nKesalahan umum: ' + item.mistake + '\nKata kunci: ' + item.keywords,
+  answerGuide: item.answer + '\n\nMengapa: ' + UAS_EXPLANATIONS[item.id][1] + '\n\nAlternatif: ' + item.alternative + '\nKesalahan umum: ' + item.mistake + '\nKata kunci: ' + item.keywords,
 }));
 
 export function remainingSeconds(deadline: number, now: number): number {

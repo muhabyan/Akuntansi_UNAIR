@@ -6,6 +6,7 @@ import { getBankSoal } from '../data/banksoal/nonPte';
 import { UAS_BANK, UAS_ESSAY_BY_ID, auditRiskResult, materialityResult, ratioResult, opinionResult, remainingSeconds } from '../data/pbri/uasAssessment';
 import { UAS_MOCKS } from '../data/pbri/uasMocks';
 import type { UasEssay } from '../data/pbri/uasEssayTypes';
+import { UAS_EXPLANATIONS } from '../data/pbri/uasExplanations';
 
 const button = 'min-h-11 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
 const field = 'w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink';
@@ -13,10 +14,26 @@ const panel = 'min-w-0 rounded-xl border border-line bg-surface p-4 sm:p-5 space
 const format = (n: number) => n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
 const number = (s: string) => s.trim() === '' ? NaN : Number(s);
 
+function TableAnswer({ item }: { item: UasEssay }) {
+  const headers = item.id === 'T20' ? ['Kondisi', 'Dasar', 'Opini', 'Alasan']
+    : item.id === 'T15' ? ['Temuan & COSO', 'Kontrol', 'TOC', 'Respons lanjutan']
+    : ['T17','T18'].includes(item.id) ? ['Temuan & kelemahan', 'Kontrol kualitas', 'Tindakan', 'Bukti perbaikan']
+    : ['Temuan & risiko/asersi', 'Kontrol', 'TOC', 'Substantive/bukti'];
+  const rows = item.answer.split('\n').map(row => row.split(' | '));
+  if (rows.some(row => row.length !== headers.length)) return <p className="whitespace-pre-line">{item.answer}</p>;
+  return <div className="space-y-3" aria-label="Model jawaban tabel">
+    {rows.map((row, index) => <dl key={index} className="grid gap-2 rounded-lg border border-line p-3 sm:grid-cols-2">
+      {row.map((value, col) => <div key={col} className="min-w-0"><dt className="text-xs font-semibold text-secondary">{headers[col]}</dt><dd className="break-words text-ink">{value}</dd></div>)}
+    </dl>)}
+    <p className="text-xs text-secondary">Di kertas ujian, susun empat kolom sesuai label di atas. Setiap kelompok adalah satu baris.</p>
+  </div>;
+}
+
 function AnswerGuide({ item }: { item: UasEssay }) {
   return <div className="space-y-3 border-t border-line pt-3 text-sm leading-7 text-ink">
     <p className="font-bold">Model jawaban · {item.standard}</p>
-    <p className="whitespace-pre-line break-words">{item.answer}</p>
+    {item.category === 'table' ? <TableAnswer item={item} /> : item.parts ? <div className="space-y-3">{item.parts.map((part,index)=><div key={index}><p className="font-semibold">{String.fromCharCode(97+index)}. {part.question} ({part.points} poin)</p><p className="whitespace-pre-line break-words">{part.answer}</p></div>)}</div> : <p className="whitespace-pre-line break-words">{item.answer}</p>}
+    <div className="rounded-lg border border-line p-3"><p className="font-semibold">Mengapa jawabannya demikian?</p><p>{UAS_EXPLANATIONS[item.id][1]}</p></div>
     <p><strong>Rubrik:</strong> {item.rubric}</p>
     <p><strong>Alternatif:</strong> {item.alternative}</p>
     <p><strong>Kesalahan umum:</strong> {item.mistake}</p>
@@ -116,8 +133,8 @@ export default function Aka201UasPractice({ course }: { course: Course }) {
   const [tab, setTab] = useState<'bank'|'mock'|'tools'|'legacy'|'quiz'>('bank');
   const tabs = [{id:'bank',label:'80 essay'},{id:'mock',label:'10 simulasi UAS'},{id:'tools',label:'Alat belajar'},{id:'legacy',label:'Bank lama'},{id:'quiz',label:'Pilihan & isian'}] as const;
   return <div className="space-y-4 min-w-0">
-    <div className={panel}><h2 className="text-lg font-bold text-ink">Persiapan UAS PBR I</h2><p className="text-sm text-secondary leading-6">Latihan TM1–15 berdasarkan sumber yang tersedia; bukan bocoran soal. Review materi dan tiga workshop tersedia pada kartu Review UAS di materi pasca-UTS.</p><div className="flex flex-wrap gap-2" role="group" aria-label="Jenis latihan PBR I">{tabs.map(item=><button key={item.id} type="button" aria-pressed={tab===item.id} className={button+(tab===item.id?' bg-elevated border-accent':'')} onClick={()=>{if(tab==='mock'&&item.id!=='mock'&&!window.confirm('Keluar dari simulasi? Sesi dan jawaban tidak disimpan.'))return;setTab(item.id);}}>{item.label}</button>)}</div></div>
-    {tab==='bank'&&<EssayBank items={UAS_BANK} title="80 Essay UAS PBR I" compact/>}
+    <div className={panel}><h2 className="text-lg font-bold text-ink">Persiapan UAS PBR I</h2><p className="text-sm text-secondary leading-6">Latihan TM1–15 berdasarkan sumber yang tersedia; bukan bocoran soal. Review materi dan tiga workshop tersedia pada kartu Review UAS di materi pasca-UTS.</p><p className="text-sm leading-6 text-ink"><strong>Mulai dari sini:</strong> K01 atau K12 (kasus 60 poin), T01/T02 (tabel), N01/N03/N11 (hitungan). Cari berdasarkan ID atau pilih TM utama. Buka pembahasan setelah mencoba sendiri; bagian “Mengapa” menjelaskan logika, bukan sekadar kunci.</p><div className="flex flex-wrap gap-2" role="group" aria-label="Jenis latihan PBR I">{tabs.map(item=><button key={item.id} type="button" aria-pressed={tab===item.id} className={button+(tab===item.id?' bg-elevated border-accent':'')} onClick={()=>{if(tab==='mock'&&item.id!=='mock'&&!window.confirm('Keluar dari simulasi? Sesi dan jawaban tidak disimpan.'))return;setTab(item.id);}}>{item.label}</button>)}</div></div>
+    {tab==='bank'&&<EssayBank items={UAS_BANK} title="80 Essay UAS PBR I" compact renderAnswer={bankItem => { const item = UAS_ESSAY_BY_ID.get(bankItem.question.split(" · ")[0]); return item ? <AnswerGuide item={item}/> : bankItem.answerGuide; }}/>}
     {tab==='mock'&&<MockExam/>}
     {tab==='tools'&&<AuditTools/>}
     {tab==='legacy'&&<EssayBank items={getBankSoal(course.code)} title="Bank Soal Sebelumnya" compact/>}

@@ -11,6 +11,7 @@ async function bundle(entry) {
 }
 const a = await bundle('src/data/pbri/uasAssessment.ts');
 const { UAS_MOCKS } = await bundle('src/data/pbri/uasMocks.ts');
+const { UAS_EXPLANATIONS } = await bundle('src/data/pbri/uasExplanations.ts');
 const { UAS_CORE } = await bundle('src/data/pbri/uasCore.ts');
 const { UAS_WORKSHOPS } = await bundle('src/data/pbri/uasWorkshops.ts');
 const { AKA201_READINGS, AKA201_REVIEW_READINGS } = await bundle('src/data/pbri/pbriData.ts');
@@ -24,6 +25,16 @@ assert.equal(AKA201_REVIEW_READINGS.uas.tm,16);
 assert.match(AKA201_REVIEW_READINGS.uas.title,/Crash Course/);
 assert.equal(UAS_CORE.blocks.filter(x=>/^TM\d/.test(x.title)).length,15);
 assert.equal(UAS_WORKSHOPS.length,3);
+assert.equal(Object.keys(UAS_EXPLANATIONS).length,80);
+for (const item of a.UAS_ESSAYS) {
+  const [tm, reasoning] = UAS_EXPLANATIONS[item.id];
+  assert.ok(Number.isInteger(tm) && tm>=1 && tm<=15 && reasoning.length>60);
+  if(item.category==='table') assert.ok(item.answer.split('\n').every(row=>row.split(' | ').length===4),item.id);
+}
+assert.ok(a.UAS_BANK.every(item=>/^TM \d+:/.test(item.scope)&&item.answerGuide.includes('Mengapa:')));
+assert.equal(UAS_CORE.blocks.filter(x=>/^TM\d/.test(x.title)&&x.blocks.some(b=>b.kind==='h3'&&b.text==='Pahami dengan bahasa sederhana')).length,15);
+assert.ok(UAS_WORKSHOPS.every(x=>x.blocks.find(b=>b.kind==='solution-reveal').blocks.some(b=>b.kind==='h3'&&b.text==='Contoh jawaban essay siap tulis')));
+
 assert.equal(UAS_MOCKS.length,10);
 assert.equal(new Set(UAS_MOCKS.flatMap(m=>m.ids)).size,50);
 for (const mock of UAS_MOCKS) {
@@ -72,6 +83,18 @@ try{
   assert.ok(course);
   await React.act(async()=>root.render(React.createElement(Practice,{course})));
   assert.match(body(),/80 essay/);
+  const firstTable = [...doc.querySelectorAll('.essay-question-card button')].find(el=>el.textContent.includes('T01 ·'));
+  assert.ok(firstTable,'T01 card');
+  await React.act(async()=>firstTable.click());
+  const guide=firstTable.closest('.essay-question-card').querySelector('details');
+  assert.ok(guide && !guide.open);
+  await React.act(async()=>{guide.open=true;});
+  assert.ok(guide.querySelector('[aria-label="Model jawaban tabel"]'));
+  assert.match(guide.textContent,/Mengapa jawabannya demikian/);
+  const tmFilter=doc.querySelector('select[aria-label="Pertemuan"]');
+  assert.ok([...tmFilter.options].some(o=>o.value==='14'));
+  await React.act(async()=>{tmFilter.value='14';tmFilter.dispatchEvent(new window.Event('change',{bubbles:true}));});
+  assert.ok(doc.querySelectorAll('.essay-question-card').length<80);
   await click('10 simulasi UAS');
   assert.ok(!body().includes('Model jawaban'));
   await click('Mulai ujian');
@@ -80,6 +103,8 @@ try{
   assert.equal(doc.querySelectorAll('textarea').length,5);
   await click('Akhiri dan buka pembahasan');
   assert.match(body(),/Model jawaban/);
+  assert.match(body(),/Mengapa jawabannya demikian/);
+  assert.ok(doc.querySelector('[aria-label="Model jawaban tabel"]'));
   assert.equal(doc.querySelectorAll('textarea[readonly]').length,5);
   assert.equal(doc.querySelectorAll('input[type="number"]').length,5);
   await click('Pilih paket lain');
