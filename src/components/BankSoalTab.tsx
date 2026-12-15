@@ -1,6 +1,6 @@
 // Wrapper lazy: bank soal esai/kasus. AKBI dan AKM I memakai paket praktik UTS/UAS terpisah.
 import EssayBank from './EssayBank';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { getBankSoal, getBankSoalSets } from '../data/banksoal/nonPte';
 import { hasQuiz } from '../data/quizzes';
 import QuizView from './QuizView';
@@ -8,8 +8,13 @@ import type { Course } from '../types';
 import { usesSemesterThreePractice } from '../lib/semesterThreePractice';
 import '../styles/semester-three-practice.css';
 
+const Aka201UasPractice = lazy(() => import('./Aka201UasPractice'));
+
 export default function BankSoalTab({ course }: { course: Course }) {
   const [practiceKind, setPracticeKind] = useState<'cases' | 'choice'>('cases');
+  if (course.code === 'AKA201') {
+    return <Suspense fallback={<p className="text-sm text-secondary">Memuat latihan PBR I...</p>}><Aka201UasPractice course={course} /></Suspense>;
+  }
   if (course.code === 'AKM201' || course.code === 'AKK201' || course.code === 'PJK201') {
     const sets = getBankSoalSets(course.code);
     const total = sets.reduce((sum, set) => sum + set.items.length, 0);
