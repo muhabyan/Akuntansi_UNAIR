@@ -1181,7 +1181,7 @@ export default function CourseLayout({ course, initialTab = 'tm1-7', initialTm =
                   {((!searchQuery && activeTab === 'pra_uas') || reviewUasMatchesSearch) && reviewUasReading && (
                     <ReviewReadingCard
                       reading={reviewUasReading}
-                      label="Simulasi UAS"
+                      label={course.code === 'AKA201' ? 'Review UAS PBR I · Crash Course & Workshop' : 'Simulasi UAS'}
                       onOpen={() => navigateToReview('uas')}
                     />
                   )}

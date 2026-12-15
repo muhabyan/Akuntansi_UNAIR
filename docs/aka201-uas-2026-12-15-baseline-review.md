@@ -1,0 +1,61 @@
+# AKA201 Phase 0 — targeted academic audit evidence
+Date: 2026-12-15
+Status: provisional study aid and evidence of baseline remediation requirements; NOT Phase 1/2/3 acceptance, not an official answer key or production integration.
+
+## Source boundaries
+Arens et al., *Auditing: The Art and Science of Assurance Engagements*, 15th Canadian edition (2021), verified against the supplied eBook: printed pp. 162–164 (financial ratios), 196–200 (preliminary analytics and materiality), 223–226 (audit risk). Canadian CAS terminology must not silently substitute for Indonesian SA. IAPI official standards index: https://iapi.or.id/cpt-special-content/standar-audit-sa/ ; IAASB 2025 Handbook: https://www.iaasb.org/publications/2025-handbook-international-quality-management-auditing-review-other-assurance-and-related-services ; IAS 37 overview: https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/ . Relevant SA references below are topic references, not a claim of paragraph-by-paragraph verification of current Indonesian editions.
+
+Three workshop scenarios were corroborated against recovered student submissions and the owner prompt. Original lecturer question sheets and official marking keys have not been recovered. The commentary below is a fresh, conditional explanation, not a reproduction of private submissions.
+
+## Existing assessment checks
+- Parsed banksoal/aka201.ts: 21 UTS + 21 UAS = 42 essay/calculation items; all have answer guides. Read all 42 questions and guides.
+- Parsed quiz arrays: 56 + 56 = 112; all answer indices within options; no duplicate IDs within each array. This is structural QA, not proof of every key's academic correctness.
+- Parsed flashcards: 168 unique IDs. Full academic validation pending.
+- Recomputed existing numerical examples: 5% of 4 billion = 200m; 50–60% of 200m = 100–120m; 1% of 200m = 2m. Percentages are illustrative judgments, not mandatory thresholds. Hotel expectation 120 × 70% × 365 × 800,000 = 24.528bn; 3% = 735.84m; 26.1bn − 24.528bn = 1.572bn (6.41% of expectation). Interest 150,000 × 12% × 57/360 = 2,850. AR model 5%/(80% × 100%) = 6.25%. Batch financial total 50m; hash baseline sequence is 4,102+4,215+4,102+4,380+4,215 = 21,014, replacing 4,380 with 4,308 gives 20,942. Deviation rates 4/40 = 10%; 1/40 = 2.5%; 3/40 = 7.5%; 9/50 = 18%; 6/50 = 12%. Rollforward 240+1,800−1,650 = 390m.
+- Required corrections: UTS Q16 opinion conclusions must be conditional on materiality/pervasiveness; UTS Q20 performance-materiality ranges are illustrative, not rules; UTS Q21 turning profit into loss is a qualitative factor, not automatic conclusion; UAS Q17 automated-control testing must address unchanged configuration, ITGC, appropriate scenarios and relevant period, not a universal one-transaction rule; UAS Q20 qualitative answer should not be classified as calculation. Existing content not edited while Gate 0 remains open.
+
+## Workshop 1: legal claim and audit opinion
+Facts: estimate Rp200–600m; unrecorded provision; planning materiality Rp45m; aggregate uncorrected misstatements Rp52m. Relationship between claim and aggregate not specified.
+
+1. Determine whether a present legal/constructive obligation arose from a past event, probable outflow exists, and reliable estimate is possible (PSAK 237 / IAS 37). If all hold, recognize the best estimate; do not simply choose the minimum or midpoint. If recognition criteria fail, evaluate contingent liability disclosure unless remote, as applicable. Obtain counsel evidence under SA 501; inspect correspondence and subsequent developments; challenge management estimates. Insufficient evidence is a distinct issue from proven misstatement.
+2. Assertions: completeness of provisions/liabilities and expenses, valuation of provision, completeness and presentation of disclosures. A missing required provision understates liabilities and expense, potentially overstates profit/equity before tax.
+3. Materiality: 200/45 = 4.44 times, 600/45 = 13.33 times; 52/45 = 115.56%, i.e. exceeds planning materiality by 7m (15.56%). Reassess final materiality, nature and circumstances, individually and in aggregate. Do not add the claim to 52m without confirming it was excluded. Request correction and communicate uncorrected items to TCWG as required by SA 450.
+4. SA 705 decision: established material but nonpervasive misstatement → qualified; established material and pervasive → adverse. Insufficient evidence with possible material but nonpervasive effects → qualified; possible material and pervasive effects → disclaimer. If corrected or no material misstatement and sufficient appropriate evidence, unmodified may be appropriate. Pervasiveness is not determined by a multiple of materiality alone. SA 706 emphasis of matter is not a substitute for modification; it concerns a matter properly presented/disclosed and fundamental to users' understanding, subject to applicable conditions.
+Study trap: a range alone does not prove a provision is mandatory or dictate opinion.
+
+## Workshop 2: preliminary analytical review
+| Indicator | Prior | Current | Industry | Absolute vs prior | Relative vs prior | Absolute vs industry | Relative vs industry |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DSO (days) | 39 | 58 | 40 | +19 | +48.72% | +18 | +45.00% |
+| Inventory turnover (x) | 6.0 | 4.1 | 5.8 | −1.9 | −31.67% | −1.7 | −29.31% |
+| Gross margin | 34% | 28% | 33% | −6 pp | −17.65% | −5 pp | −15.15% |
+
+Relative change = (current − comparator)/comparator × 100%. Percentage points are not relative percentages. DIO using 365 days = 60.83 prior, 89.02 current and 62.93 industry. DSO = 365 / AR turnover; AR turnover = net credit sales / average gross trade receivables (Arens Appendix 5A convention); inventory turnover = COGS / average inventory. Gross margin = (net sales − COGS)/net sales ×100%. If course provides different day-count convention or net receivables definition, follow and disclose it.
+
+| Finding | Risk and assertion | Procedure and evidence |
+|---|---|---|
+| DSO increases | Collectability deteriorates; ECL understated; valuation of AR; possible fictitious/premature sales (occurrence/cut-off) | Reconcile aging with GL; inspect subsequent cash receipts and correspondence; evaluate aging, forward-looking ECL assumptions; confirm AR where appropriate. Subsequent receipt supports collectability of that balance, not every assertion. |
+| Inventory turnover falls | Slow-moving/obsolete stock; overvalued inventory (valuation); possible quantity discrepancies | Inspect aging, attend count as applicable, compare cost to NRV (estimated selling price less completion and selling costs), examine post-year-end sales if informative of year-end conditions. |
+| Gross margin falls | Lower prices, mix, higher costs or accounting misstatement; revenue completeness/accuracy/cut-off or COGS accuracy/valuation depending on mechanism | Disaggregate margins by product/store/month, compare costs and selling prices to invoices; perform cut-off tests in both directions, inspect write-downs and purchase costs. |
+
+SA 315/520: analytical review identifies and assesses risk, not proof of misstatement. SA 500: evaluate relevance and reliability; validate internal reports and extracted data. Consider both plausible business explanations and misstatement hypotheses. Do not conclude fraud just from an unusual ratio.
+
+## Workshop 3: audit program in new POS/inventory system
+| ID | Objective / assertion | Procedure | Evidence and conclusion |
+|---|---|---|---|
+| TC-01 | POS period allocation operates effectively (cut-off) | Walkthrough; inspect configuration, access, change and operation controls. Test approved cases in isolated matching environment: legitimate before/after year-end, delayed offline sync, unauthorized date edit. Check relevant-period logs, exceptions and changes. | Expected vs actual, access/change logs, exception approvals. Evaluate deviation cause, extent and whether reliance remains justified. |
+| ST-01 | Sales recorded in correct period; occurrence/completeness/cut-off | Select recorded sales around closing and vouch to delivery/transfer-of-control evidence; select actual deliveries before/after closing and trace to POS/GL. Investigate mismatches; expand based on risk. | Invoice, POS timestamp, dispatch/delivery evidence, GL posting; bank settlement alone is not proof of delivery. |
+| SB-01 | Recorded inventory exists; complement completeness test | Attend physical inventory count where material unless impracticable; select records to floor for existence, floor to records for completeness; reconcile results to inventory subledger/GL and test intervening transactions if count date differs. | Count sheets, auditor test counts, discrepancy resolution, movement records. |
+| CAAT-01 | Independently test processing and identify exceptions | Read-only extract, verify completeness/accuracy against GL and source, independently recompute expected transaction results and compare POS output (parallel simulation). Investigate exceptions; retain reproducible scripts and logs. | Validated input data, expected vs actual records, documented follow-up; automated output does not alone establish sufficient appropriate evidence. |
+
+SA 315 (risk), 330 (response), 500 (evidence), 501 (inventory), 530 (sampling), 230 (documentation), 265 (control deficiencies). Test data evaluates application processing; parallel simulation compares independent processing results; integrated test facility uses controlled fictitious entities/transactions in an operational system and requires isolation safeguards; embedded audit module monitors predefined events. Avoid live-system manipulation without authorization.
+
+Judgment log example: issue = offline sync changes posting date; alternatives = rely on controls vs expand transaction tests; evidence = configuration, change records, exception logs, observed deliveries; decision = rely only if operating effectiveness supported, otherwise reassess CR and extend substantive procedures; reviewer sign-off and rationale required.
+
+## Rapid revision cross-check
+AR = IR × CR × DR is a conceptual model, not a calibrated probability prediction. High RMM implies lower acceptable DR and stronger nature/timing/extent of audit procedures. Assertions: transaction occurrence/ completeness/ accuracy/ cut-off/ classification/ presentation; balance existence/ rights and obligations/ completeness/ accuracy, valuation and allocation/ classification/ presentation. Vouching recorded entry → support tests occurrence/existence; tracing source → records tests completeness. Recalculation = check math; reperformance = independently execute procedure/control. Design = capable of preventing/detecting/correcting material misstatement; implementation = control exists and is used; operating effectiveness = works consistently during relevant period. Inquiry alone is insufficient for operating effectiveness. Tests of controls evaluate controls; substantive procedures detect material misstatements at assertion level. Substantive procedures are required for each material class of transactions, balance and disclosure regardless of assessed risk (SA 330). COSO components: control environment, risk assessment, control activities, information and communication, monitoring. Fraud triangle: pressure/incentive, opportunity, rationalization. Revenue recognition presumed fraud risk unless justified rebuttal; management override requires response.
+
+Suggested paper-answer sequence: Finding → Risk → Account → Assertion → Standard → Audit Procedure → Evidence → conditional Conclusion.
+
+## Gate disposition
+Phase 0 remains HOLD for comprehensive acceptance: original RPP, full lecturer slides, and course-specific bankruptcy/MFM model unavailable; all existing 112 MCQ keys, 168 flashcards and every module formula/standard anchor still require substantive review. No production change. These targeted checks are immediately usable for exam preparation but do not constitute independently certified workshop reconstruction or mock examinations.

@@ -1,6 +1,6 @@
 // src/data/pbri/pbriData.ts
 // Rangkuman KOMPREHENSIF Pengauditan Berbasis Risiko I (AKA201)
-// Sumber: Arens et al. (16th ed 2024), IAASB ISA Handbook,
+// Sumber: Arens et al. (15th Canadian ed., 2021), IAASB ISA Handbook,
 //         Standar Audit IAPI (SA 200, 210, 220, 230, 240, 250, 265,
 //         300, 315, 320, 330, 450, 500, 505, 520, 700, 701, 705, 706),
 //         Kode Etik IESBA/IAPI, COSO Internal Control (2013).
@@ -21,6 +21,9 @@ import { TM13_READING } from './modules/tm13';
 import { TM14_READING } from './modules/tm14';
 import { TM15_READING } from './modules/tm15';
 import { LEGACY_UAS } from './legacyPasca';
+import { UAS_CORE } from './uasCore';
+import { UAS_WORKSHOPS } from './uasWorkshops';
+import { UAS_TOOLS } from './uasTools';
 import { BENANG_MERAH_READING } from './prep/benangMerah';
 import { PANDUAN_MENJAWAB_KASUS_READING } from './prep/panduanMenjawabKasus';
 import { LATIHAN_SKENARIO_UTS_READING } from './prep/latihanSkenarioUts';
@@ -47,7 +50,7 @@ export const AKA201_READINGS: Record<number, Reading> = {
 // No 'uts' entry: the old TM8 "Simulasi UTS" card is hidden now that the Persiapan UTS pages replace it
 // (TM8 itself stays in the TM 8–14 list until that half is rebuilt).
 export const AKA201_REVIEW_READINGS: Record<string, Reading> = {
-  uas: LEGACY_UAS,
+  uas: { ...UAS_CORE, blocks: [...UAS_CORE.blocks, ...UAS_WORKSHOPS, ...UAS_TOOLS, { kind: 'pendalaman', title: 'Arsip: review program audit sebelumnya', blocks: LEGACY_UAS.blocks }] },
   'prep:benang-merah': BENANG_MERAH_READING,
   'prep:panduan-menjawab-kasus': PANDUAN_MENJAWAB_KASUS_READING,
   'prep:latihan-skenario-uts': LATIHAN_SKENARIO_UTS_READING,

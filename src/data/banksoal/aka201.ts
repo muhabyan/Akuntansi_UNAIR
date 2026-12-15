@@ -102,7 +102,7 @@ export const AKA201_BANK_UTS: BankSoal[] = [
     "type": "essay",
     "scope": "TM 6: Laporan Auditor dan Jenis Opini",
     "question": "Jelaskan bagaimana auditor menentukan jenis opini modifikasian. Terapkan pada: (a) persediaan tidak diturunkan ke nilai realisasi neto; (b) manajemen melarang konfirmasi piutang yang material tetapi tidak pervasif; (c) anak perusahaan besar tidak dikonsolidasi.",
-    "answerGuide": "dua kondisi; definisi pervasif; matriks; (a) wajar dengan pengecualian (dampak disebut); (b) urutan ISA 705 paras. 11–13, lalu wajar dengan pengecualian; (c) tidak wajar."
+    "answerGuide": "dua kondisi; definisi pervasif; matriks; (a) jika salah saji diketahui material nonpervasif: wajar dengan pengecualian; jika pervasif: tidak wajar; jika tidak material dan bukti cukup: tanpa modifikasi untuk isu ini. (b) minta pembatasan dihapus, komunikasi tata kelola, prosedur alternatif; jika bukti tetap tidak cukup dan dampak potensial material nonpervasif: wajar dengan pengecualian. (c) nilai materialitas dan pervasiveness; tidak wajar jika salah saji diketahui material pervasif, jika nonpervasif: wajar dengan pengecualian."
   },
   {
     "type": "essay",
@@ -127,13 +127,13 @@ export const AKA201_BANK_UTS: BankSoal[] = [
     "type": "essay",
     "scope": "TM 7: Materialitas Perencanaan dan Pelaksanaan",
     "question": "Jelaskan perbedaan materialitas keseluruhan dan materialitas pelaksanaan, termasuk alasan materialitas pelaksanaan diperlukan dan faktor yang membuatnya diturunkan.",
-    "answerGuide": "definisi; berbasis pengguna vs risiko; aggregation risk dan penyangga; rentang 50–75%; minimal tiga faktor; penggunaan dalam perencanaan dan evaluasi."
+    "answerGuide": "definisi; berbasis pengguna vs risiko; aggregation risk dan penyangga; rentang ilustratif 50–75% (bukan persentase wajib SA320); minimal tiga faktor; penggunaan dalam perencanaan dan evaluasi."
   },
   {
     "type": "essay",
     "scope": "TM 7: Materialitas Perencanaan dan Pelaksanaan",
     "question": "Manajemen menolak mengoreksi salah saji Rp40.000.000 dengan alasan jumlahnya di bawah materialitas Rp120.000.000. Padahal koreksi itu akan mengubah laba Rp30.000.000 menjadi rugi. Evaluasi argumen manajemen dan jelaskan dampaknya terhadap opini.",
-    "answerGuide": "faktor kualitatif (Table 6-8); revisi materialitas bila hasil aktual jauh dari proyeksi; material walau di bawah angka; komunikasi dengan TCWG; opini modifikasian bila tidak dikoreksi (pervasif atau tidak, TM06)."
+    "answerGuide": "faktor kualitatif (Table 6-8); revisi materialitas bila hasil aktual jauh dari proyeksi; indikator kuat materialitas kualitatif walau di bawah angka, evaluasi dampak bagi pengguna dan agregasi; komunikasi dengan TCWG; opini modifikasian jika salah saji tetap material dan tidak dikoreksi, jenis menurut pervasiveness (TM06)."
   }
 ];
 
@@ -238,7 +238,7 @@ export const AKA201_BANK_UAS: BankSoal[] = [
     "type": "calculation",
     "scope": "TM 14: Pengujian Pengendalian (TOC) & Pengujian Substantif",
     "question": "Dalam contoh PT Maju Bersama di 04, auditor menguji 40 pesanan, mengharapkan 1 deviasi, dan menemukan 4 karena manajer cuti. Hitung tingkat deviasi dan jelaskan evaluasi, respons, serta syarat bukti kontrol otomatis dan interim.",
-    "answerGuide": "Control deviation (deviasi pengendalian) yang diharapkan 1/40 = 2,5%; ditemukan 4/40 = 10%. Selidiki penyebab secara spesifik dan nilai apakah bukti memberi dasar mengandalkan kontrol. Tentukan kebutuhan tes tambahan atau respons melalui prosedur substantif; temuan tidak otomatis dianggap terisolasi. Inquiry harus diperkuat inspeksi, observasi, atau reperformance. Kontrol otomatis dapat diuji satu transaksi bila kontrol umum TI efektif dan program tidak berubah. Bukti interim menuntut bukti perubahan signifikan dan tambahan untuk sisa periode ketergantungan. Angka dan klien merupakan contoh penulis di C-047. Rujukan 04 TM14: C-038 (ARENS pp.314–316; ISA330 paras. 10(a), A26–A27); C-043 (ARENS p.317; ISA330 paras. 9, A28–A29); C-044 (ARENS p.317; ISA330 paras. 11–15, A33–A40); C-046 (ISA330 paras. 16–17, A41–A42, A63; ARENS p.314); C-047 (ISA330 paras. 17, A42, A48)."
+    "answerGuide": "Control deviation (deviasi pengendalian) yang diharapkan 1/40 = 2,5%; ditemukan 4/40 = 10%. Selidiki penyebab secara spesifik dan nilai apakah bukti memberi dasar mengandalkan kontrol. Tentukan kebutuhan tes tambahan atau respons melalui prosedur substantif; temuan tidak otomatis dianggap terisolasi. Inquiry harus diperkuat inspeksi, observasi, atau reperformance. Pengujian kontrol otomatis dapat memerlukan lebih sedikit observasi jika bukti konsistensi pemrosesan, versi/konfigurasi program, perubahan, serta kontrol umum TI memadai; satu transaksi bukan aturan universal. Bukti interim menuntut bukti perubahan signifikan dan tambahan untuk sisa periode ketergantungan. Angka dan klien merupakan contoh penulis di C-047. Rujukan 04 TM14: C-038 (ARENS pp.314–316; ISA330 paras. 10(a), A26–A27); C-043 (ARENS p.317; ISA330 paras. 9, A28–A29); C-044 (ARENS p.317; ISA330 paras. 11–15, A33–A40); C-046 (ISA330 paras. 16–17, A41–A42, A63; ARENS p.314); C-047 (ISA330 paras. 17, A42, A48)."
   },
   {
     "type": "essay",
@@ -253,7 +253,7 @@ export const AKA201_BANK_UAS: BankSoal[] = [
     "answerGuide": "Roll-forward piutang: 240 + 1.800 - 1.650 = Rp390 juta. Control deviation (deviasi pengendalian) = 9/50 = 18%; tingkat item dengan salah saji = 6/50 = 12%. Dua tujuan dievaluasi terpisah. Hasil memicu evaluasi ulang ketergantungan pada kontrol dan peralihan ke substantif seperti Audit 4; TOC yang telah dikerjakan tidak otomatis mengurangi tests of details. Dokumentasikan perubahan signifikan beserta alasan, respons keseluruhan, nature, timing, extent, serta hubungan dengan risiko dan hasil. Angka rupiah berasal dari kasus latihan 2 di 05 dan C-051; berbeda dari Figure 10-7 yang tanpa satuan. Rujukan 04 TM15: C-016 (ARENS pp.341–342); C-019 (ARENS pp.343–344); C-020 (ARENS p.344; ISA330 paras. 8, 17); C-048 (ARENS pp.331, 334, 344; ISA330 paras. 17, 23, A41, A48, A60, A62, A63; ISA300 para. A18); C-050 (ISA300 para. 12; ISA330 para. 28); C-051 (04_canonical_spec.md paragraf C-051; kasus latihan penulis)."
   },
   {
-    "type": "calculation",
+    "type": "essay",
     "scope": "TM 15: CAATs dan Perancangan Program Audit",
     "question": "Gunakan tabel teknik CAATs pada 05 untuk memilih alat: menolak input tidak valid, memverifikasi perhitungan data nyata, menandai transaksi terus-menerus, dan menguji seluruh populasi. Jelaskan syarat data serta catatan sumber tiga teknik tambahan.",
     "answerGuide": "Input tidak valid: test data approach dengan transaksi uji diterima dan ditolak; ITF menjadi variasi pada sistem daring besar. Verifikasi perhitungan: reperformance dengan generalized audit software atau parallel simulation atas data nyata melalui program klien dan auditor. Penandaan berkelanjutan: online audit monitor dengan kriteria transaksi. Populasi penuh: ADA atau perangkat lunak audit umum, dengan tindak lanjut pengecualian. Data harus relevan, andal, bisa diakses, bersih; kontrol umum TI, perubahan program, dan kompetensi diperhatikan. Sampling risk dapat dihilangkan pada cakupan penuh, nonsampling risk tetap. Catatan sumber: ITF, parallel simulation, monitor daring berasal dari satu sumber Jakšić; padanan embedded audit module adalah pembacaan penulis. Rincian cara kerja dari tabel teknik pada 05, dengan rujukan kanonis C-034 sampai C-036. Rujukan 04 TM15: C-034 (ARENS pp.151–153, 316, 349–350, 395–397; JAKSIC); C-035 (JAKSIC; ARENS p.316); C-036 (ARENS pp.316, 341, 349, 396; JAKSIC); C-037 (ARENS p.395); C-039 (ARENS p.396); C-040 (ARENS pp.151–153, 333, 397; ISA330 paras. A29, A36; ISA500 para. A17)."
