@@ -16,6 +16,34 @@ export const UAS_WORKSHOPS: ContentBlock[] = [
         "prompt": "a. Jelaskan asersi dan perlakuan provisi. b. Hitung materiality comparison, pilih prosedur bukti dan simpulkan kemungkinan opini.",
         "blocks": [
           {
+            "kind": "h3",
+            "text": "Langkah berpikir 1–4"
+          },
+          {
+            "kind": "p",
+            "text": "1. Identifikasi akun: provisi merupakan liabilitas yang jumlah atau waktunya tidak pasti. Jika seharusnya diakui tetapi belum dicatat, liabilitas dan beban terlalu rendah, laba terlalu tinggi. Completeness adalah pertanyaan apakah kewajiban yang seharusnya ada sudah dicatat; valuation adalah pertanyaan apakah jumlahnya tepat."
+          },
+          {
+            "kind": "p",
+            "text": "2. Periksa tiga syarat pengakuan: kewajiban kini akibat kejadian masa lalu, kemungkinan besar arus keluar, dan estimasi andal. Gugatan saja belum membuktikan ketiga syarat. Jika kewajiban mungkin atau tidak probable, pertimbangkan pengungkapan kecuali remote; bila tidak bisa mengestimasi kewajiban kini secara andal, pertimbangkan contingent liability."
+          },
+          {
+            "kind": "p",
+            "text": "3. Hitung Rp52 juta − Rp45 juta = Rp7 juta. Rp52/45 × 100% = 115,56%; berarti 15,56% di atas materiality. Jangan otomatis menambahkan nilai gugatan; periksa dahulu apakah termasuk Rp52 juta dan berapa koreksi yang benar."
+          },
+          {
+            "kind": "p",
+            "text": "4. Periksa bukti: surat penasihat hukum, minutes rapat, korespondensi, serta estimasi manajemen. Minta koreksi bila perlu. Jika ditolak, bedakan salah saji diketahui dari bukti tidak cukup, kemudian nilai materialitas dan pervasiveness."
+          },
+          {
+            "kind": "h3",
+            "text": "Contoh jawaban essay siap tulis"
+          },
+          {
+            "kind": "p",
+            "text": "Gugatan yang belum diprovisikan menimbulkan risiko kurang saji liabilitas dan beban serta ketidaklengkapan pengungkapan. Auditor harus memastikan apakah kewajiban kini, kemungkinan arus keluar, dan estimasi andal terpenuhi. Berdasarkan SA 501 dan SA 540, auditor menelaah dokumen legal, menghubungi penasihat hukum bila relevan, dan mengevaluasi estimasi manajemen. Salah saji tidak dikoreksi Rp52 juta melebihi materiality Rp45 juta sebesar Rp7 juta. Auditor meminta koreksi serta mengevaluasi agregasi dan sifat salah saji. Apabila salah saji yang diketahui tetap material tetapi tidak pervasive, opini qualified; apabila material dan pervasive, adverse. Apabila bukti tidak cukup setelah alternatif dilakukan, jenis opini ditentukan berdasarkan dampak potensial, bukan otomatis adverse."
+          },
+          {
             "kind": "p",
             "text": "a. Risiko liability dan expense understated (completeness dan valuation), disclosure kurang. Provisi hanya jika ada kewajiban kini legal/konstruktif dari peristiwa lalu, outflow probable dan estimasi andal. Jika possible obligation atau outflow tidak probable, disclosure contingent liability kecuali remote; evaluasi fakta. Best estimate tidak otomatis Rp400 juta; titik tengah masuk akal hanya jika rentang kontinu dan setiap nilai sama mungkin."
           },
@@ -109,6 +137,56 @@ export const UAS_WORKSHOPS: ContentBlock[] = [
         "title": "Kerjakan terlebih dahulu (30 poin, 30 menit)",
         "prompt": "Hitung perubahan absolut dan relatif terhadap tahun lalu dan industri. Buat tabel finding, risiko/asersi, prosedur, bukti, kesimpulan.",
         "blocks": [
+          {
+            "kind": "h3",
+            "text": "Langkah hitung, jangan langsung menghafal tabel"
+          },
+          {
+            "kind": "p",
+            "text": "Rumus perubahan absolut = kini − pembanding. Rumus perubahan relatif = (kini − pembanding)/pembanding × 100%. Gunakan angka tahun lalu ketika membandingkan tren dan angka industri ketika membandingkan industri."
+          },
+          {
+            "kind": "table",
+            "headers": [
+              "Rasio",
+              "Langkah vs tahun lalu",
+              "Langkah vs industri"
+            ],
+            "rows": [
+              [
+                "DSO",
+                "58−39=19; 19/39×100%=48,72%",
+                "58−40=18; 18/40×100%=45%"
+              ],
+              [
+                "Inventory turnover",
+                "4,1−6=−1,9; −1,9/6×100%=−31,67%",
+                "4,1−5,8=−1,7; −1,7/5,8×100%=−29,31%"
+              ],
+              [
+                "GPM",
+                "28−34=−6 pp; −6/34×100%=−17,65%",
+                "28−33=−5 pp; −5/33×100%=−15,15%"
+              ]
+            ],
+            "stackOnMobile": "always"
+          },
+          {
+            "kind": "h3",
+            "text": "Mengapa asersi ini, bukan asersi lainnya?"
+          },
+          {
+            "kind": "p",
+            "text": "DSO naik → pembayaran lebih lambat → nilai piutang bersih mungkin terlalu tinggi bila ECL terlalu kecil. Valuation paling langsung; existence baru relevan jika ada indikasi piutang fiktif. Turnover turun → barang lebih lama tersimpan → kemungkinan usang/NRV rendah. Valuation paling langsung; existence perlu jika ada indikasi saldo fiktif atau catatan tidak andal. GPM turun → proporsi COGS terhadap sales naik; uji perubahan harga, biaya, mix dan pencatatan. Tidak ada satu asersi pasti tanpa fakta tambahan."
+          },
+          {
+            "kind": "h3",
+            "text": "Contoh jawaban essay siap tulis"
+          },
+          {
+            "kind": "p",
+            "text": "DSO meningkat 19 hari dari 39 menjadi 58 hari (48,72%) dan lebih tinggi 18 hari dari industri. Ini menunjukkan perlambatan penagihan dan meningkatkan risiko piutang terlalu tinggi karena ECL tidak memadai. Auditor perlu merekonsiliasi aging ke GL, memeriksa penerimaan kas setelah tanggal laporan dan mengevaluasi asumsi ECL. Namun, perubahan syarat kredit dapat menjelaskan kenaikan DSO; karena itu kesimpulan salah saji baru dibuat setelah bukti diperoleh. Lakukan pola yang sama untuk inventory turnover dan GPM."
+          },
           {
             "kind": "table",
             "headers": [
@@ -217,6 +295,57 @@ export const UAS_WORKSHOPS: ContentBlock[] = [
         "title": "Kerjakan terlebih dahulu (40 poin, 40 menit)",
         "prompt": "Susun risk-control-assertion-procedure matrix untuk kedua risiko; bedakan walkthrough, TOC dan substantive; pilih CAATs dan dokumentasikan judgment.",
         "blocks": [
+          {
+            "kind": "h3",
+            "text": "Dari temuan menjadi audit program"
+          },
+          {
+            "kind": "p",
+            "text": "Bayangkan transaksi POS yang dilakukan 31 Desember tetapi baru tersinkronisasi 1 Januari. Jika kendali barang sudah berpindah pada 31 Desember, sales yang dicatat Januari menyebabkan pendapatan Desember kurang saji: cut-off. Bila transfer kendali baru Januari tetapi jurnal Desember, arah salah saji terbalik."
+          },
+          {
+            "kind": "table",
+            "headers": [
+              "Tujuan",
+              "Apa yang dilakukan auditor",
+              "Mengapa"
+            ],
+            "rows": [
+              [
+                "Walkthrough",
+                "Ikuti satu transaksi dari receipt sampai buku besar dan log sync",
+                "Memahami desain serta implementasi kontrol"
+              ],
+              [
+                "TOC",
+                "Uji apakah aturan posting, lock period, log dan review exception benar-benar bekerja pada periode relevan",
+                "Mengukur apakah kontrol dapat diandalkan"
+              ],
+              [
+                "Substantive",
+                "Bandingkan jurnal sekitar tutup buku dengan bukti transfer kendali dua arah",
+                "Mengidentifikasi salah saji periode"
+              ],
+              [
+                "CAATs",
+                "Uji input normal/batas/invalid dalam lingkungan aman; hitung ulang tanggal posting dengan logika independen dan data tervalidasi",
+                "Menilai aturan dan mendeteksi exception"
+              ]
+            ],
+            "stackOnMobile": "always"
+          },
+          {
+            "kind": "p",
+            "text": "Untuk inventory existence, pilih item dari daftar menuju barang fisik. Untuk completeness, mulai dari barang fisik milik perusahaan menuju daftar. Count independen adalah kontrol perusahaan; menyaksikan count dan melakukan test count adalah prosedur auditor. Menyebut 'cek stok' tanpa arah dan tujuan tidak cukup."
+          },
+          {
+            "kind": "h3",
+            "text": "Contoh jawaban essay siap tulis"
+          },
+          {
+            "kind": "p",
+            "text": "Risiko utama sistem POS adalah sales cut-off karena tanggal sinkronisasi bisa berbeda dari tanggal transfer kendali. Kontrol yang diharapkan ialah pencatatan berdasarkan tanggal kejadian yang tervalidasi, penguncian periode, dan review exception oleh supervisor. Auditor menguji desain dan implementasi melalui walkthrough, kemudian menguji efektivitas kontrol dengan transaksi uji sebelum dan sesudah tutup buku serta pemeriksaan log dan perubahan konfigurasi. Sebagai prosedur substantif, auditor mencocokkan jurnal penjualan dengan bukti transfer kendali dan menelusuri dokumen transfer ke jurnal dalam dua arah. Hasil exception ditelusuri dan dievaluasi sebelum menarik kesimpulan; apabila kontrol tidak efektif, reliance ditinjau ulang dan respons substantif disesuaikan."
+          },
           {
             "kind": "table",
             "headers": [
