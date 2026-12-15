@@ -25,7 +25,7 @@ Retrieved complete GitHub tree (2914 entries, not truncated), all 15 current mod
 - src/data/pbri/legacyPasca.ts maps old TM14 audit program to UAS tm16. This is a real coverage mismatch; old module must be preserved as an archived source, and review rebuilt before UAS release.
 - src/data/pbri/pbriPracticeCases.ts: 14 exported cases; no claim they are original workshops.
 - src/data/pbri/prep: benangMerah, panduanMenjawabKasus, latihanSkenarioUts, latihanPenyelesaianMasalah.
-- src/data/banksoal/aka201.ts existing essay bank (historical audit 42, 21 each UTS/UAS); src/data/quizzes/aka201.ts historical 112 MCQ; src/data/flashcards/aka201.ts historical 168 cards. Current exports confirmed, historical counts require exact recount.
+- src/data/banksoal/aka201.ts existing essay bank (historical audit 42, 21 each UTS/UAS); src/data/quizzes/aka201.ts historical 112 MCQ; src/data/flashcards/aka201.ts historical 168 cards. Exact current counts verified: 42 essay/calculation items (21+21), 112 MCQ (56+56), 168 flashcards. All 42 have answer guides; all MCQ answer indices in range; no duplicate IDs within each array. All 42 essay question/guide pairs read; academic validation of all MCQ/flashcard contents still pending.
 - content-pipeline/AKA201/TM09–15/reading.json and coverage.md are canonical editable sources; generated TS must be regenerated via scripts/build-aka201-readings.mjs (TM09 has dedicated build script). TM01–07 package in docs/perapian/WEB/20261006/packages/AKA201; generated module comments warn against direct edits.
 - Existing source header pbriData.ts says Arens 16th ed 2024 but historical source inventory and original textbook confirm 15th Canadian ed. Correct header after scope/anchor verification; no blanket claim of 16th or page references until verified.
 
@@ -56,9 +56,13 @@ P0: no recovered official RPP and complete lecturer source set, so exact Sub-CPM
 P0: 80 essays / 10 mocks are not verified deliverables; existing bank is smaller (historical count). Preserve it and add validated assessments later.
 P1: no literal Altman, bankruptcy, M-score or MFM matches in current module sources checked; keyword absence is a signal, not proof of absent concept. Recover lecturer model/version or label optional enrichment.
 P1: course header edition conflicts with source inventory and book.
-P1: rubric and full case comparison not complete. Existing bank and answer keys require line-by-line check.
+P1: targeted essay-bank audit found conditional-opinion issues (UTS Q16), illustrative materiality percentages (UTS Q20), qualitative materiality nuance (UTS Q21), automated control test scope (UAS Q17) and mislabeled calculation (UAS Q20). Full case, rubric, MCQ and flashcard checks incomplete.
 P1: public repository: anonymize student submissions, use faithful paraphrases, no private source links, no bulk copyrighted text.
 P1: source supplement transforms runtime readings through applyCourseAudit; check live output after local/CI build.
+
+## Additional Phase 0 evidence
+- [Targeted academic audit evidence](docs/aka201-uas-2026-12-15-baseline-review.md), commit 87eec096dbb865a83bc3cec7d04ff7a0ef0a0cae, verified file readback. Contains numerical recomputations, source boundaries, three provisional workshop review notes, and identified assessment defects. Not a Phase 1/2/3 accepted deliverable.
+- Actual Arens printed pp. 162–164, 196–200 and 223–226 were inspected for ratios, preliminary analytics, materiality and audit risk. Recalculated workshop ratios, materiality comparisons and existing bank examples. No claim of full source-anchor review.
 
 ## Gate 0 re-audit
 PASS: exact baseline and branch, repository path inventory, all 15 module sources retrieved, chapter-level comparison against actual book contents, three workshop responses located and read, clear known/unknown scope, no destructive or global changes.
@@ -66,11 +70,11 @@ HOLD: complete original RPP/slide/model recovery and exhaustive academic check o
 
 ## Next action
 1. Retrieve original AKA201_RPP_Syllabus.xlsx and original slides (especially bankruptcy/MFM); if unavailable after reasonable search, mark source gaps and limit claims explicitly. Read Arens specific pages and official SA versions/effective dates.
-2. Audit every existing equation, answer key and example; use canonical sources and preserve material. Compare current bank counts and question metadata; add evidence to this handoff. Reassess Phase 0.
+2. Audit every existing equation, answer key and example; use canonical sources and preserve material. Counts and initial bank audit are complete; continue substantive audit of MCQ/flashcards and module-level examples/anchors, resolve identified errors in scoped candidate edits. Reassess Phase 0.
 3. Once gate accepted, reconstruct material and review UAS in branch, then independent phase gates for workshop, assessment, tools, verification, deployment. Use existing reading schema and scope only AKA201. Do not merge/deploy on HOLD.
 4. Each completed phase: write acceptance criteria, evidence, changed files, commit SHA, limitations, exact next action. Build/typecheck/regression and mobile/dark mode tests before merge, then verify live production.
 
 ## Commit / deployment
-This document is the Phase 0 evidence/continuation handoff. Its commit SHA is returned by GitHub and can be obtained with git log or the file history (a commit cannot contain its own resulting SHA). Main unchanged; production not deployed or verified. No new essay bank/mocks have been certified.
+Files changed: HANDOFF_AKA201.md (initial commit e21508e15cb55889d00dbd4aaccc986f45d59a28; updated here), docs/aka201-uas-2026-12-15-baseline-review.md (commit 87eec096dbb865a83bc3cec7d04ff7a0ef0a0cae). No application files changed. This document is the Phase 0 evidence/continuation handoff. Its commit SHA is returned by GitHub and can be obtained with git log or the file history (a commit cannot contain its own resulting SHA). Main unchanged; production not deployed or verified. No new essay bank/mocks have been certified.
 
 Continuation prompt: Read HANDOFF_AKA201.md on branch pbr-i/uas-2026-12-15 in muhabyan/Akuntansi_UNAIR. Read owner specification (AkuntansiHub PBR I Comprehensive Academic Update & UAS Preparation dated 15 Dec 2026). Continue from Phase 0 HOLD, resolve and document gaps without fabricating sources; verify each gate before next, preserve old content and design, prioritize UAS review and workshops, then 80 essays/10 mocks, tools, QA and deployment only on evidence.
