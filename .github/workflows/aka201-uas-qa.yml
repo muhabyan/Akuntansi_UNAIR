@@ -1,0 +1,32 @@
+name: AKA201 UAS candidate QA
+on:
+  push:
+    branches: ['pbr-i/uas-2026-12-15']
+    paths:
+      - 'src/data/pbri/**'
+      - 'src/data/banksoal/aka201.ts'
+      - 'src/components/Aka201UasPractice.tsx'
+      - 'src/components/BankSoalTab.tsx'
+      - 'src/components/course/CourseLayout.tsx'
+      - 'scripts/test-aka201-uas.mjs'
+      - '.github/workflows/aka201-uas-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: aka201-uas-qa
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/test-aka201-uas.mjs
+      - run: npm run build
