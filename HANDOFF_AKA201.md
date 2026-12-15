@@ -1,0 +1,76 @@
+# AKA201 PBR I — UAS 16 Desember 2026: Phase 0 baseline & handoff
+
+Status: HOLD for full reconstruction / production; baseline structural inventory completed, academic comparison partial. No phase 1–6 acceptance granted.
+Baseline main commit: 1e27a22f969276578e12a2437b24d3560e3729fd
+Baseline branch created from that exact commit. Scope: AKA201 only. No global redesign.
+
+## Objective and acceptance contract
+Paper-based, closed-book, 110 minutes, 7 pages, physical calculator only, per owner-provided exam brief. 1a–b 20 points (Sub-CPMK 3/4); 2a–b table essays 20 (4/5); 3a–d comprehensive case 60 (1–5). Not an authenticated exam paper. Preserve all existing material unless a verified correction is necessary. Minimum 80 distinct essays (25 conceptual/application, 20 calculation/analysis, 20 table, 15 comprehensive) and 10 distinct mocks; all require answer/rubric/QA. Do not label simulations original.
+
+## Sources and provenance
+- Library: Arens et al., Auditing: The Art and Science of Assurance Engagements, 15th Canadian edition, 2021; original PDF located, contents and preface read (physical PDF pages 2–6). Contents match chapter ranges below; no assertion that every individual page anchor was checked. Canadian CAS must be distinguished from Indonesian SA.
+- Repository historical source inventory: docs/perapian/WEB/20261006/packages/AKA201/shared/source_inventory.md (reports prior access to 15th ed., RPP, IAASB 2025 Handbook). docs/audit-2026-10-12/AKA201.md records local source path C:\cek\PBR I\Materi\AKA201_RPP_Syllabus.xlsx; original workbook not retrieved in this execution. Historical reports are secondary evidence.
+- IAPI official index https://iapi.or.id/cpt-special-content/standar-audit-sa/ ; SA 315 revision https://iapi.or.id/sa315-revisi24/ ; IAASB 2025 Handbook https://www.iaasb.org/publications/2025-handbook-international-quality-management-auditing-review-other-assurance-and-related-services ; IAS 37 official overview https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/ . Index/overview retrieved, not all full standards or effective dates.
+- Workshop TM1–7: two duplicate individual case-response versions located in Drive; case details cross-checked to owner prompt, not lecturer original paper.
+- Workshop Sub-CPMK 3: student response Risk Based Audit Planning – Preliminary Analytical Review located in Drive; source contains two versions of same answer. DSO, turnover, margin confirmed.
+- Workshop Sub-CPMK 5: PBR_I_Kelas_L_Group_R_Audit_Program_Memorandum.pdf, 3 pages, dated 28 Nov 2026, read in Library. Student group submission, not lecturer marking key.
+- Library PBR KELOMPOK E TM 10 (4).pdf (student presentation, audit evidence); excerpt inspected. Slide 4 timing repeats extent; do not reproduce. Slide 6 direction depends on assertion: ledger-to-source relevant to occurrence, source-to-ledger to completeness.
+- Library PBR_I_Week_15_Guest_Lecture_Complete_Notes.pdf (24 Nov 2026), notes based on lecture recordings; first two pages inspected. AI applications, limitations, and study-specific reported performance; not guaranteed benchmarks.
+- No original lecturer workshop sheets, complete TM1–15 slide set, complete RPP/Syllabus workbook, original MFM or bankruptcy model notes, or official marking key recovered yet. Do not invent mapping or model coefficients. Searches: Drive PBR, Pengauditan, Arens, Auditing, RPP; Library source names and topic searches. No student names/NIM or private Drive links are published in this public repository.
+
+## Baseline evidence and inventory
+Retrieved complete GitHub tree (2914 entries, not truncated), all 15 current module sources (text retrieved; section and keyword inventory, not exhaustive sentence-level verification), pbriData.ts, legacyPasca.ts, pbriPracticeCases.ts, quiz/bank/flashcard sources, courseRegistry.ts, examReview.ts and historical audit documents.
+- src/data/pbri/modules/tm1.ts … tm15.ts; 14 instructional modules plus TM8 UTS synthesis.
+- src/data/pbri/pbriData.ts routes all 15 and prep keys, and uas: LEGACY_UAS.
+- src/data/pbri/legacyPasca.ts maps old TM14 audit program to UAS tm16. This is a real coverage mismatch; old module must be preserved as an archived source, and review rebuilt before UAS release.
+- src/data/pbri/pbriPracticeCases.ts: 14 exported cases; no claim they are original workshops.
+- src/data/pbri/prep: benangMerah, panduanMenjawabKasus, latihanSkenarioUts, latihanPenyelesaianMasalah.
+- src/data/banksoal/aka201.ts existing essay bank (historical audit 42, 21 each UTS/UAS); src/data/quizzes/aka201.ts historical 112 MCQ; src/data/flashcards/aka201.ts historical 168 cards. Current exports confirmed, historical counts require exact recount.
+- content-pipeline/AKA201/TM09–15/reading.json and coverage.md are canonical editable sources; generated TS must be regenerated via scripts/build-aka201-readings.mjs (TM09 has dedicated build script). TM01–07 package in docs/perapian/WEB/20261006/packages/AKA201; generated module comments warn against direct edits.
+- Existing source header pbriData.ts says Arens 16th ed 2024 but historical source inventory and original textbook confirm 15th Canadian ed. Correct header after scope/anchor verification; no blanket claim of 16th or page references until verified.
+
+## Coverage matrix: existing repository mapping, not independently authenticated RPP
+| TM | Current topic | Arens 15th chapter / official standard anchor | Gap / audit disposition |
+|---|---|---|---|
+| 1 | Assurance and audit purpose | Ch1; SA200 | Preserve; contrast reasonable/limited/no assurance |
+| 2 | Profession and quality management | Ch2; SMM1/SA220 | Verify Indonesian effective dates, distinction older quality control |
+| 3 | Ethics, independence and liability | Ch3; KEPAP | Preserve; distinguish Canadian code from KEPAP |
+| 4 | Responsibilities, skepticism, judgment | Ch4; SA200/240 | Preserve; check limitations and fraud vs error |
+| 5 | Cycles and assertions | Ch4; SA315 | Preserve; exercise existence vs occurrence, completeness vs valuation |
+| 6 | Audit report and opinions | Ch18; SA700/701/705/706/570 | Add workshop decision matrix and conditional judgments |
+| 7 | Materiality | Ch6; SA320/450 | Add aggregate misstatement exercise; benchmarks illustrative |
+| 8 | Integrated UTS review | Repository synthesis TM1–7 | Preserve; not verified as standalone lecture |
+| 9 | Planning, client acceptance, preliminary review | Ch6; SA210/300/315 | Expand case with actual DSO/turnover/GPM; no fraud conclusion from ratios |
+| 10 | Evidence, analytics and ADA | Ch5 + App5A; SA500/520 | Need ratio drill incl. day-count assumptions, tracing/vouching, corrected timing from presentation |
+| 11 | Documentation | Ch5; SA230 | Add judgment log and evidence trail; maintain student-friendly structure |
+| 12 | Risk model, fraud | Ch7; SA315/240/330 | Check numerical risk model, management override, presumed revenue risk; MFM/model missing primary source |
+| 13 | COSO and IT controls | Ch8; SA315 | Preserve; connect specific controls to assertions, distinguish design/implementation |
+| 14 | Control assessment/TOC/substantive | Ch9; SA330/265 | Check distinction when substantive alone insufficient; avoid blanket TOC-only |
+| 15 | CAATs and audit program | Ch10; Ch11 ADA; SA300/330/500 | POS workshop and AI lecture notes; verify data reliability, judgment and confidentiality |
+
+Sub-CPMK 1/2: exact official descriptions unavailable; prior repo has UTS preparation including SCPMK2 problem-solving, not authoritative mapping. TM1–7 workshop case is confirmed but not assigned to a particular Sub-CPMK. Sub-CPMK3: preliminary analytical review (student workshop). Sub-CPMK4: official wording not retrieved; exam brief associates with Q1/Q2. Sub-CPMK5: audit program memorandum (student workshop). No speculative mapping.
+
+## Baseline gap register
+P0: UAS summary is legacy audit program, not comprehensive; priority correction.
+P0: no recovered official RPP and complete lecturer source set, so exact Sub-CPMK mapping cannot be certified.
+P0: 80 essays / 10 mocks are not verified deliverables; existing bank is smaller (historical count). Preserve it and add validated assessments later.
+P1: no literal Altman, bankruptcy, M-score or MFM matches in current module sources checked; keyword absence is a signal, not proof of absent concept. Recover lecturer model/version or label optional enrichment.
+P1: course header edition conflicts with source inventory and book.
+P1: rubric and full case comparison not complete. Existing bank and answer keys require line-by-line check.
+P1: public repository: anonymize student submissions, use faithful paraphrases, no private source links, no bulk copyrighted text.
+P1: source supplement transforms runtime readings through applyCourseAudit; check live output after local/CI build.
+
+## Gate 0 re-audit
+PASS: exact baseline and branch, repository path inventory, all 15 module sources retrieved, chapter-level comparison against actual book contents, three workshop responses located and read, clear known/unknown scope, no destructive or global changes.
+HOLD: complete original RPP/slide/model recovery and exhaustive academic check of all formulas, terminology, examples, answer keys; local git clone failed DNS resolution, no build or runtime evidence. No phase 1 acceptance claimed. Baseline inventory itself is usable for next execution; full gate remains open under owner instruction to audit before advancing.
+
+## Next action
+1. Retrieve original AKA201_RPP_Syllabus.xlsx and original slides (especially bankruptcy/MFM); if unavailable after reasonable search, mark source gaps and limit claims explicitly. Read Arens specific pages and official SA versions/effective dates.
+2. Audit every existing equation, answer key and example; use canonical sources and preserve material. Compare current bank counts and question metadata; add evidence to this handoff. Reassess Phase 0.
+3. Once gate accepted, reconstruct material and review UAS in branch, then independent phase gates for workshop, assessment, tools, verification, deployment. Use existing reading schema and scope only AKA201. Do not merge/deploy on HOLD.
+4. Each completed phase: write acceptance criteria, evidence, changed files, commit SHA, limitations, exact next action. Build/typecheck/regression and mobile/dark mode tests before merge, then verify live production.
+
+## Commit / deployment
+This document is the Phase 0 evidence/continuation handoff. Its commit SHA is returned by GitHub and can be obtained with git log or the file history (a commit cannot contain its own resulting SHA). Main unchanged; production not deployed or verified. No new essay bank/mocks have been certified.
+
+Continuation prompt: Read HANDOFF_AKA201.md on branch pbr-i/uas-2026-12-15 in muhabyan/Akuntansi_UNAIR. Read owner specification (AkuntansiHub PBR I Comprehensive Academic Update & UAS Preparation dated 15 Dec 2026). Continue from Phase 0 HOLD, resolve and document gaps without fabricating sources; verify each gate before next, preserve old content and design, prioritize UAS review and workshops, then 80 essays/10 mocks, tools, QA and deployment only on evidence.
