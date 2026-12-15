@@ -218,7 +218,7 @@ export const CALCULATION_ESSAYS: UasEssay[] = [
     "standard": "SA330/500",
     "minutes": 10,
     "points": 10,
-    "question": "Invoice Rp120 juta dicatat 30 Des, transfer control 3 Jan; delivery Rp80 juta terjadi 31 Des tetapi invoice baru 2 Jan. Hitung gross dan net salah saji revenue tahun berjalan, abaikan COGS/pajak.",
+    "question": "Invoice Rp120 juta dicatat 30 Des, transfer control 3 Jan; delivery Rp80 juta terjadi 31 Des (asumsikan transfer kendali saat delivery), tetapi invoice baru 2 Jan. Hitung gross dan net salah saji revenue tahun berjalan, abaikan COGS/pajak.",
     "answer": "Early +120 (over), late −80 (under); gross 200; net revenue overstated 40 juta. Koreksi kedua transaksi, evaluasi terpisah dan agregat; jangan hanya net.",
     "keywords": "cut-off; gross/net",
     "alternative": "Periksa contract acceptance.",
