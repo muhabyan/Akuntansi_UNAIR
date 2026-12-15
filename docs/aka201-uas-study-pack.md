@@ -1,6 +1,6 @@
 # PBR I — Paket belajar UAS 16 Desember 2026
 
-Materi cadangan yang dapat dibuka langsung melalui GitHub tanpa menunggu production. Simulasi buatan, bukan soal asli UAS. Pemetaan TM mengikuti repository; RPP asli dan versi model bankruptcy/MFM belum ditemukan. Pembahasan menggunakan rubrik mandiri, bukan AI grading.
+Versi penyempurnaan pedagogis: bahasa sederhana, langkah berpikir, dan penjelasan setiap essay. Simulasi buatan, bukan soal asli UAS. Pemetaan TM mengikuti repository; RPP asli dan versi model bankruptcy/MFM belum ditemukan. Pembahasan menggunakan rubrik mandiri, bukan AI grading.
 
 ## Mulai dari sini
 
@@ -14,7 +14,36 @@ UAS 16 Desember 2026: paper-based, closed book, 110 menit, kalkulator fisik. For
 
 Saat ujian: alokasikan 20 menit Q1, 20 menit Q2, 60 menit Q3, 10 menit baca dan cek. Gunakan Finding → Risk → Account → Assertion → Standard → Procedure → Evidence → Conclusion; jangan hanya menyebut standar.
 
+### Peta besar audit: dari kasus sampai opini
+
+| Langkah | Pertanyaan yang harus dijawab |
+|---|---|
+| 1. Planning dan risiko | Apa yang berubah atau mencurigakan? Akun mana mungkin salah? |
+| 2. Asersi dan materiality | Salahnya berupa apa? Seberapa penting untuk pengguna? |
+| 3. Internal control | Apa yang seharusnya mencegah atau mendeteksi salah saji? |
+| 4. Audit response | Uji apakah kontrol bekerja (TOC); cari salah saji (substantive). |
+| 5. Evidence dan dokumentasi | Bukti apa yang cukup dan tepat? Catat hasil serta alasan. |
+| 6. Evaluasi dan opini | Minta koreksi; nilai salah saji tersisa atau keterbatasan bukti; simpulkan. |
+
+Alur ini berulang: jika bukti bertentangan atau kontrol gagal, kembali ke penilaian risiko dan ubah prosedur. Jangan lompat dari finding ke opini.
+
+### Prioritas belajar berdasarkan format ujian yang kamu berikan
+
+| Bagian | Fokus dan latihan |
+|---|---|
+| Q3 · 60 poin | Prioritas utama: workshop 3, risiko → asersi → kontrol → TOC → substantive → bukti → kesimpulan. Latih K01, K02 atau K12. |
+| Q2 · 20 poin | Latih tabel workshop 2 dan 3, T01/T02/T16. Isi setiap kolom secara konkret. |
+| Q1 · 20 poin | Rasio, DR, materiality dan alasan prosedur. Latih N01, N03, N11, C14, C20. |
+
+Ini prioritas pembelajaran berdasarkan bobot dan pola workshop, bukan prediksi pasti topik atau pemetaan Sub-CPMK resmi.
+
 ## TM1 — Assurance dan tujuan audit (SA 200; Arens Ch.1)
+
+### Pahami dengan bahasa sederhana
+
+Bayangkan investor membeli saham berdasarkan laporan yang disusun manajemen. Auditor tidak membuat laporan itu menjadi benar; ia memeriksa bukti sehingga dapat menyatakan apakah laporan bebas salah saji material. Material artinya cukup penting untuk memengaruhi keputusan pengguna.
+
+Contoh: auditor memilih sampel faktur dan menguji estimasi penyisihan piutang. Walaupun pengujian memadai, transaksi kecil yang salah mungkin tidak terdeteksi. Karena itu reasonable assurance berbeda dari garansi.
 
 Audit laporan keuangan meningkatkan kepercayaan pengguna melalui opini atas laporan keuangan terhadap kerangka yang berlaku. Reasonable assurance adalah keyakinan tinggi, bukan absolut, karena judgment, sampling, estimasi, keterbatasan kontrol dan kemungkinan kolusi. Limited assurance pada review lebih rendah, prosedurnya lebih terbatas; agreed-upon procedures melaporkan temuan faktual, bukan assurance.
 
@@ -30,6 +59,12 @@ Tolak jaminan absolut; audit menargetkan salah saji material karena fraud atau e
 
 ## TM2 — Profesi, penerimaan dan mutu (SA 210, 220; SMM 1; Arens Ch.2)
 
+### Pahami dengan bahasa sederhana
+
+Sebelum bekerja, auditor harus memastikan ia boleh, mampu dan dapat melakukan audit. Engagement letter adalah kesepakatan tertulis tentang tujuan, ruang lingkup serta tanggung jawab. Mutu firma adalah sistem yang mendukung semua perikatan; mutu perikatan adalah penerapan pada satu klien.
+
+Contoh: calon klien melarang akses rekening bank. Masalahnya bukan mahalnya biaya audit, tetapi keterbatasan bukti. Auditor meminta akses atau menilai apakah dapat menerima perikatan.
+
 Sebelum menerima klien, periksa integritas manajemen, independensi, kompetensi, sumber daya, prasyarat audit, dan kesepakatan tanggung jawab dalam engagement letter. Quality management di tingkat firma tidak sama dengan pengelolaan mutu perikatan; partner tetap bertanggung jawab atas mutu perikatan. Tinjau versi standar sesuai periode audit.
 
 **Latihan:** Klien menolak memberi akses dokumen utama sejak negosiasi. Apakah cukup menaikkan fee?
@@ -43,6 +78,12 @@ Tidak. Evaluasi prasyarat dan pembatasan ruang lingkup, diskusikan penghapusan p
 </details>
 
 ## TM3 — Etika dan independensi (KEPAP; Arens Ch.3)
+
+### Pahami dengan bahasa sederhana
+
+Independence of mind berarti penilaian benar-benar tidak dipengaruhi kepentingan; in appearance berarti pihak ketiga yang wajar dan berpengetahuan juga tidak melihat independensi terganggu. Lima ancaman mudah dibedakan lewat penyebabnya.
+
+Self-interest: punya saham; self-review: memeriksa pekerjaan sendiri; advocacy: membela posisi klien; familiarity: terlalu dekat; intimidation: ditekan. Identifikasi ancaman, nilai tingkatnya, lakukan tindakan yang diperbolehkan atau menolak jika tidak dapat ditangani.
 
 Prinsip: integritas, objektivitas, kompetensi dan kehati-hatian profesional, kerahasiaan, perilaku profesional. Independence of mind dan in appearance keduanya penting. Ancaman: self-interest, self-review, advocacy, familiarity, intimidation. Identifikasi, evaluasi dan tangani ancaman; tindakan pengamanan hanya jika memadai dan diperbolehkan, jika tidak hilangkan penyebab atau tolak/akhiri perikatan.
 
@@ -58,6 +99,12 @@ Self-review; evaluasi aturan larangan jasa dan signifikansi. Jangan mengandalkan
 
 ## TM4 — Tanggung jawab, skeptisisme dan fraud (SA 200, 240; Arens Ch.4)
 
+### Pahami dengan bahasa sederhana
+
+Manajemen bertanggung jawab atas angka, auditor bertanggung jawab atas pemeriksaan dan opini, pihak tata kelola mengawasi. Professional skepticism adalah sikap mempertanyakan dan mengevaluasi bukti, sedangkan professional judgment adalah memilih tindakan dengan pertimbangan keahlian.
+
+Contoh: manajemen menyebut penjualan naik karena promo, tetapi dokumen pengiriman tidak naik. Jangan langsung percaya atau menuduh; uji promo, pengiriman dan penerimaan pelanggan.
+
 Manajemen menyusun laporan dan membangun kontrol; pihak tata kelola mengawasi. Auditor mempertahankan questioning mind, menilai bukti secara kritis, termasuk bukti kontradiktif, dan menggunakan judgment. Fraud disengaja, error tidak disengaja; auditor tidak memberi penetapan pidana.
 
 **Latihan:** CFO berkata dokumen tidak perlu dicek karena klien lama.
@@ -71,6 +118,12 @@ Hubungan lama tidak menggantikan bukti. Periksa dokumen dan sumber independen, t
 </details>
 
 ## TM5 — Assertions dan siklus (SA 315; Arens Ch.4)
+
+### Pahami dengan bahasa sederhana
+
+Asersi adalah klaim tersirat manajemen ketika menyusun laporan. Bayangkan angka persediaan Rp100 juta: apakah barang ada, apakah semuanya dicatat, milik siapa, dan apakah nilainya benar? Pertanyaan tersebut menentukan asersi.
+
+Cara memilih: angka tercatat tetapi tidak nyata → occurrence (transaksi) atau existence (saldo). Fakta nyata tetapi tidak tercatat → completeness. Jumlah salah → accuracy (transaksi) atau valuation (saldo). Salah tahun → cut-off. Bukan milik entitas → rights and obligations.
 
 | Asersi | Makna / contoh risiko | Prosedur |
 |---|---|---|
@@ -94,7 +147,19 @@ Completeness: floor-to-sheet, kemudian telusuri ke perpetual inventory/GL; perik
 
 </details>
 
+| Jika mulai dari… | Arah dan alasan |
+|---|---|
+| Jurnal penjualan tercatat | Vouching → bukti transfer kendali: menguji apakah transaksi sungguh terjadi (occurrence). |
+| Barang benar-benar ada di rak | Tracing → daftar persediaan: menguji apakah seluruh barang milik entitas tercatat (completeness). |
+| Daftar persediaan | Vouching → barang di rak: menguji apakah saldo tercatat benar-benar ada (existence). |
+
 ## TM6 — Opini dan going concern (SA 570, 700, 705, 706; Arens Ch.18)
+
+### Pahami dengan bahasa sederhana
+
+Opini bukan hukuman atas manajemen. Pertama tentukan apakah auditor mengetahui salah saji atau tidak dapat memperoleh bukti. Kedua nilai apakah dampaknya material. Ketiga nilai apakah dampak material itu pervasive (meluas atau fundamental terhadap laporan).
+
+Contoh: persediaan terbukti terlalu tinggi dan material tetapi tidak pervasive → qualified (wajar dengan pengecualian). Jika bukti persediaan tidak tersedia dan alternatif gagal, penyebabnya limitation; qualified juga mungkin, tetapi dasar opini berbeda. Adverse = terbukti salah secara material dan pervasive; disclaimer = tidak cukup bukti dengan dampak potensial material dan pervasive.
 
 | Kondisi | Material, tidak pervasive | Material dan pervasive |
 |---|---|---|
@@ -115,6 +180,12 @@ Qualified karena kemungkinan dampak salah saji akibat limitation, bukan adverse.
 
 ## TM7 — Materiality (SA 320, 450; Arens Ch.6)
 
+### Pahami dengan bahasa sederhana
+
+Materiality adalah batas pertimbangan penting bagi pengguna, bukan izin bagi perusahaan untuk melakukan kesalahan. Performance materiality adalah jumlah lebih rendah untuk merancang pekerjaan agar risiko total salah saji tidak terdeteksi dan tidak terkoreksi melampaui overall materiality dapat ditekan.
+
+Contoh: overall 45 juta, performance ilustratif 75% = 33,75 juta. Salah saji 20 juta dan 32 juta (independen, searah) bersama-sama 52 juta. Jangan menilai masing-masing saja; jangan pula menjumlahkan debit dan kredit dari satu salah saji dua kali.
+
 Overall materiality ditentukan berdasarkan kebutuhan pengguna dan benchmark relevan; performance materiality lebih rendah untuk mengurangi risiko agregasi. Clearly trivial threshold bukan materiality. Revisi bila informasi berubah. Evaluasi salah saji sendiri dan agregat, sifat dan keadaan, efek periode lalu, minta koreksi dan dokumentasikan.
 
 ```
@@ -134,6 +205,12 @@ Materiality Rp45 juta; aggregate Rp7 juta di atas (115,56% dari materiality). Mi
 
 ## TM8 — Sintesis TM1–7 (review repository)
 
+### Pahami dengan bahasa sederhana
+
+TM8 adalah latihan menyambungkan TM1–7. Ketika melihat gugatan, jangan langsung menjawab opini. Urutannya: apakah ada kewajiban yang memenuhi kriteria pengakuan, bukti apa yang diperlukan, berapa salah saji, dan bagaimana dampaknya pada laporan.
+
+Contoh: jika pengungkapan gugatan memadai dan provisi tidak diwajibkan, tidak ada salah saji dari isu tersebut. Jika provisi diwajibkan tetapi tidak dicatat, baru nilai materialitas dan pervasiveness. Kesimpulan bergantung fakta.
+
 Gabungkan etika, tujuan audit, tanggung jawab, asersi, materiality, dan opini. Contoh: gugatan tidak dicatat menimbulkan risiko completeness/valuation; evaluasi kriteria provisi, peroleh bukti legal, tentukan salah saji dan respons laporan. Lihat Workshop 1.
 
 **Latihan:** Jika salah saji di bawah materiality tetapi menyembunyikan pelanggaran covenant?
@@ -148,6 +225,12 @@ Evaluasi materialitas kualitatif dan pengguna, komunikasi, kemungkinan fraud dan
 
 ## TM9 — Planning dan preliminary analytical review (SA 210, 300, 315; Arens Ch.6)
 
+### Pahami dengan bahasa sederhana
+
+Planning berarti menentukan apa yang perlu diperiksa dan bagaimana memeriksanya sebelum menarik kesimpulan. Business risk adalah ancaman terhadap tujuan perusahaan; RMM adalah risiko salah saji material pada laporan sebelum audit.
+
+Contoh: pelanggan utama bangkrut (business risk) → piutang berisiko tidak tertagih (RMM) → asersi valuation → cek aging dan penerimaan kas setelah akhir tahun. Rasio hanyalah sinyal untuk memilih area tersebut.
+
 Pahami entitas, industri, regulasi, tujuan, sistem informasi, kebijakan akuntansi dan kontrol; identifikasi business risk yang dapat menjadi risk of material misstatement (RMM). Strategi menentukan arah/sumber daya, plan menentukan nature, timing, extent. Risiko financial statement level menyebar, assertion level terkait akun/asersi. Preliminary analytics mencari area risiko, tidak membuktikan fraud.
 
 **Latihan:** Penjualan naik 25%, piutang naik 70%, arus kas operasi turun.
@@ -161,6 +244,12 @@ Pertimbangkan piutang overstated/ECL understated dan revenue occurrence/cut-off,
 </details>
 
 ## TM10 — Evidence dan rasio (SA 500, 505, 520; Arens Ch.5)
+
+### Pahami dengan bahasa sederhana
+
+Bukti yang cukup (sufficient) berarti jumlahnya memadai; bukti yang tepat (appropriate) berarti relevan dan andal. Banyak invoice internal tidak otomatis membuktikan pelanggan benar-benar menerima barang. Pilih bukti sesuai pertanyaan asersi.
+
+DSO adalah perkiraan hari penagihan piutang; inventory turnover adalah berapa kali persediaan berputar; DIO adalah hari persediaan tersimpan; GPM adalah bagian penjualan yang tersisa setelah harga pokok. CA = aset lancar; CL = liabilitas lancar; COGS = harga pokok penjualan; EBIT = laba sebelum bunga dan pajak.
 
 Sufficiency = kuantitas, appropriateness = relevansi dan keandalan. Risiko tinggi biasanya memerlukan lebih banyak atau lebih kuat bukti; jumlah tidak memperbaiki kualitas buruk. Inquiry saja umumnya tidak cukup untuk efektivitas kontrol. Konfirmasi di bawah kendali auditor; observasi hanya menunjukkan saat diamati.
 
@@ -198,7 +287,19 @@ Turun 6 percentage points atau 17,65% relatif. Uji pricing/discount, COGS, inven
 
 </details>
 
+### Contoh hitungan dari nol
+
+Piutang awal 800 juta, akhir 1.200 juta, penjualan kredit bersih 7.300 juta. Langkah 1: rata-rata piutang = (800+1.200)/2 = 1.000 juta. Langkah 2: AR turnover = 7.300/1.000 = 7,3 kali. Langkah 3: DSO = 365/7,3 = 50 hari. Jika sebelumnya 40 hari, kenaikan 10 hari atau 25% relatif. Langkah 4: penagihan melambat; cek aging, syarat kredit dan penerimaan kas, bukan langsung menyimpulkan fraud.
+
+Untuk GPM: penjualan 1.000, COGS 720, laba kotor 280. GPM = 280/1.000 × 100% = 28%. Jika sebelumnya 34%, selisih = −6 percentage points (poin persentase), perubahan relatif = (28−34)/34 × 100% = −17,65%.
+
 ## TM11 — Audit documentation (SA 230; Arens Ch.5)
+
+### Pahami dengan bahasa sederhana
+
+Kertas kerja adalah jejak alasan auditor. Orang lain harus bisa memahami apa yang diperiksa, dari mana bukti diperoleh, bagaimana exception ditangani, dan mengapa kesimpulan dipilih.
+
+Jangan menulis hanya 'piutang aman'. Tulis populasi dan sampel, sumber aging, hasil cek penerimaan kas, exception, kesimpulan dan tindak lanjut. Evidence yang masih akan dicari bukan bukti yang sudah diperoleh.
 
 Working papers memungkinkan auditor berpengalaman tanpa hubungan sebelumnya memahami nature, timing, extent, hasil, bukti, significant matters, judgment dan kesimpulan. Catat siapa melaksanakan/mereview, tanggal dan identitas item. Simpan bukti bertentangan dan bagaimana diselesaikan. Nature = jenis/tujuan; timing = kapan; extent = jumlah/cakupan.
 
@@ -221,6 +322,12 @@ Lengkapi dokumentasi siapa/kapan/item, hasil, judgment dan review sesuai kebijak
 
 ## TM12 — Audit risk, fraud dan going concern (SA 315, 240, 330, 570; Arens Ch.7)
 
+### Pahami dengan bahasa sederhana
+
+IR adalah kerentanan akun terhadap salah saji sebelum memperhitungkan kontrol; CR adalah risiko kontrol entitas gagal; DR adalah risiko prosedur auditor tidak menemukan salah saji yang ada. Auditor merancang respons untuk menekan DR yang dapat diterima, bukan mengubah kenyataan IR.
+
+Fraud triangle membantu mencari indikator, bukan membuktikan fraud. Pressure = dorongan (target bonus); opportunity = kesempatan (akses jurnal bebas); rationalization = pembenaran diri. Management override berarti manajemen mengabaikan kontrol yang ada.
+
 ```
 AR = IR × CR × DR (model pembelajaran)
 RMM = IR × CR (ilustrasi kuantitatif)
@@ -241,7 +348,17 @@ DR = 0,05/(0,8×0,5)=12,5%. Jika CR naik menjadi 80%, DR turun ke 7,8125%. Renca
 
 </details>
 
+### Mengapa DR harus turun?
+
+Misal target AR 5%. Jika IR 80% dan CR 50%, RMM ilustratif = 40%, DR = 5%/40% = 12,5%. Jika CR naik menjadi 80%, RMM = 64%, sehingga DR = 5%/64% = 7,8125%. Karena risiko laporan lebih tinggi, auditor tidak boleh menerima kemungkinan gagal mendeteksi setinggi sebelumnya. Respons bisa berupa bukti eksternal lebih andal, pengujian lebih dekat akhir tahun, atau perluasan cakupan yang sesuai.
+
 ## TM13 — COSO dan IT controls (SA 315; COSO 2013; Arens Ch.8)
+
+### Pahami dengan bahasa sederhana
+
+COSO membantu melihat sistem pengendalian dari budaya sampai pemantauan. Control adalah tindakan perusahaan, bukan tindakan auditor. Misalnya supervisor mengotorisasi refund; auditor menguji apakah otorisasi itu benar dijalankan.
+
+IT general controls (ITGC) menopang lingkungan sistem: akses, perubahan program, operasi. Application control bekerja pada transaksi tertentu, misalnya aplikasi menolak harga negatif. Jika admin bebas mengubah batas, kontrol otomatis tidak otomatis dapat diandalkan.
 
 | Komponen | Contoh |
 |---|---|
@@ -265,6 +382,12 @@ Risiko sales cut-off/completeness, akses berlebihan dan override; batasi role, i
 
 ## TM14 — Audit response (SA 330, 265; Arens Ch.9)
 
+### Pahami dengan bahasa sederhana
+
+Bedakan tujuan, bukan sekadar nama dokumen. TOC menjawab 'apakah kontrol bekerja?', substantive menjawab 'apakah angka atau pengungkapan salah?'. Walkthrough menelusuri alur untuk memahami desain dan implementasi, bukan bukti efektivitas sepanjang tahun.
+
+Contoh invoice: cek apakah supervisor memberi persetujuan sebelum pengiriman = TOC. Cocokkan invoice dengan kontrak, bukti pengiriman dan harga untuk memeriksa transaksi = substantive. Dokumen sama, tujuan berbeda.
+
 TOC menguji operating effectiveness kontrol: siapa, bagaimana, sepanjang periode. Substantive procedures mencari salah saji: substantive analytics dan tests of details (transaksi/balance/disclosure). Uji kontrol bila ingin mengandalkannya atau substantive saja tidak cukup. Lakukan substantive untuk tiap kelas transaksi, saldo dan disclosure material terlepas dari assessed risk. Untuk significant risk dengan pendekatan substantif saja, sertakan tests of details.
 
 | Temuan | TOC | Substantive |
@@ -284,6 +407,12 @@ Investigasi sifat, penyebab dan cakupan, pertimbangkan perluasan/alternatif, rev
 </details>
 
 ## TM15 — CAATs dan audit program (SA 300, 330, 500; Arens Ch.10)
+
+### Pahami dengan bahasa sederhana
+
+CAATs (computer-assisted audit techniques) adalah cara memakai teknologi untuk membantu audit. Test data memasukkan transaksi contoh untuk menguji aturan; parallel simulation menghitung ulang hasil aktual dengan logika auditor sendiri; analitik data mencari pola dan exception.
+
+Audit program bukan daftar kata 'cek data'. Tulis tujuan, akun/asersi, populasi, langkah konkret, kapan diuji, seberapa luas sesuai risiko, bukti yang dicari dan cara menyimpulkan. Selalu rekonsiliasi ekstrak dengan sumber sebelum mempercayai hasil.
 
 | Teknik | Tujuan dan batas |
 |---|---|
@@ -307,6 +436,21 @@ Validasi completeness dan accuracy ekstrak, rekonsiliasi jumlah/nilai ke GL, uji
 
 ## Last-minute revision
 
+### Pola jawaban essay yang dapat ditulis
+
+Kalimat 1: Berdasarkan [fakta], terdapat risiko [akun] [lebih/kurang saji] pada asersi [nama], karena [alasan]. Kalimat 2: auditor perlu [tindakan konkret] terhadap [dokumen/populasi] untuk memperoleh bukti [tujuan]. Kalimat 3: berdasarkan hasilnya, auditor mengevaluasi [salah saji/risiko] dan [kesimpulan bersyarat].
+
+Contoh: DSO naik dari 39 menjadi 58 hari. Ini mengindikasikan penagihan melambat dan risiko piutang dinilai terlalu tinggi apabila penyisihan kerugian kredit kurang. Auditor memeriksa aging yang direkonsiliasi ke buku besar dan menelusuri penerimaan kas setelah akhir tahun ke invoice terkait. Jika bukti menunjukkan piutang sulit tertagih, auditor mengevaluasi kecukupan ECL dan meminta koreksi. Kenaikan DSO saja belum membuktikan salah saji.
+
+| Istilah | Arti praktis |
+|---|---|
+| RMM / IR / CR / DR | Risiko salah saji material / risiko inheren / risiko pengendalian / risiko deteksi |
+| ECL / NRV | Expected credit loss (kerugian kredit ekspektasian) / net realizable value (nilai realisasi neto) |
+| GL / AP / AR | Buku besar / utang usaha / piutang usaha |
+| TOC / ITGC / CAATs | Uji pengendalian / pengendalian umum TI / teknik audit berbantuan komputer |
+| Exception / reliance | Penyimpangan atau item yang perlu ditelusuri / pengandalan atas kontrol |
+| Pervasive / TCWG | Dampak meluas atau fundamental / pihak yang bertanggung jawab atas tata kelola |
+
 - Hafalkan: SA200 tujuan; 210 engagement; 220 mutu; 230 dokumentasi; 240 fraud; 265 defisiensi; 300 planning; 315 risk; 320 materiality; 330 response; 450 misstatements; 500 evidence; 501 inventory/litigation; 505 confirmation; 520 analytics; 530 sampling; 540 estimates; 570 going concern; 700 opinion; 705 modification; 706 EOM.
 - Jawab tabel dengan kolom finding, risk/account, assertion, control, procedure, evidence. Untuk opini sebut bukti cukup/tidak, materialitas, pervasiveness dan jenis opini.
 - Cek arah tracing/vouching, persentase vs pp, basis 365, risiko vs bukti, TOC vs substantive. Jangan mengarang kesimpulan ketika fakta kurang.
@@ -323,6 +467,20 @@ Rekonstruksi dari respons mahasiswa dan brief kasus, bukan naskah/rubrik resmi d
 a. Jelaskan asersi dan perlakuan provisi. b. Hitung materiality comparison, pilih prosedur bukti dan simpulkan kemungkinan opini.
 
 <details><summary>Pembahasan dan rubrik</summary>
+
+### Langkah berpikir 1–4
+
+1. Identifikasi akun: provisi merupakan liabilitas yang jumlah atau waktunya tidak pasti. Jika seharusnya diakui tetapi belum dicatat, liabilitas dan beban terlalu rendah, laba terlalu tinggi. Completeness adalah pertanyaan apakah kewajiban yang seharusnya ada sudah dicatat; valuation adalah pertanyaan apakah jumlahnya tepat.
+
+2. Periksa tiga syarat pengakuan: kewajiban kini akibat kejadian masa lalu, kemungkinan besar arus keluar, dan estimasi andal. Gugatan saja belum membuktikan ketiga syarat. Jika kewajiban mungkin atau tidak probable, pertimbangkan pengungkapan kecuali remote; bila tidak bisa mengestimasi kewajiban kini secara andal, pertimbangkan contingent liability.
+
+3. Hitung Rp52 juta − Rp45 juta = Rp7 juta. Rp52/45 × 100% = 115,56%; berarti 15,56% di atas materiality. Jangan otomatis menambahkan nilai gugatan; periksa dahulu apakah termasuk Rp52 juta dan berapa koreksi yang benar.
+
+4. Periksa bukti: surat penasihat hukum, minutes rapat, korespondensi, serta estimasi manajemen. Minta koreksi bila perlu. Jika ditolak, bedakan salah saji diketahui dari bukti tidak cukup, kemudian nilai materialitas dan pervasiveness.
+
+### Contoh jawaban essay siap tulis
+
+Gugatan yang belum diprovisikan menimbulkan risiko kurang saji liabilitas dan beban serta ketidaklengkapan pengungkapan. Auditor harus memastikan apakah kewajiban kini, kemungkinan arus keluar, dan estimasi andal terpenuhi. Berdasarkan SA 501 dan SA 540, auditor menelaah dokumen legal, menghubungi penasihat hukum bila relevan, dan mengevaluasi estimasi manajemen. Salah saji tidak dikoreksi Rp52 juta melebihi materiality Rp45 juta sebesar Rp7 juta. Auditor meminta koreksi serta mengevaluasi agregasi dan sifat salah saji. Apabila salah saji yang diketahui tetap material tetapi tidak pervasive, opini qualified; apabila material dan pervasive, adverse. Apabila bukti tidak cukup setelah alternatif dilakukan, jenis opini ditentukan berdasarkan dampak potensial, bukan otomatis adverse.
 
 a. Risiko liability dan expense understated (completeness dan valuation), disclosure kurang. Provisi hanya jika ada kewajiban kini legal/konstruktif dari peristiwa lalu, outflow probable dan estimasi andal. Jika possible obligation atau outflow tidak probable, disclosure contingent liability kecuali remote; evaluasi fakta. Best estimate tidak otomatis Rp400 juta; titik tengah masuk akal hanya jika rentang kontinu dan setiap nilai sama mungkin.
 
@@ -357,6 +515,24 @@ Data dari respons workshop mahasiswa yang ditemukan. Angka industri dianggap seb
 Hitung perubahan absolut dan relatif terhadap tahun lalu dan industri. Buat tabel finding, risiko/asersi, prosedur, bukti, kesimpulan.
 
 <details><summary>Pembahasan dan rubrik</summary>
+
+### Langkah hitung, jangan langsung menghafal tabel
+
+Rumus perubahan absolut = kini − pembanding. Rumus perubahan relatif = (kini − pembanding)/pembanding × 100%. Gunakan angka tahun lalu ketika membandingkan tren dan angka industri ketika membandingkan industri.
+
+| Rasio | Langkah vs tahun lalu | Langkah vs industri |
+|---|---|---|
+| DSO | 58−39=19; 19/39×100%=48,72% | 58−40=18; 18/40×100%=45% |
+| Inventory turnover | 4,1−6=−1,9; −1,9/6×100%=−31,67% | 4,1−5,8=−1,7; −1,7/5,8×100%=−29,31% |
+| GPM | 28−34=−6 pp; −6/34×100%=−17,65% | 28−33=−5 pp; −5/33×100%=−15,15% |
+
+### Mengapa asersi ini, bukan asersi lainnya?
+
+DSO naik → pembayaran lebih lambat → nilai piutang bersih mungkin terlalu tinggi bila ECL terlalu kecil. Valuation paling langsung; existence baru relevan jika ada indikasi piutang fiktif. Turnover turun → barang lebih lama tersimpan → kemungkinan usang/NRV rendah. Valuation paling langsung; existence perlu jika ada indikasi saldo fiktif atau catatan tidak andal. GPM turun → proporsi COGS terhadap sales naik; uji perubahan harga, biaya, mix dan pencatatan. Tidak ada satu asersi pasti tanpa fakta tambahan.
+
+### Contoh jawaban essay siap tulis
+
+DSO meningkat 19 hari dari 39 menjadi 58 hari (48,72%) dan lebih tinggi 18 hari dari industri. Ini menunjukkan perlambatan penagihan dan meningkatkan risiko piutang terlalu tinggi karena ECL tidak memadai. Auditor perlu merekonsiliasi aging ke GL, memeriksa penerimaan kas setelah tanggal laporan dan mengevaluasi asumsi ECL. Namun, perubahan syarat kredit dapat menjelaskan kenaikan DSO; karena itu kesimpulan salah saji baru dibuat setelah bukti diperoleh. Lakukan pola yang sama untuk inventory turnover dan GPM.
 
 | Rasio | vs lalu | vs industri |
 |---|---|---|
@@ -396,6 +572,23 @@ Susun risk-control-assertion-procedure matrix untuk kedua risiko; bedakan walkth
 
 <details><summary>Pembahasan dan rubrik</summary>
 
+### Dari temuan menjadi audit program
+
+Bayangkan transaksi POS yang dilakukan 31 Desember tetapi baru tersinkronisasi 1 Januari. Jika kendali barang sudah berpindah pada 31 Desember, sales yang dicatat Januari menyebabkan pendapatan Desember kurang saji: cut-off. Bila transfer kendali baru Januari tetapi jurnal Desember, arah salah saji terbalik.
+
+| Tujuan | Apa yang dilakukan auditor | Mengapa |
+|---|---|---|
+| Walkthrough | Ikuti satu transaksi dari receipt sampai buku besar dan log sync | Memahami desain serta implementasi kontrol |
+| TOC | Uji apakah aturan posting, lock period, log dan review exception benar-benar bekerja pada periode relevan | Mengukur apakah kontrol dapat diandalkan |
+| Substantive | Bandingkan jurnal sekitar tutup buku dengan bukti transfer kendali dua arah | Mengidentifikasi salah saji periode |
+| CAATs | Uji input normal/batas/invalid dalam lingkungan aman; hitung ulang tanggal posting dengan logika independen dan data tervalidasi | Menilai aturan dan mendeteksi exception |
+
+Untuk inventory existence, pilih item dari daftar menuju barang fisik. Untuk completeness, mulai dari barang fisik milik perusahaan menuju daftar. Count independen adalah kontrol perusahaan; menyaksikan count dan melakukan test count adalah prosedur auditor. Menyebut 'cek stok' tanpa arah dan tujuan tidak cukup.
+
+### Contoh jawaban essay siap tulis
+
+Risiko utama sistem POS adalah sales cut-off karena tanggal sinkronisasi bisa berbeda dari tanggal transfer kendali. Kontrol yang diharapkan ialah pencatatan berdasarkan tanggal kejadian yang tervalidasi, penguncian periode, dan review exception oleh supervisor. Auditor menguji desain dan implementasi melalui walkthrough, kemudian menguji efektivitas kontrol dengan transaksi uji sebelum dan sesudah tutup buku serta pemeriksaan log dan perubahan konfigurasi. Sebagai prosedur substantif, auditor mencocokkan jurnal penjualan dengan bukti transfer kendali dan menelusuri dokumen transfer ke jurnal dalam dua arah. Hasil exception ditelusuri dan dievaluasi sebelum menarik kesimpulan; apabila kontrol tidak efektif, reliance ditinjau ulang dan respons substantif disesuaikan.
+
 | Risiko/asersi | Kontrol dan TOC | Substantive / bukti |
 |---|---|---|
 | Sales cut-off; pendapatan periode salah | Posting berdasarkan transfer kontrol, lock period, review exception. Walkthrough satu transaksi; TOC test data transaksi sebelum/sesudah tutup, offline sync, perubahan tanggal tidak sah; cek konfigurasi dan change log. | Ledger → bukti transfer kontrol untuk early posting; dokumen transfer → ledger untuk unrecorded/late posting; uji periode sekitar akhir tahun dan returns. |
@@ -433,7 +626,7 @@ Alternatif: konfirmasi barang di pihak ketiga untuk inventory jika relevan, atau
 
 ### C01 — Assurance
 
-Dasar · 10 menit · 10 poin · SA200
+TM utama 1 · Dasar · 10 menit · 10 poin · SA200
 
 Pemilik startup meminta jaminan bahwa seluruh transaksi bebas fraud. Bedakan tujuan audit dengan jaminan yang diminta.
 
@@ -442,6 +635,8 @@ Pemilik startup meminta jaminan bahwa seluruh transaksi bebas fraud. Bedakan tuj
 <details><summary>Model jawaban dan rubrik</summary>
 
 Audit memberi reasonable assurance atas salah saji material, bukan kepastian semua transaksi. Manajemen bertanggung jawab atas laporan dan kontrol; auditor menilai risiko, memperoleh bukti cukup dan tepat dan menyatakan opini. Sampling, judgment dan kolusi membatasi deteksi.
+
+**Mengapa jawabannya demikian?** Pikirkan siapa yang menggunakan laporan, siapa menyusun, dan apa yang auditor dapat jamin. Reasonable assurance mengurangi audit risk ke tingkat rendah yang dapat diterima, bukan nol.
 
 **Rubrik:** Tujuan dan batas 4; tanggung jawab 3; alasan 3
 
@@ -455,7 +650,7 @@ Audit memberi reasonable assurance atas salah saji material, bukan kepastian sem
 
 ### C02 — Acceptance
 
-Menengah · 10 menit · 10 poin · SA210/220
+TM utama 2 · Menengah · 10 menit · 10 poin · SA210/220
 
 Direktur calon klien melarang konfirmasi bank karena rahasia. Apa tindakan sebelum menerima perikatan?
 
@@ -464,6 +659,8 @@ Direktur calon klien melarang konfirmasi bank karena rahasia. Apa tindakan sebel
 <details><summary>Model jawaban dan rubrik</summary>
 
 Periksa prasyarat dan akses bukti. Minta penghapusan batasan, jelaskan bahwa auditor mengendalikan konfirmasi. Jika batasan diperkirakan menyebabkan disclaimer, umumnya jangan menerima kecuali diwajibkan hukum; dokumentasikan integritas dan keputusan.
+
+**Mengapa jawabannya demikian?** Pembatasan sudah muncul sebelum acceptance; bedakan keputusan menerima klien dari keputusan opini setelah audit berlangsung. Akses bukti adalah prasyarat penting.
 
 **Rubrik:** Prasyarat 3; tindakan 4; keputusan 3
 
@@ -477,7 +674,7 @@ Periksa prasyarat dan akses bukti. Minta penghapusan batasan, jelaskan bahwa aud
 
 ### C03 — Ethics
 
-Menengah · 10 menit · 10 poin · KEPAP
+TM utama 3 · Menengah · 10 menit · 10 poin · KEPAP
 
 Partner punya investasi langsung pada entitas audit. Analisis ancaman dan tindakan.
 
@@ -486,6 +683,8 @@ Partner punya investasi langsung pada entitas audit. Analisis ancaman dan tindak
 <details><summary>Model jawaban dan rubrik</summary>
 
 Kepentingan finansial langsung menimbulkan self-interest dan dapat dilarang oleh ketentuan independensi. Lepaskan kepentingan sesuai aturan atau keluarkan individu dari tim bila diperbolehkan; bila independensi tidak terpenuhi, tolak/akhiri perikatan. Dokumentasikan dan konsultasi.
+
+**Mengapa jawabannya demikian?** Investasi langsung menyebabkan auditor berpotensi memperoleh manfaat dari hasil laporan. Disclosure tidak otomatis menghilangkan kepentingan finansial atau larangan etika.
 
 **Rubrik:** Ancaman 3; aturan dan tindakan 5; dokumentasi 2
 
@@ -499,7 +698,7 @@ Kepentingan finansial langsung menimbulkan self-interest dan dapat dilarang oleh
 
 ### C04 — Skepticism
 
-Menengah · 10 menit · 10 poin · SA200/240
+TM utama 4 · Menengah · 10 menit · 10 poin · SA200/240
 
 CFO menjelaskan lonjakan sales sebagai promo; data shipment tidak sejalan. Bagaimana bersikap?
 
@@ -508,6 +707,8 @@ CFO menjelaskan lonjakan sales sebagai promo; data shipment tidak sejalan. Bagai
 <details><summary>Model jawaban dan rubrik</summary>
 
 Pertahankan questioning mind; bandingkan sales dengan shipping/acceptance, kontrak dan returns, cari bukti kontradiktif, evaluasi revenue fraud risk. Diskusikan dan revisi assessment; jangan langsung menuduh.
+
+**Mengapa jawabannya demikian?** Bandingkan dua penjelasan atas satu temuan: promo yang sah dan pencatatan revenue tanpa transfer kendali. Bukti pengiriman/acceptance membantu membedakannya.
 
 **Rubrik:** Sikap 3; bukti 5; kesimpulan 2
 
@@ -521,7 +722,7 @@ Pertahankan questioning mind; bandingkan sales dengan shipping/acceptance, kontr
 
 ### C05 — Assertions
 
-Dasar · 10 menit · 10 poin · SA315/500
+TM utama 5 · Dasar · 10 menit · 10 poin · SA315/500
 
 Jelaskan occurrence versus existence dengan contoh revenue dan inventory.
 
@@ -530,6 +731,8 @@ Jelaskan occurrence versus existence dengan contoh revenue dan inventory.
 <details><summary>Model jawaban dan rubrik</summary>
 
 Occurrence untuk transaksi tercatat benar terjadi dan terkait entitas; existence untuk saldo aset/liabilitas/equity ada pada tanggal laporan. Uji jurnal revenue ke delivery dan list inventory ke fisik. Completeness arah sebaliknya.
+
+**Mengapa jawabannya demikian?** Occurrence menguji transaksi selama periode, existence menguji saldo pada tanggal laporan. Mulailah dari buku bila ingin mengetahui apakah sesuatu yang tercatat benar-benar terjadi atau ada.
 
 **Rubrik:** Definisi 4; contoh 4; arah 2
 
@@ -543,7 +746,7 @@ Occurrence untuk transaksi tercatat benar terjadi dan terkait entitas; existence
 
 ### C06 — Assertions
 
-Menengah · 10 menit · 10 poin · SA315/500
+TM utama 5 · Menengah · 10 menit · 10 poin · SA315/500
 
 Utang supplier tidak tercatat meski barang diterima. Asersi dan respons?
 
@@ -552,6 +755,8 @@ Utang supplier tidak tercatat meski barang diterima. Asersi dan respons?
 <details><summary>Model jawaban dan rubrik</summary>
 
 Liability completeness dan purchase cut-off; dapat menyebabkan utang/expense understated. Telusuri unmatched receiving reports, supplier statements dan subsequent payments ke AP/GL, periksa periode kewajiban.
+
+**Mengapa jawabannya demikian?** Untuk mencari utang hilang, jangan mulai dari daftar utang yang sudah tercatat. Mulai dari bukti penerimaan barang atau pembayaran setelah akhir tahun; telusuri kapan kewajiban timbul.
 
 **Rubrik:** Arah 3; asersi 3; prosedur 4
 
@@ -565,7 +770,7 @@ Liability completeness dan purchase cut-off; dapat menyebabkan utang/expense und
 
 ### C07 — Materiality
 
-Menengah · 10 menit · 10 poin · SA320/450
+TM utama 7 · Menengah · 10 menit · 10 poin · SA320/450
 
 Kesalahan Rp8 juta di bawah overall materiality Rp50 juta menyebabkan covenant terpenuhi. Apakah immaterial?
 
@@ -574,6 +779,8 @@ Kesalahan Rp8 juta di bawah overall materiality Rp50 juta menyebabkan covenant t
 <details><summary>Model jawaban dan rubrik</summary>
 
 Tidak otomatis; evaluasi pengaruh pada covenant dan keputusan pengguna, efek agregat, kemungkinan intentional bias dan pengungkapan. Minta koreksi, komunikasikan dan dokumentasikan judgment.
+
+**Mengapa jawabannya demikian?** Covenant adalah syarat perjanjian utang. Jika salah saji mengubah status pemenuhan syarat, keputusan pemberi pinjaman bisa berubah meski nominal kecil.
 
 **Rubrik:** Kualitatif 4; respons 4; kesimpulan 2
 
@@ -587,7 +794,7 @@ Tidak otomatis; evaluasi pengaruh pada covenant dan keputusan pengguna, efek agr
 
 ### C08 — Opinion
 
-Menengah · 10 menit · 10 poin · SA705/706
+TM utama 6 · Menengah · 10 menit · 10 poin · SA705/706
 
 Entitas menolak koreksi salah saji material non-pervasive. Direksi meminta EOM saja.
 
@@ -596,6 +803,8 @@ Entitas menolak koreksi salah saji material non-pervasive. Direksi meminta EOM s
 <details><summary>Model jawaban dan rubrik</summary>
 
 Qualified opinion karena salah saji diketahui material tidak pervasive. EOM hanya untuk hal yang telah disajikan/diungkapkan tepat dan fundamental, bukan menggantikan modifikasi.
+
+**Mengapa jawabannya demikian?** Informasi yang salah tidak bisa diperbaiki dengan paragraf penekanan. EOM bukan cara menghindari opini modifikasian.
 
 **Rubrik:** Jenis 4; dasar 4; EOM 2
 
@@ -609,7 +818,7 @@ Qualified opinion karena salah saji diketahui material tidak pervasive. EOM hany
 
 ### C09 — Going concern
 
-Lanjut · 10 menit · 10 poin · SA570/705
+TM utama 6 · Lanjut · 10 menit · 10 poin · SA570/705
 
 Proyeksi kas menunjukkan shortfall; pendanaan belum pasti. Jelaskan proses hingga pelaporan.
 
@@ -618,6 +827,8 @@ Proyeksi kas menunjukkan shortfall; pendanaan belum pasti. Jelaskan proses hingg
 <details><summary>Model jawaban dan rubrik</summary>
 
 Uji forecast, asumsi, sensitivity, fasilitas pendanaan dan rencana manajemen; tentukan tepatnya basis dan material uncertainty. Bila basis tepat dan disclosure memadai, unmodified dengan bagian material uncertainty; kurang memadai qualified/adverse; basis salah adverse.
+
+**Mengapa jawabannya demikian?** Pisahkan tiga pertanyaan: basis going concern tepat atau tidak, ketidakpastian material ada atau tidak, dan disclosure memadai atau tidak. Ketiganya menentukan bentuk laporan.
 
 **Rubrik:** Bukti 4; penilaian 3; laporan 3
 
@@ -631,7 +842,7 @@ Uji forecast, asumsi, sensitivity, fasilitas pendanaan dan rencana manajemen; te
 
 ### C10 — Planning
 
-Menengah · 10 menit · 10 poin · SA300/315
+TM utama 9 · Menengah · 10 menit · 10 poin · SA300/315
 
 Produsen kehilangan pelanggan utama. Bedakan business risk dan RMM.
 
@@ -640,6 +851,8 @@ Produsen kehilangan pelanggan utama. Bedakan business risk dan RMM.
 <details><summary>Model jawaban dan rubrik</summary>
 
 Kehilangan pelanggan adalah business risk terhadap tujuan bisnis; dapat memicu RMM valuation inventory/ECL, impairment dan going concern disclosure. Pahami kontrak dan forecast, nilai level FS/asersi, susun respons spesifik.
+
+**Mengapa jawabannya demikian?** Pelanggan hilang belum berarti laporan salah. Hubungkan kejadian bisnis dengan akun: persediaan mungkin sulit dijual, piutang sulit tertagih, aset mungkin turun nilai.
 
 **Rubrik:** Konsep 4; mapping 3; respons 3
 
@@ -653,7 +866,7 @@ Kehilangan pelanggan adalah business risk terhadap tujuan bisnis; dapat memicu R
 
 ### C11 — Risk assessment
 
-Menengah · 10 menit · 10 poin · SA315/330
+TM utama 9 · Menengah · 10 menit · 10 poin · SA315/330
 
 Mengapa financial statement level risk tidak selalu bisa dijawab oleh satu test of details?
 
@@ -662,6 +875,8 @@ Mengapa financial statement level risk tidak selalu bisa dijawab oleh satu test 
 <details><summary>Model jawaban dan rubrik</summary>
 
 Risiko seperti weak tone at top dapat memengaruhi banyak akun/asersi. Respons keseluruhan: staf berpengalaman, supervisi, unpredictability, skeptisisme; lanjut prosedur asersi spesifik sesuai RMM.
+
+**Mengapa jawabannya demikian?** Tone at the top yang buruk memengaruhi banyak proses sekaligus; respons harus mengubah strategi audit keseluruhan, lalu turun ke pengujian akun.
 
 **Rubrik:** Perbedaan 4; respons keseluruhan 3; asersi 3
 
@@ -675,7 +890,7 @@ Risiko seperti weak tone at top dapat memengaruhi banyak akun/asersi. Respons ke
 
 ### C12 — Evidence
 
-Dasar · 10 menit · 10 poin · SA500
+TM utama 10 · Dasar · 10 menit · 10 poin · SA500
 
 100 salinan invoice internal tidak konsisten dengan kontrak independen. Apakah bukti cukup?
 
@@ -684,6 +899,8 @@ Dasar · 10 menit · 10 poin · SA500
 <details><summary>Model jawaban dan rubrik</summary>
 
 Jumlah menyangkut sufficiency, mutu relevance/reliability menyangkut appropriateness. Salinan berulang tidak menyelesaikan konflik. Validasi sumber, peroleh kontrak/confirmation dan investigasi ketidaksesuaian.
+
+**Mengapa jawabannya demikian?** Seratus dokumen yang berasal dari sumber yang sama dapat mengulang kelemahan yang sama. Bukti kontradiktif perlu diselesaikan, bukan dihitung jumlahnya saja.
 
 **Rubrik:** Konsep 4; konflik 3; respons 3
 
@@ -697,7 +914,7 @@ Jumlah menyangkut sufficiency, mutu relevance/reliability menyangkut appropriate
 
 ### C13 — Evidence
 
-Dasar · 10 menit · 10 poin · SA500
+TM utama 10 · Dasar · 10 menit · 10 poin · SA500
 
 Bedakan recalculation dan reperformance pada payroll.
 
@@ -706,6 +923,8 @@ Bedakan recalculation dan reperformance pada payroll.
 <details><summary>Model jawaban dan rubrik</summary>
 
 Recalculation memeriksa aritmetika gross-to-net; reperformance menjalankan ulang prosedur kontrol payroll, misalnya cocokkan timesheet, approval dan daftar gaji dengan kriteria yang sama secara independen.
+
+**Mengapa jawabannya demikian?** Recalculation mengulang hitungan; reperformance mengulang prosedur. Contoh: menghitung total gaji berbeda dengan menjalankan ulang pencocokan timesheet terhadap approval.
 
 **Rubrik:** Definisi 4; contoh 6
 
@@ -719,7 +938,7 @@ Recalculation memeriksa aritmetika gross-to-net; reperformance menjalankan ulang
 
 ### C14 — Analytics
 
-Menengah · 10 menit · 10 poin · SA315/520
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/520
 
 Margin turun setelah diskon musiman. Bedakan preliminary analytics dan substantive analytics.
 
@@ -728,6 +947,8 @@ Margin turun setelah diskon musiman. Bedakan preliminary analytics dan substanti
 <details><summary>Model jawaban dan rubrik</summary>
 
 Preliminary mengidentifikasi risiko dengan perbandingan; substantive menguji asersi lewat ekspektasi independen cukup presisi, sumber andal, toleransi dan investigasi. Diskon adalah hipotesis yang diuji dengan data pricing/mix; review akhir menilai konsistensi keseluruhan.
+
+**Mengapa jawabannya demikian?** Preliminary mencari area berisiko, substantive menguji angka dengan ekspektasi yang cukup presisi. Perbandingan yang sama bisa punya tujuan berbeda tergantung desain prosedurnya.
 
 **Rubrik:** Perbedaan 5; penerapan 3; review 2
 
@@ -741,7 +962,7 @@ Preliminary mengidentifikasi risiko dengan perbandingan; substantive menguji ase
 
 ### C15 — Documentation
 
-Menengah · 10 menit · 10 poin · SA230
+TM utama 11 · Menengah · 10 menit · 10 poin · SA230
 
 Staf menyimpan spreadsheet final tanpa data source, reviewer dan alasan exception. Apa kekurangannya?
 
@@ -750,6 +971,8 @@ Staf menyimpan spreadsheet final tanpa data source, reviewer dan alasan exceptio
 <details><summary>Model jawaban dan rubrik</summary>
 
 Working paper harus memungkinkan auditor berpengalaman memahami prosedur, item, hasil, sumber dan judgment. Catat preparer/reviewer dan tanggal, exception serta resolusi, tautkan bukti; perubahan setelah finalisasi sesuai aturan tanpa backdating.
+
+**Mengapa jawabannya demikian?** Reviewer perlu dapat merekonstruksi alasan kesimpulan dari jejak yang nyata. Isi dokumentasi yang kurang berdasarkan pekerjaan yang benar-benar dilakukan, bukan membuat bukti baru seolah sudah ada.
 
 **Rubrik:** Kebutuhan 4; perbaikan 4; integritas 2
 
@@ -763,7 +986,7 @@ Working paper harus memungkinkan auditor berpengalaman memahami prosedur, item, 
 
 ### C16 — Fraud
 
-Menengah · 10 menit · 10 poin · SA240
+TM utama 12 · Menengah · 10 menit · 10 poin · SA240
 
 Bonus berdasarkan laba, akses jurnal luas, CFO bilang semua perusahaan melakukannya. Petakan fraud triangle.
 
@@ -772,6 +995,8 @@ Bonus berdasarkan laba, akses jurnal luas, CFO bilang semua perusahaan melakukan
 <details><summary>Model jawaban dan rubrik</summary>
 
 Bonus pressure/incentive, akses opportunity, pembenaran rationalization. Pertimbangkan fraudulent reporting, uji journal entries, bias estimasi dan transaksi tidak biasa; evaluasi revenue risk dan governance.
+
+**Mengapa jawabannya demikian?** Pressure menjelaskan dorongan, opportunity menjelaskan kesempatan, rationalization menjelaskan pembenaran. Ketiganya indikator untuk merancang prosedur, bukan putusan fraud.
 
 **Rubrik:** Pemetaan 6; respons 3; caveat 1
 
@@ -785,7 +1010,7 @@ Bonus pressure/incentive, akses opportunity, pembenaran rationalization. Pertimb
 
 ### C17 — COSO
 
-Menengah · 10 menit · 10 poin · SA315/COSO
+TM utama 13 · Menengah · 10 menit · 10 poin · SA315/COSO
 
 Manajemen mengadakan pelatihan etika tetapi tidak menindaklanjuti laporan pelanggaran. Komponen mana lemah?
 
@@ -794,6 +1019,8 @@ Manajemen mengadakan pelatihan etika tetapi tidak menindaklanjuti laporan pelang
 <details><summary>Model jawaban dan rubrik</summary>
 
 Control environment terganggu karena tone dan accountability; monitoring tidak efektif bila tindak lanjut tidak berjalan; information/communication mungkin lemah bila eskalasi buruk. Uji kebijakan, log laporan, investigasi dan tindak lanjut.
+
+**Mengapa jawabannya demikian?** Pelatihan menunjukkan kebijakan, tetapi tanpa tindak lanjut belum ada bukti budaya akuntabilitas atau monitoring bekerja. Cari minutes, eskalasi dan tindakan korektif.
 
 **Rubrik:** Komponen 4; alasan 3; bukti 3
 
@@ -807,7 +1034,7 @@ Control environment terganggu karena tone dan accountability; monitoring tidak e
 
 ### C18 — Internal control
 
-Menengah · 10 menit · 10 poin · SA315/330
+TM utama 14 · Menengah · 10 menit · 10 poin · SA315/330
 
 Walkthrough satu transaksi berhasil. Bolehkah menyimpulkan kontrol efektif setahun?
 
@@ -816,6 +1043,8 @@ Walkthrough satu transaksi berhasil. Bolehkah menyimpulkan kontrol efektif setah
 <details><summary>Model jawaban dan rubrik</summary>
 
 Walkthrough membantu design dan implementation; operating effectiveness memerlukan bukti periode relevan, frekuensi dan konsistensi, termasuk siapa menjalankan. Pilih TOC sesuai risiko, evaluasi deviation.
+
+**Mengapa jawabannya demikian?** Satu walkthrough membuktikan alur tertentu ditelusuri, bukan bahwa approval bekerja sepanjang tahun. Pilih bukti operating effectiveness sesuai frekuensi, perubahan dan risiko.
 
 **Rubrik:** Distinction 5; prosedur 3; batas 2
 
@@ -829,7 +1058,7 @@ Walkthrough membantu design dan implementation; operating effectiveness memerluk
 
 ### C19 — IT controls
 
-Menengah · 10 menit · 10 poin · SA315/330
+TM utama 13 · Menengah · 10 menit · 10 poin · SA315/330
 
 POS punya automated credit limit tetapi admin dapat ubah konfigurasi tanpa approval. Apa implikasinya?
 
@@ -838,6 +1067,8 @@ POS punya automated credit limit tetapi admin dapat ubah konfigurasi tanpa appro
 <details><summary>Model jawaban dan rubrik</summary>
 
 Application control tergantung ITGC akses/change. Uji role, change log, konfigurasi dan approval; nilai apakah kontrol bisa diandalkan sepanjang periode. Jika tidak, revisi CR/reliance dan uji piutang/credit transactions substantif.
+
+**Mengapa jawabannya demikian?** Aturan otomatis hanyalah seandal konfigurasi dan akses yang menopangnya. Jika admin dapat mengganti limit tanpa review, output normal hari ini tidak cukup untuk membuktikan aturan selalu sama.
 
 **Rubrik:** Jenis kontrol 4; bukti 3; respons 3
 
@@ -851,7 +1082,7 @@ Application control tergantung ITGC akses/change. Uji role, change log, konfigur
 
 ### C20 — Audit response
 
-Menengah · 10 menit · 10 poin · SA330
+TM utama 14 · Menengah · 10 menit · 10 poin · SA330
 
 Kapan TOC diperlukan meskipun auditor ingin substantive-only?
 
@@ -860,6 +1091,8 @@ Kapan TOC diperlukan meskipun auditor ingin substantive-only?
 <details><summary>Model jawaban dan rubrik</summary>
 
 Jika substantive procedures alone tidak dapat memberi bukti cukup dan tepat pada asersi, misalnya sistem transaksi otomatis tanpa jejak manual memadai. TOC juga diperlukan bila berniat mengandalkan kontrol; prosedur substantif tetap untuk area material.
+
+**Mengapa jawabannya demikian?** Jika jejak transaksi hanya tersedia melalui pemrosesan otomatis, substantive saja mungkin tidak cukup. Uji kontrol yang menghasilkan data tersebut; tetap lakukan substantive pada area material.
 
 **Rubrik:** Kondisi 5; contoh 3; batas 2
 
@@ -873,7 +1106,7 @@ Jika substantive procedures alone tidak dapat memberi bukti cukup dan tepat pada
 
 ### C21 — Control deviation
 
-Lanjut · 10 menit · 10 poin · SA330/265
+TM utama 14 · Lanjut · 10 menit · 10 poin · SA330/265
 
 Dua approval gagal dalam sampel 25. Apa langkah, tanpa langsung menentukan kontrol gagal?
 
@@ -882,6 +1115,8 @@ Dua approval gagal dalam sampel 25. Apa langkah, tanpa langsung menentukan kontr
 <details><summary>Model jawaban dan rubrik</summary>
 
 Investigasi nature/cause, apakah sistematis, periode dan kontrol kompensasi; bandingkan deviation dengan tolerable rate dan sampling risk. Perluas/ubah TOC atau kurangi reliance, tambah substantive. Komunikasikan defisiensi sesuai signifikansi.
+
+**Mengapa jawabannya demikian?** Dua kegagalan bukan otomatis salah saji moneter. Tanyakan siapa, kapan, mengapa, apakah sistematis dan apakah ada kontrol kompensasi.
 
 **Rubrik:** Investigasi 4; respons 4; komunikasi 2
 
@@ -895,7 +1130,7 @@ Investigasi nature/cause, apakah sistematis, periode dan kontrol kompensasi; ban
 
 ### C22 — CAATs
 
-Menengah · 10 menit · 10 poin · SA330/500
+TM utama 15 · Menengah · 10 menit · 10 poin · SA330/500
 
 Auditor ingin menguji aturan diskon maksimum pada aplikasi. Pilih test data atau parallel simulation.
 
@@ -904,6 +1139,8 @@ Auditor ingin menguji aturan diskon maksimum pada aplikasi. Pilih test data atau
 <details><summary>Model jawaban dan rubrik</summary>
 
 Test data cocok untuk menguji input normal, boundary dan invalid terhadap expected output di lingkungan aman; parallel simulation untuk menghitung ulang diskon data aktual dengan program independen. Pilihan bergantung tujuan; validasi versi konfigurasi dan data.
+
+**Mengapa jawabannya demikian?** Menguji apakah aturan menolak input salah adalah test data. Menghitung ulang diskon transaksi nyata adalah parallel simulation. Pilih sesuai pertanyaan audit.
 
 **Rubrik:** Pembedaan 4; rancangan 4; safety 2
 
@@ -917,7 +1154,7 @@ Test data cocok untuk menguji input normal, boundary dan invalid terhadap expect
 
 ### C23 — Data reliability
 
-Lanjut · 10 menit · 10 poin · SA500
+TM utama 15 · Lanjut · 10 menit · 10 poin · SA500
 
 ADA menemukan tidak ada duplicate invoice dari CSV klien. Apa yang masih perlu diperiksa?
 
@@ -926,6 +1163,8 @@ ADA menemukan tidak ada duplicate invoice dari CSV klien. Apa yang masih perlu d
 <details><summary>Model jawaban dan rubrik</summary>
 
 Rekonsiliasi jumlah/nilai dan periode ke sumber/GL, cek filter, missing records, uniqueness dan perubahan format; uji algoritme terhadap contoh duplikat, termasuk variasi ID. Hasil hanya mencakup rule dan populasi yang tervalidasi.
+
+**Mengapa jawabannya demikian?** Nol exception hanya bermakna jika populasi dan aturan pencarian andal. Jika data void tidak diekspor, algoritme sempurna pun tidak bisa menemukannya.
 
 **Rubrik:** Data 4; rule 3; batas 3
 
@@ -939,7 +1178,7 @@ Rekonsiliasi jumlah/nilai dan periode ke sumber/GL, cek filter, missing records,
 
 ### C24 — Sampling
 
-Menengah · 10 menit · 10 poin · SA530
+TM utama 10 · Menengah · 10 menit · 10 poin · SA530
 
 Auditor memilih hanya 10 invoice terbesar dan menyimpulkan semua transaksi benar. Kritik.
 
@@ -948,6 +1187,8 @@ Auditor memilih hanya 10 invoice terbesar dan menyimpulkan semua transaksi benar
 <details><summary>Model jawaban dan rubrik</summary>
 
 Specific-item testing bernilai tinggi tidak memberi basis inferensi seluruh populasi. Tentukan tujuan/populasi, tolerable misstatement/deviation, sampling risk, pilih representatif atau prosedur lain untuk residual population, evaluasi hasil.
+
+**Mengapa jawabannya demikian?** Pemilihan item terbesar menjawab item tersebut saja. Untuk menyimpulkan populasi, desain sampling yang relevan atau prosedur atas sisa populasi.
 
 **Rubrik:** Kritik 4; rancangan 4; evaluasi 2
 
@@ -961,7 +1202,7 @@ Specific-item testing bernilai tinggi tidak memberi basis inferensi seluruh popu
 
 ### C25 — Audit program
 
-Lanjut · 10 menit · 10 poin · SA300/330/500
+TM utama 15 · Lanjut · 10 menit · 10 poin · SA300/330/500
 
 Manajer meminta program audit 'cek inventory' tanpa detail. Ubah menjadi prosedur yang bisa dilakukan.
 
@@ -970,6 +1211,8 @@ Manajer meminta program audit 'cek inventory' tanpa detail. Ubah menjadi prosedu
 <details><summary>Model jawaban dan rubrik</summary>
 
 Tentukan existence, valuation, completeness sesuai risiko; hadir count, sheet-to-floor dan floor-to-sheet, rekonsiliasi final list/GL, uji cost dan NRV. Nyatakan timing akhir tahun/roll-forward, extent berdasarkan risiko, bukti dan kesimpulan.
+
+**Mengapa jawabannya demikian?** Ubah kata 'cek' menjadi kata kerja yang dapat diuji: pilih item, cocokkan sumber, hitung ulang, catat exception. Sertakan timing dan extent berdasarkan risiko.
 
 **Rubrik:** Asersi 3; langkah 4; timing/extent 3
 
@@ -986,7 +1229,7 @@ Tentukan existence, valuation, completeness sesuai risiko; hadir count, sheet-to
 
 ### N01 — DSO
 
-Menengah · 10 menit · 10 poin · SA315/520
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/520
 
 Distributor: penjualan kredit bersih Rp7.300 juta, piutang awal 800 akhir 1.200 juta, 365 hari. Hitung turnover dan DSO; tahun lalu 40 hari.
 
@@ -995,6 +1238,8 @@ Distributor: penjualan kredit bersih Rp7.300 juta, piutang awal 800 akhir 1.200 
 <details><summary>Model jawaban dan rubrik</summary>
 
 Rata-rata 1.000; turnover 7,3x; DSO 50,00 hari, naik 10 hari (25%). Risiko ECL/collection; uji aging dan subsequent receipts.
+
+**Mengapa jawabannya demikian?** Mulai rata-rata saldo, bukan saldo akhir: (800+1.200)/2. Turnover 7,3 berarti 7,3 kali setahun; DSO 50 berarti perkiraan 50 hari.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1008,7 +1253,7 @@ Rata-rata 1.000; turnover 7,3x; DSO 50,00 hari, naik 10 hari (25%). Risiko ECL/c
 
 ### N02 — Inventory turnover
 
-Menengah · 10 menit · 10 poin · SA315/520
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/520
 
 Pabrik: COGS Rp4.800 juta; inventory awal 600 akhir 1.000 juta. Industri turnover 8x. Hitung turnover, DIO dan selisih DIO.
 
@@ -1017,6 +1262,8 @@ Pabrik: COGS Rp4.800 juta; inventory awal 600 akhir 1.000 juta. Industri turnove
 <details><summary>Model jawaban dan rubrik</summary>
 
 Rata-rata 800; 6x; DIO 60,83 hari vs 45,63; selisih 15,21 hari. Uji aging, NRV, mix dan seasonality.
+
+**Mengapa jawabannya demikian?** Gunakan COGS karena inventory dicatat dengan basis biaya. DIO berbanding terbalik dengan turnover; gunakan angka sebelum pembulatan saat menghitung selisih.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1030,7 +1277,7 @@ Rata-rata 800; 6x; DIO 60,83 hari vs 45,63; selisih 15,21 hari. Uji aging, NRV, 
 
 ### N03 — Gross margin
 
-Menengah · 10 menit · 10 poin · SA520
+TM utama 10 · Menengah · 10 menit · 10 poin · SA520
 
 Retail: sales 10.000, COGS 6.800 tahun lalu; kini sales 12.000, COGS 9.000 (Rp juta). Hitung GPM dan perubahan absolut/relatif.
 
@@ -1039,6 +1286,8 @@ Retail: sales 10.000, COGS 6.800 tahun lalu; kini sales 12.000, COGS 9.000 (Rp j
 <details><summary>Model jawaban dan rubrik</summary>
 
 32% → 25%; −7 pp; -21,88% relatif. Uji diskon, pricing, COGS, cut-off dan mix.
+
+**Mengapa jawabannya demikian?** Hitung margin masing-masing tahun dulu, lalu selisih. −7 pp adalah pengurangan langsung 25−32; perubahan relatif membagi selisih dengan margin awal 32.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1052,7 +1301,7 @@ Retail: sales 10.000, COGS 6.800 tahun lalu; kini sales 12.000, COGS 9.000 (Rp j
 
 ### N04 — Current ratio
 
-Menengah · 10 menit · 10 poin · SA315/570
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/570
 
 Logistik: CA 900, CL 600; setelah reklasifikasi utang jatuh tempo Rp300 juta ke CL, CA tetap. Hitung rasio awal dan koreksi.
 
@@ -1061,6 +1310,8 @@ Logistik: CA 900, CL 600; setelah reklasifikasi utang jatuh tempo Rp300 juta ke 
 <details><summary>Model jawaban dan rubrik</summary>
 
 900/600=1,50x; 900/900=1,00x. Likuiditas melemah; periksa kontrak, covenant dan forecast.
+
+**Mengapa jawabannya demikian?** Reklasifikasi utang jangka panjang menjadi lancar menambah denominator, bukan mengubah kas atau total utang. Rasio turun karena kewajiban segera meningkat.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1074,7 +1325,7 @@ Logistik: CA 900, CL 600; setelah reklasifikasi utang jatuh tempo Rp300 juta ke 
 
 ### N05 — Quick ratio
 
-Menengah · 10 menit · 10 poin · SA520/570
+TM utama 10 · Menengah · 10 menit · 10 poin · SA520/570
 
 E-commerce: kas 120, investasi jangka pendek 80, piutang neto 300, inventory 450, prepaid 50, CL 625. Hitung current/quick ratio.
 
@@ -1083,6 +1334,8 @@ E-commerce: kas 120, investasi jangka pendek 80, piutang neto 300, inventory 450
 <details><summary>Model jawaban dan rubrik</summary>
 
 CA 1.000; current 1,60x; quick 500/625=0,80x. Kesenjangan menunjukkan ketergantungan inventory; uji likuiditas dan aging.
+
+**Mengapa jawabannya demikian?** Current ratio memakai semua aset lancar; quick ratio mengeluarkan inventory dan prepaid karena tidak langsung tersedia untuk membayar utang.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1096,7 +1349,7 @@ CA 1.000; current 1,60x; quick 500/625=0,80x. Kesenjangan menunjukkan ketergantu
 
 ### N06 — Interest coverage
 
-Menengah · 10 menit · 10 poin · SA315/570
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/570
 
 Konstruksi EBIT Rp420 juta, interest Rp140 juta; stress EBIT turun 40%, bunga tetap. Hitung coverage sebelum/sesudah.
 
@@ -1105,6 +1358,8 @@ Konstruksi EBIT Rp420 juta, interest Rp140 juta; stress EBIT turun 40%, bunga te
 <details><summary>Model jawaban dan rubrik</summary>
 
 3,00x → 252/140=1,80x. Risiko debt service; cek covenant aktual, asumsi forecast dan pendanaan, bukan otomatis gagal bayar.
+
+**Mengapa jawabannya demikian?** EBIT turun 40% berarti tersisa 60%: 420×0,6. Bunga tetap 140. Coverage menunjukkan kemampuan laba operasi menutup bunga, bukan kepastian pembayaran kas.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1118,7 +1373,7 @@ Konstruksi EBIT Rp420 juta, interest Rp140 juta; stress EBIT turun 40%, bunga te
 
 ### N07 — Debt-to-equity
 
-Menengah · 10 menit · 10 poin · SA315/570
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/570
 
 Perusahaan teknologi interest-bearing debt Rp900 juta, equity 600 juta. Rugi tambahan 150 juta, debt tetap. Hitung debt/equity sebelum dan sesudah.
 
@@ -1127,6 +1382,8 @@ Perusahaan teknologi interest-bearing debt Rp900 juta, equity 600 juta. Rugi tam
 <details><summary>Model jawaban dan rubrik</summary>
 
 1,50x → 900/450=2,00x. Leverage meningkat; cek perjanjian dan kecukupan pengungkapan.
+
+**Mengapa jawabannya demikian?** Rugi mengurangi equity dari 600 menjadi 450, sedangkan debt tetap. Rasio naik karena denominator mengecil; nyatakan definisi debt.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1140,7 +1397,7 @@ Perusahaan teknologi interest-bearing debt Rp900 juta, equity 600 juta. Rugi tam
 
 ### N08 — Materiality benchmark
 
-Menengah · 10 menit · 10 poin · SA320/450
+TM utama 7 · Menengah · 10 menit · 10 poin · SA320/450
 
 PBT Rp1.600 juta termasuk gain sekali Rp600 juta. Asumsi benchmark ilustratif 5% dari normalized PBT dan performance materiality 70% overall. Hitung keduanya.
 
@@ -1149,6 +1406,8 @@ PBT Rp1.600 juta termasuk gain sekali Rp600 juta. Asumsi benchmark ilustratif 5%
 <details><summary>Model jawaban dan rubrik</summary>
 
 Normalized 1.000; overall 50; performance 35 (Rp juta). Pertimbangkan apakah gain layak dinormalisasi dan pengguna; persentase hanya asumsi soal.
+
+**Mengapa jawabannya demikian?** Keluarkan gain sekali sesuai asumsi soal, lalu 5% dari benchmark normal. Performance dihitung dari overall, bukan langsung dari PBT.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1162,7 +1421,7 @@ Normalized 1.000; overall 50; performance 35 (Rp juta). Pertimbangkan apakah gai
 
 ### N09 — Materiality revision
 
-Menengah · 10 menit · 10 poin · SA320/450
+TM utama 7 · Menengah · 10 menit · 10 poin · SA320/450
 
 Planning PBT Rp2.000 juta, aktual 1.200; asumsi 5%, performance 75%. Hitung threshold awal/baru dan jelaskan respons.
 
@@ -1171,6 +1430,8 @@ Planning PBT Rp2.000 juta, aktual 1.200; asumsi 5%, performance 75%. Hitung thre
 <details><summary>Model jawaban dan rubrik</summary>
 
 Overall 100 → 60; performance 75 → 45 (Rp juta). Tinjau kembali area/prosedur dan kecukupan bukti, bukan sekadar mengganti angka.
+
+**Mengapa jawabannya demikian?** Perubahan laba aktual dapat memengaruhi materiality. Hitung ulang overall dan performance, lalu tanyakan apakah bukti yang sudah diperoleh masih memadai.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1184,7 +1445,7 @@ Overall 100 → 60; performance 75 → 45 (Rp juta). Tinjau kembali area/prosedu
 
 ### N10 — Aggregate misstatement
 
-Menengah · 10 menit · 10 poin · SA450
+TM utama 7 · Menengah · 10 menit · 10 poin · SA450
 
 Inventory overstated Rp30 juta, AR overstated Rp25 juta, expense understated Rp12 juta (independen, efek laba searah); overall 60. Hitung aggregate.
 
@@ -1193,6 +1454,8 @@ Inventory overstated Rp30 juta, AR overstated Rp25 juta, expense understated Rp1
 <details><summary>Model jawaban dan rubrik</summary>
 
 30+25+12=67 juta, 111,67% threshold; 7 juta di atas. Minta koreksi, cek kualitatif dan pervasiveness; tidak otomatis adverse.
+
+**Mengapa jawabannya demikian?** Tiga kesalahan dinyatakan independen dan searah, sehingga dapat dijumlah dalam ilustrasi. Nilai > threshold tidak langsung menentukan pervasive.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1206,7 +1469,7 @@ Inventory overstated Rp30 juta, AR overstated Rp25 juta, expense understated Rp1
 
 ### N11 — Audit risk
 
-Menengah · 10 menit · 10 poin · SA315/330
+TM utama 12 · Menengah · 10 menit · 10 poin · SA315/330
 
 AR target 4%, IR 80%, CR 40%. Hitung allowable DR. CR kemudian direvisi 80%.
 
@@ -1215,6 +1478,8 @@ AR target 4%, IR 80%, CR 40%. Hitung allowable DR. CR kemudian direvisi 80%.
 <details><summary>Model jawaban dan rubrik</summary>
 
 DR 0,04/(0,8×0,4)=12,50%; baru 0,04/(0,8×0,8)=6,25%. Bukti lebih persuasif.
+
+**Mengapa jawabannya demikian?** Konversi semua persen ke desimal, hitung IR×CR, baru bagi AR. CR lebih tinggi berarti DR yang dapat diterima turun.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1228,7 +1493,7 @@ DR 0,04/(0,8×0,4)=12,50%; baru 0,04/(0,8×0,8)=6,25%. Bukti lebih persuasif.
 
 ### N12 — Audit risk sensitivity
 
-Menengah · 10 menit · 10 poin · SA315/330
+TM utama 12 · Menengah · 10 menit · 10 poin · SA315/330
 
 IR 60%, CR 50%, DR terencana 20%. Hitung AR model, kemudian DR maksimum jika target 3%.
 
@@ -1237,6 +1502,8 @@ IR 60%, CR 50%, DR terencana 20%. Hitung AR model, kemudian DR maksimum jika tar
 <details><summary>Model jawaban dan rubrik</summary>
 
 AR 0,6×0,5×0,2=6%; DR maksimum 0,03/0,3=10%. Evaluasi desain prosedur; model ilustratif.
+
+**Mengapa jawabannya demikian?** Soal pertama mencari AR dengan perkalian; soal kedua mencari DR dengan pembagian. Target AR lebih kecil berarti perlu respons audit lebih kuat.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1250,7 +1517,7 @@ AR 0,6×0,5×0,2=6%; DR maksimum 0,03/0,3=10%. Evaluasi desain prosedur; model i
 
 ### N13 — ECL
 
-Menengah · 10 menit · 10 poin · SA540/500
+TM utama 10 · Menengah · 10 menit · 10 poin · SA540/500
 
 Piutang Rp500 juta current (loss rate 2%), Rp200 juta overdue (10%), Rp100 juta severe (40%); allowance tercatat Rp45 juta. Hitung ECL model sederhana dan gap.
 
@@ -1259,6 +1526,8 @@ Piutang Rp500 juta current (loss rate 2%), Rp200 juta overdue (10%), Rp100 juta 
 <details><summary>Model jawaban dan rubrik</summary>
 
 10+20+40=70 juta; allowance understated 25 juta, net AR overstated 25. Uji aging, rate dan forward-looking data; angka hanya asumsi kasus.
+
+**Mengapa jawabannya demikian?** Kalikan saldo setiap kelompok dengan loss rate yang diberikan; jumlahkan hasil, bukan persentasenya. Selisih allowance memengaruhi nilai bersih piutang.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1272,7 +1541,7 @@ Piutang Rp500 juta current (loss rate 2%), Rp200 juta overdue (10%), Rp100 juta 
 
 ### N14 — NRV
 
-Menengah · 10 menit · 10 poin · SA500/540
+TM utama 10 · Menengah · 10 menit · 10 poin · SA500/540
 
 200 unit biaya Rp80.000/unit, estimasi harga jual Rp75.000, biaya jual Rp5.000/unit. Hitung write-down.
 
@@ -1281,6 +1550,8 @@ Menengah · 10 menit · 10 poin · SA500/540
 <details><summary>Model jawaban dan rubrik</summary>
 
 NRV 70.000/unit; cost 80.000; write-down 10.000×200=Rp2 juta. Uji price dan selling costs aktual.
+
+**Mengapa jawabannya demikian?** NRV bukan harga jual bruto; kurangi biaya jual dan, jika ada, biaya penyelesaian. Bandingkan per unit dengan biaya, lalu kalikan jumlah unit.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1294,15 +1565,17 @@ NRV 70.000/unit; cost 80.000; write-down 10.000×200=Rp2 juta. Uji price dan sel
 
 ### N15 — Cut-off
 
-Menengah · 10 menit · 10 poin · SA330/500
+TM utama 5 · Menengah · 10 menit · 10 poin · SA330/500
 
-Invoice Rp120 juta dicatat 30 Des, transfer control 3 Jan; delivery Rp80 juta terjadi 31 Des tetapi invoice baru 2 Jan. Hitung gross dan net salah saji revenue tahun berjalan, abaikan COGS/pajak.
+Invoice Rp120 juta dicatat 30 Des, transfer control 3 Jan; delivery Rp80 juta terjadi 31 Des (asumsikan transfer kendali saat delivery), tetapi invoice baru 2 Jan. Hitung gross dan net salah saji revenue tahun berjalan, abaikan COGS/pajak.
 
 
 
 <details><summary>Model jawaban dan rubrik</summary>
 
 Early +120 (over), late −80 (under); gross 200; net revenue overstated 40 juta. Koreksi kedua transaksi, evaluasi terpisah dan agregat; jangan hanya net.
+
+**Mengapa jawabannya demikian?** Gunakan transfer kendali, bukan tanggal invoice. Asumsikan delivery 31 Desember pada transaksi kedua memang memindahkan kendali. Gross menjumlah magnitudo; net memperhitungkan arah.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1316,7 +1589,7 @@ Early +120 (over), late −80 (under); gross 200; net revenue overstated 40 juta
 
 ### N16 — Bank reconciliation
 
-Menengah · 10 menit · 10 poin · SA500/505
+TM utama 10 · Menengah · 10 menit · 10 poin · SA500/505
 
 Bank statement Rp760 juta, deposits in transit 40, outstanding cheques 60. GL kas 755; bank charge 15 belum dibukukan. Hitung saldo rekonsiliasi.
 
@@ -1325,6 +1598,8 @@ Bank statement Rp760 juta, deposits in transit 40, outstanding cheques 60. GL ka
 <details><summary>Model jawaban dan rubrik</summary>
 
 Bank adjusted 760+40−60=740; GL adjusted 755−15=740. Uji clearance dan biaya bank, jurnal bank charge Rp15 juta.
+
+**Mengapa jawabannya demikian?** Bedakan penyesuaian bank karena timing (deposit in transit/outstanding cheque) dari penyesuaian buku karena transaksi belum tercatat (bank charge). Kedua saldo harus sama.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1338,7 +1613,7 @@ Bank adjusted 760+40−60=740; GL adjusted 755−15=740. Uji clearance dan biaya
 
 ### N17 — Control deviation
 
-Menengah · 10 menit · 10 poin · SA330/530
+TM utama 14 · Menengah · 10 menit · 10 poin · SA330/530
 
 Sampel 50 approval, 4 tidak ada. Tolerable deviation rate ilustratif 5%. Hitung observed rate dan evaluasi.
 
@@ -1347,6 +1622,8 @@ Sampel 50 approval, 4 tidak ada. Tolerable deviation rate ilustratif 5%. Hitung 
 <details><summary>Model jawaban dan rubrik</summary>
 
 4/50=8%, di atas 5%; sampling risk membuat evaluasi perlu lebih lanjut. Investigasi, revisi reliance/extent, kontrol kompensasi; bukan estimasi nominal salah saji.
+
+**Mengapa jawabannya demikian?** Empat kegagalan dari 50 = 8%, bukan 4%. Bandingkan tolerable rate, tetapi evaluasi sampling risk dan penyebab sebelum memutuskan reliance.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1360,7 +1637,7 @@ Sampel 50 approval, 4 tidak ada. Tolerable deviation rate ilustratif 5%. Hitung 
 
 ### N18 — Substantive analytics
 
-Menengah · 10 menit · 10 poin · SA520
+TM utama 10 · Menengah · 10 menit · 10 poin · SA520
 
 Payroll ekspektasi 120 pegawai × Rp6 juta/bulan × 12; aktual Rp9.050 juta. Toleransi ilustratif Rp200 juta. Hitung selisih dan tindakan.
 
@@ -1369,6 +1646,8 @@ Payroll ekspektasi 120 pegawai × Rp6 juta/bulan × 12; aktual Rp9.050 juta. Tol
 <details><summary>Model jawaban dan rubrik</summary>
 
 Ekspektasi 8.640 juta; aktual lebih 410 juta (4,75% dari ekspektasi), >200. Uji bonus, hiring, overtime, ghost employees; validasi data dan presisi model.
+
+**Mengapa jawabannya demikian?** Ekspektasi payroll berasal dari jumlah pegawai × gaji × bulan. Selisih yang melampaui toleransi perlu diinvestigasi; belum otomatis sebesar salah saji.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1382,7 +1661,7 @@ Ekspektasi 8.640 juta; aktual lebih 410 juta (4,75% dari ekspektasi), >200. Uji 
 
 ### N19 — Cash conversion cycle
 
-Menengah · 10 menit · 10 poin · SA315/520
+TM utama 10 · Menengah · 10 menit · 10 poin · SA315/520
 
 DSO 48, DIO 75, DPO 40 hari. Tahun lalu 38, 60, 42. Hitung CCC dan perubahan.
 
@@ -1391,6 +1670,8 @@ DSO 48, DIO 75, DPO 40 hari. Tahun lalu 38, 60, 42. Hitung CCC dan perubahan.
 <details><summary>Model jawaban dan rubrik</summary>
 
 CCC kini 48+75−40=83 hari; lalu 38+60−42=56; naik 27 hari. Risiko tekanan kas; uji collections, aging inventory, terms supplier.
+
+**Mengapa jawabannya demikian?** CCC menunjukkan estimasi waktu kas terikat: hari piutang + hari inventory − hari utang. DPO dikurangkan karena kredit pemasok menunda pembayaran.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1404,7 +1685,7 @@ CCC kini 48+75−40=83 hari; lalu 38+60−42=56; naik 27 hari. Risiko tekanan ka
 
 ### N20 — Misstatement projection
 
-Menengah · 10 menit · 10 poin · SA530/450
+TM utama 10 · Menengah · 10 menit · 10 poin · SA530/450
 
 Populasi nilai Rp2.000 juta, sampel representatif nilai Rp200 juta, overstatement sampel Rp8 juta. Ilustrasi ratio projection saja. Hitung proyeksi, tolerable Rp70 juta.
 
@@ -1413,6 +1694,8 @@ Populasi nilai Rp2.000 juta, sampel representatif nilai Rp200 juta, overstatemen
 <details><summary>Model jawaban dan rubrik</summary>
 
 8/200=4%; proyeksi Rp80 juta >70. Evaluasi sampling risk, anomalous error dan desain sampling; jangan otomatis jadikan proyeksi jurnal koreksi.
+
+**Mengapa jawabannya demikian?** Proyeksi rasio menggunakan nilai sampel, bukan jumlah item. Hasil 80 juta adalah estimasi populasi sesuai model soal; bukan otomatis jurnal koreksi.
 
 **Rubrik:** Rumus dan basis 3; langkah dan hasil numerik 4; interpretasi dan prosedur 3
 
@@ -1429,7 +1712,7 @@ Populasi nilai Rp2.000 juta, sampel representatif nilai Rp200 juta, overstatemen
 
 ### T01 — Retail POS
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 14 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 Kasir dapat void tanpa persetujuan; POS offline mencatat tanggal sync sebagai tanggal sales. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1437,8 +1720,12 @@ Kasir dapat void tanpa persetujuan; POS offline mencatat tanggal sync sebagai ta
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Void tanpa approval → sales completeness/cash misappropriation | supervisor approval, immutable log | sampel void dan approval | cocokkan receipt, cash settlement dan GL.
-Offline sync → revenue cut-off | timestamp asli dan exception review | uji skenario offline akhir tahun | cocokkan transfer control dengan posting dua arah.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Void tanpa approval → sales completeness/cash misappropriation | supervisor approval, immutable log | sampel void dan approval | cocokkan receipt, cash settlement dan GL. |
+| Offline sync → revenue cut-off | timestamp asli dan exception review | uji skenario offline akhir tahun | cocokkan transfer control dengan posting dua arah. |
+
+**Mengapa jawabannya demikian?** Pisahkan void (transaksi hilang) dari sync (periode salah). Kontrol perusahaan harus disebut sebelum cara auditor menguji efektivitasnya.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1452,7 +1739,7 @@ Offline sync → revenue cut-off | timestamp asli dan exception review | uji ske
 
 ### T02 — Manufacturing inventory
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/501
+TM utama 14 · Menengah–lanjut · 10 menit · 10 poin · SA315/501
 
 Gudang menghitung sendiri tanpa review; barang rusak bercampur dengan barang baik. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1460,8 +1747,12 @@ Gudang menghitung sendiri tanpa review; barang rusak bercampur dengan barang bai
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Count tidak independen → existence/completeness | independent blind count dan reconciliation | observasi count dan uji review | sheet-to-floor dan floor-to-sheet, GL reconciliation.
-Barang rusak → valuation | damage tagging dan NRV review | sampel review aging | inspeksi kondisi, subsequent sales dan write-down.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Count tidak independen → existence/completeness | independent blind count dan reconciliation | observasi count dan uji review | sheet-to-floor dan floor-to-sheet, GL reconciliation. |
+| Barang rusak → valuation | damage tagging dan NRV review | sampel review aging | inspeksi kondisi, subsequent sales dan write-down. |
+
+**Mengapa jawabannya demikian?** Count tanpa review memengaruhi keandalan kuantitas; barang rusak memengaruhi nilai. Gunakan dua baris berbeda agar asersi dan prosedur tidak tertukar.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1475,7 +1766,7 @@ Barang rusak → valuation | damage tagging dan NRV review | sampel review aging
 
 ### T03 — Bank lending
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/540
+TM utama 13 · Menengah–lanjut · 10 menit · 10 poin · SA315/540
 
 Petugas originasi juga menyetujui pinjaman; ECL model tidak direview saat kondisi ekonomi berubah. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1483,8 +1774,12 @@ Petugas originasi juga menyetujui pinjaman; ECL model tidak direview saat kondis
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Conflict approval → loan valuation/rights | independent credit committee | sampel approval dan segregation | uji kontrak, credit quality dan recoverability.
-Model tidak diperbarui → valuation | model governance dan scenario review | cek review dan approval parameter | evaluasi input, sensitivitas dan ECL.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Conflict approval → loan valuation/rights | independent credit committee | sampel approval dan segregation | uji kontrak, credit quality dan recoverability. |
+| Model tidak diperbarui → valuation | model governance dan scenario review | cek review dan approval parameter | evaluasi input, sensitivitas dan ECL. |
+
+**Mengapa jawabannya demikian?** Konflik approval adalah kelemahan wewenang; model ECL stale adalah kelemahan estimasi. Bukti kredit dan validasi model menjawab risiko yang berbeda.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1498,7 +1793,7 @@ Model tidak diperbarui → valuation | model governance dan scenario review | ce
 
 ### T04 — Construction
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/540
+TM utama 14 · Menengah–lanjut · 10 menit · 10 poin · SA315/540
 
 Project manager mengestimasi progress sendiri; variation order belum disetujui pelanggan. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1506,8 +1801,12 @@ Project manager mengestimasi progress sendiri; variation order belum disetujui p
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Progress bias → revenue accuracy/occurrence | independent engineer certification | cek approval progress | cocokkan progress dan cost-to-complete, inspeksi site.
-Variation belum approved → revenue accuracy/rights | contract review | uji review change order | periksa enforceability, constraint dan konfirmasi pelanggan.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Progress bias → revenue accuracy/occurrence | independent engineer certification | cek approval progress | cocokkan progress dan cost-to-complete, inspeksi site. |
+| Variation belum approved → revenue accuracy/rights | contract review | uji review change order | periksa enforceability, constraint dan konfirmasi pelanggan. |
+
+**Mengapa jawabannya demikian?** Progress tanpa bukti meningkatkan risiko pendapatan terlalu tinggi; variation order perlu diuji hak kontraktual. Invoice saja tidak cukup.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1521,7 +1820,7 @@ Variation belum approved → revenue accuracy/rights | contract review | uji rev
 
 ### T05 — Logistics
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 5 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 Proof of delivery hilang; biaya subcontractor Desember dicatat Januari. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1529,8 +1828,12 @@ Proof of delivery hilang; biaya subcontractor Desember dicatat Januari. Buat tab
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-POD hilang → occurrence/cut-off revenue | mandatory POD validation | uji exception approval | konfirmasi penerima, dispatch dan tracking.
-Biaya terlambat → AP completeness/cut-off | accrual review atas unmatched jobs | uji rekonsiliasi | subsequent invoices/payments ke service date.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| POD hilang → occurrence/cut-off revenue | mandatory POD validation | uji exception approval | konfirmasi penerima, dispatch dan tracking. |
+| Biaya terlambat → AP completeness/cut-off | accrual review atas unmatched jobs | uji rekonsiliasi | subsequent invoices/payments ke service date. |
+
+**Mengapa jawabannya demikian?** Dokumen POD yang hilang terkait keberadaan/ketepatan periode revenue. Biaya Desember yang masuk Januari terkait completeness dan cut-off utang.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1544,7 +1847,7 @@ Biaya terlambat → AP completeness/cut-off | accrual review atas unmatched jobs
 
 ### T06 — E-commerce
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 14 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 Refund diterbitkan tanpa link order; merchant settlements belum direkonsiliasi. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1552,8 +1855,12 @@ Refund diterbitkan tanpa link order; merchant settlements belum direkonsiliasi. 
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Refund tak terkait → accuracy/occurrence refund, cash loss | unique order link dan approval | cek sampel refund | telusuri payment processor dan return.
-Settlement gap → cash/receivable completeness/valuation | independent reconciliation | cek review dan resolution | konfirmasi processor, cocokkan settlement gross/fees/net.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Refund tak terkait → accuracy/occurrence refund, cash loss | unique order link dan approval | cek sampel refund | telusuri payment processor dan return. |
+| Settlement gap → cash/receivable completeness/valuation | independent reconciliation | cek review dan resolution | konfirmasi processor, cocokkan settlement gross/fees/net. |
+
+**Mengapa jawabannya demikian?** Refund harus terhubung order yang sah; settlement harus cocok dengan sumber independen. Uji kontrol rekonsiliasi dan uji angka rekonsiliasi secara terpisah.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1567,7 +1874,7 @@ Settlement gap → cash/receivable completeness/valuation | independent reconcil
 
 ### T07 — Technology SaaS
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 5 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 Subscription tahunan dicatat seluruhnya sebagai revenue; admin dapat mengubah start date. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1575,8 +1882,12 @@ Subscription tahunan dicatat seluruhnya sebagai revenue; admin dapat mengubah st
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Upfront recognition → revenue cut-off/accuracy, contract liability completeness | automated schedule berdasarkan service period | uji konfigurasi | recalculation revenue dan deferred balance.
-Admin override → cut-off | restricted access, approved change | uji access/change log | inspeksi tanggal kontrak dan manual adjustments.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Upfront recognition → revenue cut-off/accuracy, contract liability completeness | automated schedule berdasarkan service period | uji konfigurasi | recalculation revenue dan deferred balance. |
+| Admin override → cut-off | restricted access, approved change | uji access/change log | inspeksi tanggal kontrak dan manual adjustments. |
+
+**Mengapa jawabannya demikian?** Kas diterima tidak sama dengan revenue earned. Cek periode layanan dan kewajiban kontrak, serta akses yang dapat mengubah tanggal.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1590,7 +1901,7 @@ Admin override → cut-off | restricted access, approved change | uji access/cha
 
 ### T08 — Payroll
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 13 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 HR tidak menonaktifkan resign; supervisor approve lembur sendiri. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1598,8 +1909,12 @@ HR tidak menonaktifkan resign; supervisor approve lembur sendiri. Buat tabel tem
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Resign aktif → payroll occurrence | HR termination interface dan review | sampel leaver deaktivasi | cocokkan employee master ke HR, bank transfer.
-Self approval → payroll accuracy/occurrence | independent approval | sampel overtime | timesheet, access logs dan recalculation.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Resign aktif → payroll occurrence | HR termination interface dan review | sampel leaver deaktivasi | cocokkan employee master ke HR, bank transfer. |
+| Self approval → payroll accuracy/occurrence | independent approval | sampel overtime | timesheet, access logs dan recalculation. |
+
+**Mengapa jawabannya demikian?** Pisahkan ghost employee (occurrence) dan lembur tak sah (accuracy/occurrence). Kontrolnya berasal dari HR dan approval independen.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1613,7 +1928,7 @@ Self approval → payroll accuracy/occurrence | independent approval | sampel ov
 
 ### T09 — Procurement
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 13 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 Vendor master dapat diubah staf AP; invoice tanpa PO dibayar. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1621,8 +1936,12 @@ Vendor master dapat diubah staf AP; invoice tanpa PO dibayar. Buat tabel temuan 
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Vendor change → AP/payment occurrence | dual approval dan callback | cek log perubahan | validasi bank vendor dan transaksi.
-No PO → purchase occurrence/accuracy | three-way match dengan approved exceptions | sampel matching | invoice, receipt, contract dan bank.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Vendor change → AP/payment occurrence | dual approval dan callback | cek log perubahan | validasi bank vendor dan transaksi. |
+| No PO → purchase occurrence/accuracy | three-way match dengan approved exceptions | sampel matching | invoice, receipt, contract dan bank. |
+
+**Mengapa jawabannya demikian?** Perubahan vendor bank memunculkan risiko pembayaran tidak sah; invoice tanpa PO memunculkan risiko pembelian tidak terjadi. Three-way match bukan bukti mutlak semua transaksi sah.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1636,7 +1955,7 @@ No PO → purchase occurrence/accuracy | three-way match dengan approved excepti
 
 ### T10 — Cash
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/505
+TM utama 14 · Menengah–lanjut · 10 menit · 10 poin · SA315/505
 
 Rekonsiliasi bank dikerjakan pemegang kas; cek lama belum clear. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1644,8 +1963,12 @@ Rekonsiliasi bank dikerjakan pemegang kas; cek lama belum clear. Buat tabel temu
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Self-reconciliation → cash existence/completeness | independent review | cek reviewer dan follow-up | konfirmasi dan reperformance.
-Old cheques → cash/AP completeness/accuracy | aged outstanding review | sampel resolution | subsequent clearance, payee dan reversal.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Self-reconciliation → cash existence/completeness | independent review | cek reviewer dan follow-up | konfirmasi dan reperformance. |
+| Old cheques → cash/AP completeness/accuracy | aged outstanding review | sampel resolution | subsequent clearance, payee dan reversal. |
+
+**Mengapa jawabannya demikian?** Pemegang kas tidak seharusnya menjadi satu-satunya reviewer rekonsiliasi. Cek lama perlu ditelusuri, bukan otomatis dihapus.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1659,7 +1982,7 @@ Old cheques → cash/AP completeness/accuracy | aged outstanding review | sampel
 
 ### T11 — Fixed assets
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/500
+TM utama 5 · Menengah–lanjut · 10 menit · 10 poin · SA315/500
 
 Maintenance rutin dikapitalisasi; aset dijual tetapi tetap di register. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1667,8 +1990,12 @@ Maintenance rutin dikapitalisasi; aset dijual tetapi tetap di register. Buat tab
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Capitalized repairs → PPE valuation/classification | capitalization policy review | sampel approval | invoice dan nature expenditure.
-Disposed assets → existence/valuation | disposal authorization dan register update | cek removal review | kontrak sale, cash receipt dan physical inspection.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Capitalized repairs → PPE valuation/classification | capitalization policy review | sampel approval | invoice dan nature expenditure. |
+| Disposed assets → existence/valuation | disposal authorization dan register update | cek removal review | kontrak sale, cash receipt dan physical inspection. |
+
+**Mengapa jawabannya demikian?** Biaya maintenance rutin bukan otomatis aset; disposals yang masih di register mengganggu existence. Uji jenis pengeluaran dan dokumen pelepasan.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1682,7 +2009,7 @@ Disposed assets → existence/valuation | disposal authorization dan register up
 
 ### T12 — Legal claims
 
-Menengah–lanjut · 10 menit · 10 poin · SA501/540/705
+TM utama 6 · Menengah–lanjut · 10 menit · 10 poin · SA501/540/705
 
 Legal register tidak lengkap; manajemen menolak surat penasihat hukum. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1690,8 +2017,12 @@ Legal register tidak lengkap; manajemen menolak surat penasihat hukum. Buat tabe
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Unrecorded claim → liability completeness/disclosure | legal update ke finance | uji review minutes/register | inquiry, legal expense, correspondence, lawyer communication bila relevan.
-Scope restriction → insufficient evidence | governance escalation | tidak menyamakan kontrol dengan bukti legal | alternatif, evaluasi potential material/pervasive, SA705.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Unrecorded claim → liability completeness/disclosure | legal update ke finance | uji review minutes/register | inquiry, legal expense, correspondence, lawyer communication bila relevan. |
+| Scope restriction → insufficient evidence | governance escalation | tidak menyamakan kontrol dengan bukti legal | alternatif, evaluasi potential material/pervasive, SA705. |
+
+**Mengapa jawabannya demikian?** Register legal kurang lengkap adalah risiko liabilitas; larangan akses surat pengacara adalah masalah bukti. Jangan menyamakan keduanya sebagai salah saji yang sudah diketahui.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1705,7 +2036,7 @@ Scope restriction → insufficient evidence | governance escalation | tidak meny
 
 ### T13 — Related parties
 
-Menengah–lanjut · 10 menit · 10 poin · SA550/240
+TM utama 12 · Menengah–lanjut · 10 menit · 10 poin · SA550/240
 
 Vendor milik kerabat direksi tak tercatat; transaksi besar tanpa business rationale. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1713,8 +2044,12 @@ Vendor milik kerabat direksi tak tercatat; transaksi besar tanpa business ration
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Unidentified related party → disclosure completeness | declarations dan independent screening | cek declaration/review | registry, minutes, ownership dan contracts.
-Unusual transaction → occurrence/valuation | independent approval | uji approval dan conflict check | assess business rationale, price, terms dan bank.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Unidentified related party → disclosure completeness | declarations dan independent screening | cek declaration/review | registry, minutes, ownership dan contracts. |
+| Unusual transaction → occurrence/valuation | independent approval | uji approval dan conflict check | assess business rationale, price, terms dan bank. |
+
+**Mengapa jawabannya demikian?** Hubungan pihak berelasi membutuhkan identifikasi dan pengungkapan sesuai fakta. Transaksi tanpa alasan bisnis perlu diuji; hubungan keluarga saja tidak membuktikan fraud.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1728,7 +2063,7 @@ Unusual transaction → occurrence/valuation | independent approval | uji approv
 
 ### T14 — Estimates
 
-Menengah–lanjut · 10 menit · 10 poin · SA540
+TM utama 10 · Menengah–lanjut · 10 menit · 10 poin · SA540
 
 Allowance warranty memakai rate lama; model tanpa kontrol perubahan. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1736,8 +2071,12 @@ Allowance warranty memakai rate lama; model tanpa kontrol perubahan. Buat tabel 
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Stale rate → liability valuation | periodic assumption review | cek review claims trend | compare actual claims dan sensitivity.
-Uncontrolled model → valuation/accuracy | version control dan approval | test access/change | independently calculate dan validate inputs.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Stale rate → liability valuation | periodic assumption review | cek review claims trend | compare actual claims dan sensitivity. |
+| Uncontrolled model → valuation/accuracy | version control dan approval | test access/change | independently calculate dan validate inputs. |
+
+**Mengapa jawabannya demikian?** Estimasi warranty tergantung data klaim dan asumsi. Review model dan kontrol perubahan, kemudian uji perhitungan serta sensitivitas secara independen.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1751,7 +2090,7 @@ Uncontrolled model → valuation/accuracy | version control dan approval | test 
 
 ### T15 — COSO gaps
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/COSO
+TM utama 13 · Menengah–lanjut · 10 menit · 10 poin · SA315/COSO
 
 Board tidak membahas whistleblowing; data exception terlambat sampai manajemen. Buat tabel temuan + komponen COSO | kontrol | TOC | respons lanjutan.
 
@@ -1759,8 +2098,12 @@ Board tidak membahas whistleblowing; data exception terlambat sampai manajemen. 
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Board oversight → control environment/monitoring | periodic report dan follow-up | inspect minutes dan actions | tambah prosedur area fraud terdampak.
-Late exceptions → information & communication | real-time escalation dan completeness checks | uji timestamp dan follow-up | telusuri exceptions ke transactions.
+| Temuan & COSO | Kontrol | TOC | Respons lanjutan |
+|---|---|---|---|
+| Board oversight → control environment/monitoring | periodic report dan follow-up | inspect minutes dan actions | tambah prosedur area fraud terdampak. |
+| Late exceptions → information & communication | real-time escalation dan completeness checks | uji timestamp dan follow-up | telusuri exceptions ke transactions. |
+
+**Mengapa jawabannya demikian?** Board oversight terkait budaya dan monitoring; keterlambatan exception report terkait informasi dan komunikasi. Pilih komponen berdasarkan mekanisme yang gagal.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1774,7 +2117,7 @@ Late exceptions → information & communication | real-time escalation dan compl
 
 ### T16 — IT migration
 
-Menengah–lanjut · 10 menit · 10 poin · SA315/330
+TM utama 13 · Menengah–lanjut · 10 menit · 10 poin · SA315/330
 
 Saldo hasil migrasi tidak direkonsiliasi; vendor memiliki privileged access permanen. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1782,8 +2125,12 @@ Saldo hasil migrasi tidak direkonsiliasi; vendor memiliki privileged access perm
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Migration gap → completeness/accuracy | signed migration reconciliation | uji kontrol dan exception | reconcile old/new totals dan sample fields.
-Privileged access → integrity/override | time-limited access dan monitoring | uji log/approval | review unusual changes dan source records.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Migration gap → completeness/accuracy | signed migration reconciliation | uji kontrol dan exception | reconcile old/new totals dan sample fields. |
+| Privileged access → integrity/override | time-limited access dan monitoring | uji log/approval | review unusual changes dan source records. |
+
+**Mengapa jawabannya demikian?** Migrasi mengancam completeness/accuracy data; akses vendor mengancam integritas dan override. Uji rekonsiliasi old/new dan log akses.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1797,7 +2144,7 @@ Privileged access → integrity/override | time-limited access dan monitoring | 
 
 ### T17 — Audit evidence
 
-Menengah–lanjut · 10 menit · 10 poin · SA500/505
+TM utama 10 · Menengah–lanjut · 10 menit · 10 poin · SA500/505
 
 Konfirmasi piutang dijawab melalui klien; staf hanya bertanya soal count. Buat tabel temuan + kelemahan bukti/dokumentasi | kontrol kualitas | tindakan pemeriksaan | bukti perbaikan.
 
@@ -1805,8 +2152,12 @@ Konfirmasi piutang dijawab melalui klien; staf hanya bertanya soal count. Buat t
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Confirmation channel → reliability | auditor controls dispatch/receipt | verifikasi respondent/direct resend | alternative subsequent receipts/delivery.
-Inquiry-only → insufficient existence evidence | attendance and test counts | evaluasi count instructions dan controls | inspect inventory/records, alternative jika diperlukan.
+| Temuan & kelemahan | Kontrol kualitas | Tindakan | Bukti perbaikan |
+|---|---|---|---|
+| Confirmation channel → reliability | auditor controls dispatch/receipt | verifikasi respondent/direct resend | alternative subsequent receipts/delivery. |
+| Inquiry-only → insufficient existence evidence | attendance and test counts | evaluasi count instructions dan controls | inspect inventory/records, alternative jika diperlukan. |
+
+**Mengapa jawabannya demikian?** Konfirmasi melalui klien mengurangi keandalan karena auditor kehilangan kontrol jalur; inquiry count tidak cukup membuktikan existence. Pilih prosedur alternatif.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1820,7 +2171,7 @@ Inquiry-only → insufficient existence evidence | attendance and test counts | 
 
 ### T18 — Audit documentation
 
-Menengah–lanjut · 10 menit · 10 poin · SA230
+TM utama 11 · Menengah–lanjut · 10 menit · 10 poin · SA230
 
 Tidak ada identitas sampel; kesimpulan kontrol tanpa hasil deviation. Buat tabel temuan + kelemahan bukti/dokumentasi | kontrol kualitas | tindakan pemeriksaan | bukti perbaikan.
 
@@ -1828,8 +2179,12 @@ Tidak ada identitas sampel; kesimpulan kontrol tanpa hasil deviation. Buat tabel
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Sample missing → traceability | required working paper fields | reviewer checks reference | lengkapi item, tanggal, prosedur dan bukti aktual.
-Deviation undocumented → unsupported conclusion | review checklist | cek disposition/sign-off | catat exception, cause, impact, revised risk dan conclusion.
+| Temuan & kelemahan | Kontrol kualitas | Tindakan | Bukti perbaikan |
+|---|---|---|---|
+| Sample missing → traceability | required working paper fields | reviewer checks reference | lengkapi item, tanggal, prosedur dan bukti aktual. |
+| Deviation undocumented → unsupported conclusion | review checklist | cek disposition/sign-off | catat exception, cause, impact, revised risk dan conclusion. |
+
+**Mengapa jawabannya demikian?** Identitas sampel dan hasil deviation adalah jejak bukti. Perbaikan dokumentasi harus mencerminkan prosedur aktual, bukan membuat hasil fiktif.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1843,7 +2198,7 @@ Deviation undocumented → unsupported conclusion | review checklist | cek dispo
 
 ### T19 — CAAT design
 
-Menengah–lanjut · 10 menit · 10 poin · SA330/500
+TM utama 15 · Menengah–lanjut · 10 menit · 10 poin · SA330/500
 
 Aplikasi menerima harga negatif; eksport transaksi kehilangan transaksi void. Buat tabel temuan + risiko/asersi | kontrol | TOC | substantive/bukti.
 
@@ -1851,8 +2206,12 @@ Aplikasi menerima harga negatif; eksport transaksi kehilangan transaksi void. Bu
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Invalid input → accuracy | validation block | test data normal/negative/boundary | inspect posted exceptions dan correction.
-Missing voids → completeness data | export reconciliation | test extraction controls | compare source count/value/log; parallel simulation pada data valid.
+| Temuan & risiko/asersi | Kontrol | TOC | Substantive/bukti |
+|---|---|---|---|
+| Invalid input → accuracy | validation block | test data normal/negative/boundary | inspect posted exceptions dan correction. |
+| Missing voids → completeness data | export reconciliation | test extraction controls | compare source count/value/log; parallel simulation pada data valid. |
+
+**Mengapa jawabannya demikian?** Harga negatif perlu test data untuk aturan input. Ekspor void yang hilang perlu validasi completeness populasi sebelum menjalankan analitik.
 
 **Rubrik:** Dua baris masing-masing 5: finding/risiko 1; kontrol 1; pengujian 1; bukti/tindakan 2
 
@@ -1866,7 +2225,7 @@ Missing voids → completeness data | export reconciliation | test extraction co
 
 ### T20 — Reporting decisions
 
-Menengah–lanjut · 10 menit · 10 poin · SA570/705/706
+TM utama 6 · Menengah–lanjut · 10 menit · 10 poin · SA570/705/706
 
 Known misstatement material non-pervasive; pada kasus terpisah bukti atas sebagian besar aset tidak diperoleh dan dampak potensial pervasive. Buat tabel kondisi | dasar | opini | alasan.
 
@@ -1874,8 +2233,12 @@ Known misstatement material non-pervasive; pada kasus terpisah bukti atas sebagi
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-Kasus 1 | bukti memadai, salah saji diketahui | qualified | jelaskan basis, bukan EOM.
-Kasus 2 | bukti tidak cukup, dampak potensial material pervasive | disclaimer setelah upaya alternatif | jelaskan limitation, bukan adverse.
+| Kondisi | Dasar | Opini | Alasan |
+|---|---|---|---|
+| Kasus 1 | bukti memadai, salah saji diketahui | qualified | jelaskan basis, bukan EOM. |
+| Kasus 2 | bukti tidak cukup, dampak potensial material pervasive | disclaimer setelah upaya alternatif | jelaskan limitation, bukan adverse. |
+
+**Mengapa jawabannya demikian?** Keduanya material tetapi sebab modifikasi berbeda: salah saji diketahui vs keterbatasan bukti. Pervasiveness pada kasus kedua menyebabkan disclaimer.
 
 **Rubrik:** Masing-masing kasus 5 (bukti 1; material/pervasive 2; opini dan alasan 2)
 
@@ -1892,7 +2255,7 @@ Kasus 2 | bukti tidak cukup, dampak potensial material pervasive | disclaimer se
 
 ### K01 — Retail POS
 
-Komprehensif · 60 menit · 60 poin · SA315/330/500/501/705
+TM utama 15 · Komprehensif · 60 menit · 60 poin · SA315/330/500/501/705
 
 Retail baru migrasi POS; sales 12.000 juta, COGS 9.000, GPM lalu 32%; POS posting saat sync; inventory list mengandung duplicate SKU; materiality 80 juta.
 
@@ -1903,10 +2266,23 @@ d. Jika overstatement inventory diketahui 100 juta dan tidak pervasive, tidak di
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 25%; turun 7 pp. Uji mix, diskon, COGS dan cut-off; bukan bukti fraud.
-b. Revenue cut-off: posting sesuai transfer control, lock period/log; inventory existence: unique movement ID, independent count/reconciliation. ITGC akses/change relevan.
-c. Test data boundary/offline/invalid, cek ITGC/change; test review count; ledger↔transfer evidence dua arah; sheet-to-floor dan reconcile final list; parallel simulation dari ekstrak tervalidasi.
-d. 100>80; minta koreksi dan evaluasi agregat/kualitatif; jika bukti cukup dan material non-pervasive qualified. Catat data, judgment, exception, keputusan dan komunikasi.
+**a. Hitung GPM dan perubahan pp, interpretasikan. (10 poin)**
+
+25%; turun 7 pp. Uji mix, diskon, COGS dan cut-off; bukan bukti fraud.
+
+**b. Petakan dua risiko ke akun, asersi dan kontrol. (15 poin)**
+
+Revenue cut-off: posting sesuai transfer control, lock period/log; inventory existence: unique movement ID, independent count/reconciliation. ITGC akses/change relevan.
+
+**c. Susun TOC dan substantive masing-masing termasuk CAATs. (20 poin)**
+
+Test data boundary/offline/invalid, cek ITGC/change; test review count; ledger↔transfer evidence dua arah; sheet-to-floor dan reconcile final list; parallel simulation dari ekstrak tervalidasi.
+
+**d. Jika overstatement inventory diketahui 100 juta dan tidak pervasive, tidak dikoreksi, apa laporan dan log? (15 poin)**
+
+100>80; minta koreksi dan evaluasi agregat/kualitatif; jika bukti cukup dan material non-pervasive qualified. Catat data, judgment, exception, keputusan dan komunikasi.
+
+**Mengapa jawabannya demikian?** Mulai margin sebagai sinyal, lalu pisahkan risiko tanggal posting dan keberadaan inventory. Uji aturan POS melalui TOC, sedangkan bukti transfer kendali dan test count menguji angka. Opini hanya setelah hasil diketahui.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -1920,7 +2296,7 @@ d. 100>80; minta koreksi dan evaluasi agregat/kualitatif; jika bukti cukup dan m
 
 ### K02 — Manufacturing slow-moving stock
 
-Komprehensif · 60 menit · 60 poin · SA315/500/501/540/450
+TM utama 14 · Komprehensif · 60 menit · 60 poin · SA315/500/501/540/450
 
 Produsen: COGS 6.000 juta, inventory awal 1.000 akhir 2.000; industri turnover 6x; 500 unit rusak cost 0,4 juta, NRV 0,25 juta; materiality 100 juta; count oleh staf gudang.
 
@@ -1931,10 +2307,23 @@ d. Ada salah saji lain searah 40 juta; manajemen menolak koreksi. Kesimpulan? (1
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. Rata-rata 1.500, turnover 4x, DIO 91,25 vs 60,83 hari, lebih 30,42 hari; risiko slow-moving.
-b. 500×(0,4−0,25)=75 juta; inventory valuation, COGS/expense understated. Count oleh custody menimbulkan existence/completeness risk.
-c. Uji independent count/review jika ada, damage tagging dan NRV review; hadir count, dua arah test count, reconcile GL; subsequent sales net selling costs, test cost/aging.
-d. Total 115 juta >100, evaluasi sifat/pervasiveness, minta koreksi; jika diketahui material non-pervasive qualified, pervasive adverse. Catat evidence dan komunikasi.
+**a. Hitung turnover dan DIO vs industri. (10 poin)**
+
+Rata-rata 1.500, turnover 4x, DIO 91,25 vs 60,83 hari, lebih 30,42 hari; risiko slow-moving.
+
+**b. Hitung write-down dan petakan risiko. (15 poin)**
+
+500×(0,4−0,25)=75 juta; inventory valuation, COGS/expense understated. Count oleh custody menimbulkan existence/completeness risk.
+
+**c. Rancang TOC dan substantive. (20 poin)**
+
+Uji independent count/review jika ada, damage tagging dan NRV review; hadir count, dua arah test count, reconcile GL; subsequent sales net selling costs, test cost/aging.
+
+**d. Ada salah saji lain searah 40 juta; manajemen menolak koreksi. Kesimpulan? (15 poin)**
+
+Total 115 juta >100, evaluasi sifat/pervasiveness, minta koreksi; jika diketahui material non-pervasive qualified, pervasive adverse. Catat evidence dan komunikasi.
+
+**Mengapa jawabannya demikian?** Turnover 4x lebih lambat dari 6x, lalu hitung NRV barang rusak. Risiko valuation berbeda dari existence akibat count oleh staf gudang. Salah saji 75+40 =115 juta melebihi materiality, tetapi pervasiveness masih perlu dinilai.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -1948,7 +2337,7 @@ d. Total 115 juta >100, evaluasi sifat/pervasiveness, minta koreksi; jika diketa
 
 ### K03 — Bank credit portfolio
 
-Komprehensif · 60 menit · 60 poin · SA315/540/505/330
+TM utama 12 · Komprehensif · 60 menit · 60 poin · SA315/540/505/330
 
 Bank: kredit current 1.000 juta loss 1%, overdue 400 juta loss 8%, default 100 juta loss 60%; ECL tercatat 75 juta. Credit officer menginisiasi dan approve; model macroeconomic stale.
 
@@ -1959,10 +2348,23 @@ d. Materiality 40 juta; gap 27 juta, direksi sengaja mempertahankan target modal
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 10+32+60=102 juta; allowance kurang 27 juta dan kredit net over. Model hanya asumsi kasus.
-b. Loan valuation dan occurrence/rights, konflik wewenang; independent credit approval dan model governance/validation; macro forecast stale meningkatkan estimation uncertainty.
-c. TOC approval, model change governance; sample loan files, subsequent collections, collateral dan confirmation bila relevan; uji staging, macro scenario, data completeness, recalculation; ahli jika perlu.
-d. Di bawah overall bukan otomatis immaterial; dampak covenant/capital regulation dan bias, agregasi, koreksi, governance; opini tergantung material/pervasive dan bukti.
+**a. Hitung ECL model dan gap. (10 poin)**
+
+10+32+60=102 juta; allowance kurang 27 juta dan kredit net over. Model hanya asumsi kasus.
+
+**b. Analisis RMM dan kontrol. (15 poin)**
+
+Loan valuation dan occurrence/rights, konflik wewenang; independent credit approval dan model governance/validation; macro forecast stale meningkatkan estimation uncertainty.
+
+**c. Rancang bukti dan respons. (20 poin)**
+
+TOC approval, model change governance; sample loan files, subsequent collections, collateral dan confirmation bila relevan; uji staging, macro scenario, data completeness, recalculation; ahli jika perlu.
+
+**d. Materiality 40 juta; gap 27 juta, direksi sengaja mempertahankan target modal. Kesimpulan? (15 poin)**
+
+Di bawah overall bukan otomatis immaterial; dampak covenant/capital regulation dan bias, agregasi, koreksi, governance; opini tergantung material/pervasive dan bukti.
+
+**Mengapa jawabannya demikian?** Hitung ECL tiap kelompok sebelum menjumlah, kemudian telusuri penyebab model stale dan konflik approval. Gap 27 di bawah 40 tidak otomatis immaterial karena ada indikasi bias dan target modal.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -1976,7 +2378,7 @@ d. Di bawah overall bukan otomatis immaterial; dampak covenant/capital regulatio
 
 ### K04 — Construction revenue
 
-Komprehensif · 60 menit · 60 poin · SA315/240/330/540/705
+TM utama 9 · Komprehensif · 60 menit · 60 poin · SA315/240/330/540/705
 
 Kontrak memenuhi pengakuan over time; harga tetap 1.500 juta, cost incurred 600 juta, estimated total cost 1.200 juta (cost-to-cost faithful), revenue tercatat 950 juta; bonus berdasarkan profit; engineer certificate belum ada.
 
@@ -1987,10 +2389,23 @@ d. Jika materiality 150 juta dan salah saji pervasive menurut fakta tambahan, la
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 600/1.200=50%; revenue 750 juta; overstatement 200 juta, sebelum faktor lain.
-b. Pressure bonus, opportunity estimasi tanpa review; revenue accuracy/occurrence, contract asset valuation; independent project review dan certified progress, budget governance.
-c. Uji approval budget/certification; inspeksi site/engineer evidence, kontrak, actual costs dan cost-to-complete, recalculation, subsequent cost dan estimate bias; uji jurnal override.
-d. Known 200>150; minta koreksi, jika ditolak dan pervasive adverse; EOM tidak mengganti modifikasi. Jika evidence tidak cukup, evaluasi potential effects terpisah.
+**a. Hitung progress dan revenue sesuai asumsi. (10 poin)**
+
+600/1.200=50%; revenue 750 juta; overstatement 200 juta, sebelum faktor lain.
+
+**b. Tentukan fraud risk, asersi, kontrol. (15 poin)**
+
+Pressure bonus, opportunity estimasi tanpa review; revenue accuracy/occurrence, contract asset valuation; independent project review dan certified progress, budget governance.
+
+**c. Susun prosedur audit atas estimasi dan kontrol. (20 poin)**
+
+Uji approval budget/certification; inspeksi site/engineer evidence, kontrak, actual costs dan cost-to-complete, recalculation, subsequent cost dan estimate bias; uji jurnal override.
+
+**d. Jika materiality 150 juta dan salah saji pervasive menurut fakta tambahan, laporan? (15 poin)**
+
+Known 200>150; minta koreksi, jika ditolak dan pervasive adverse; EOM tidak mengganti modifikasi. Jika evidence tidak cukup, evaluasi potential effects terpisah.
+
+**Mengapa jawabannya demikian?** Hitung progres dengan metode yang diberikan. Tekanan bonus dan estimasi tanpa review menjadi sinyal fraud risk; verifikasi progress dan cost-to-complete. Adverse hanya jika salah saji material pervasive tetap tidak dikoreksi.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2004,7 +2419,7 @@ d. Known 200>150; minta koreksi, jika ditolak dan pervasive adverse; EOM tidak m
 
 ### K05 — E-commerce settlement
 
-Komprehensif · 60 menit · 60 poin · SA315/330/500/505
+TM utama 14 · Komprehensif · 60 menit · 60 poin · SA315/330/500/505
 
 Platform: gross customer collections 5.000 juta, merchant share 4.500 juta, refunds 100 juta dari bagian platform, settlement belum direkonsiliasi. Asumsi platform agent, fee net refund. Ledger revenue 5.000 juta.
 
@@ -2015,10 +2430,23 @@ d. Jika manajemen menolak koreksi dan akun revenue substansial, apa keputusan? (
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 5.000−4.500−100=400 juta; revenue overstated 4.600 juta. Validasi kontrak/principal-agent dan refund basis.
-b. Revenue classification/accuracy dan payable completeness; settlement reconciliation, contract review; refund approval dan order ID link.
-c. Uji review reconciliation/refund approvals; konfirmasi processor/merchant, reconcile gross fee net, contracts, sample refunds; analytics duplicate/refund without order pada data validated.
-d. Evaluasi pervasiveness berdasarkan laporan dan disclosure, bukan nominal saja; known material pervasive adverse, non-pervasive qualified. Dokumentasikan komunikasi.
+**a. Hitung revenue berdasarkan asumsi dan gap. (10 poin)**
+
+5.000−4.500−100=400 juta; revenue overstated 4.600 juta. Validasi kontrak/principal-agent dan refund basis.
+
+**b. Petakan risiko dan kontrol. (15 poin)**
+
+Revenue classification/accuracy dan payable completeness; settlement reconciliation, contract review; refund approval dan order ID link.
+
+**c. TOC, substantive dan ADA. (20 poin)**
+
+Uji review reconciliation/refund approvals; konfirmasi processor/merchant, reconcile gross fee net, contracts, sample refunds; analytics duplicate/refund without order pada data validated.
+
+**d. Jika manajemen menolak koreksi dan akun revenue substansial, apa keputusan? (15 poin)**
+
+Evaluasi pervasiveness berdasarkan laporan dan disclosure, bukan nominal saja; known material pervasive adverse, non-pervasive qualified. Dokumentasikan komunikasi.
+
+**Mengapa jawabannya demikian?** Karena platform diasumsikan agent, bagian merchant bukan revenue platform. Uji asumsi kontrak, refund dan settlement. Besarnya salah saji tidak menggantikan evaluasi pervasiveness.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2032,7 +2460,7 @@ d. Evaluasi pervasiveness berdasarkan laporan dan disclosure, bukan nominal saja
 
 ### K06 — Logistics liquidity
 
-Komprehensif · 60 menit · 60 poin · SA315/520/570/705
+TM utama 12 · Komprehensif · 60 menit · 60 poin · SA315/520/570/705
 
 Logistik: CA 900, CL 600 (juta); utang 300 jatuh tempo 2 bulan ternyata diklasifikasi non-current; arus kas proyeksi negatif, refinancing belum disepakati.
 
@@ -2043,10 +2471,23 @@ d. Jelaskan laporan dalam tiga kondisi basis/disclosure. (15 poin)
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 1,50x → 1,00x (900/900); likuiditas lebih lemah.
-b. Debt classification dan completeness disclosure, going concern; review maturity/covenant, cash forecast dan board oversight; nilai FS-level risk.
-c. Periksa kontrak/maturity, konfirmasi lender, subsequent payments, forecast input, sensitivity, correspondence refinancing dan management plans; uji review controls.
-d. Basis tidak tepat adverse; basis tepat dengan material uncertainty disclosed adequate unmodified dengan bagian khusus; disclosure inadequate qualified/adverse berdasarkan pervasiveness.
+**a. Hitung current ratio sebelum dan sesudah koreksi. (10 poin)**
+
+1,50x → 1,00x (900/900); likuiditas lebih lemah.
+
+**b. Risiko dan kontrol. (15 poin)**
+
+Debt classification dan completeness disclosure, going concern; review maturity/covenant, cash forecast dan board oversight; nilai FS-level risk.
+
+**c. Rancang bukti. (20 poin)**
+
+Periksa kontrak/maturity, konfirmasi lender, subsequent payments, forecast input, sensitivity, correspondence refinancing dan management plans; uji review controls.
+
+**d. Jelaskan laporan dalam tiga kondisi basis/disclosure. (15 poin)**
+
+Basis tidak tepat adverse; basis tepat dengan material uncertainty disclosed adequate unmodified dengan bagian khusus; disclosure inadequate qualified/adverse berdasarkan pervasiveness.
+
+**Mengapa jawabannya demikian?** Reklasifikasi mengubah kewajiban lancar dan rasio, bukan total utang. Hubungkan likuiditas dengan forecast dan pendanaan, lalu bedakan ketepatan basis going concern serta kecukupan pengungkapan.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2060,7 +2501,7 @@ d. Basis tidak tepat adverse; basis tepat dengan material uncertainty disclosed 
 
 ### K07 — SaaS subscriptions
 
-Komprehensif · 60 menit · 60 poin · SA315/330/500/450
+TM utama 5 · Komprehensif · 60 menit · 60 poin · SA315/330/500/450
 
 SaaS menerima 240 juta pada 1 Oktober untuk jasa 12 bulan hingga September berikut; seluruh dicatat revenue, service merata. Sistem billing terpisah dari GL, manual override.
 
@@ -2071,10 +2512,23 @@ d. Materiality 120; setelah koreksi tidak ada residual material. Opini? (15 poin
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 3/12×240=60 juta revenue; liability 180 juta; revenue over 180 dan liability under 180 adalah efek satu salah saji, bukan 360.
-b. Revenue cut-off/accuracy dan contract liability completeness; automated schedule, reconciliation, authorized override, ITGC.
-c. Test schedule boundary dan access/change; reconcile billing to GL; contracts, service dates, independently recalc earned/unearned; validate extraction, investigate exceptions.
-d. Koreksi 180, evaluasi seluruh residual/disclosure dan bukti; jika cukup dan tidak ada material misstatement unmodified. Dokumentasikan koreksi dan deficiency bila signifikan.
+**a. Hitung revenue dan contract liability 31 Des. (10 poin)**
+
+3/12×240=60 juta revenue; liability 180 juta; revenue over 180 dan liability under 180 adalah efek satu salah saji, bukan 360.
+
+**b. Petakan risiko dan kontrol. (15 poin)**
+
+Revenue cut-off/accuracy dan contract liability completeness; automated schedule, reconciliation, authorized override, ITGC.
+
+**c. Rancang TOC, substantive dan parallel simulation. (20 poin)**
+
+Test schedule boundary dan access/change; reconcile billing to GL; contracts, service dates, independently recalc earned/unearned; validate extraction, investigate exceptions.
+
+**d. Materiality 120; setelah koreksi tidak ada residual material. Opini? (15 poin)**
+
+Koreksi 180, evaluasi seluruh residual/disclosure dan bukti; jika cukup dan tidak ada material misstatement unmodified. Dokumentasikan koreksi dan deficiency bila signifikan.
+
+**Mengapa jawabannya demikian?** Tiga dari dua belas bulan telah diberikan: revenue 60 dan kewajiban 180. Overstatement revenue dan understatement liability merupakan dua sisi dari satu kesalahan, bukan 360.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2088,7 +2542,7 @@ d. Koreksi 180, evaluasi seluruh residual/disclosure dan bukti; jika cukup dan t
 
 ### K08 — Payroll fraud indicators
 
-Komprehensif · 60 menit · 60 poin · SA240/315/330/500
+TM utama 12 · Komprehensif · 60 menit · 60 poin · SA240/315/330/500
 
 Payroll: 80 pegawai × 5 juta × 12; actual 5.100 juta. Toleransi analytical 150 juta. HR tidak menghapus leavers; supervisor menyetujui lembur sendiri.
 
@@ -2099,10 +2553,23 @@ d. Apa langkah jika ditemukan pembayaran ghost 90 juta dan materiality 100? (15 
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 4.800 juta; 300 juta di atas, 6,25%; melebihi toleransi. Investigasi hiring/bonus/overtime/ghosts.
-b. Opportunity akses HR dan self-approval; payroll occurrence/accuracy, cash; deactivate leavers, independent overtime approval, reconciliation bank.
-c. Uji leaver processing dan approvals; match employee master dengan HR, bank accounts, timesheets; duplicate bank ID/late leavers, validate population, konfirmasi/inspect exceptions.
-d. Minta koreksi/recovery, evaluasi kualitatif fraud, kemungkinan meluas, override, komunikasi pihak tepat dan governance; revisi RMM, opini tergantung semua bukti.
+**a. Hitung expected dan gap, interpretasi. (10 poin)**
+
+4.800 juta; 300 juta di atas, 6,25%; melebihi toleransi. Investigasi hiring/bonus/overtime/ghosts.
+
+**b. Petakan fraud risk dan kontrol. (15 poin)**
+
+Opportunity akses HR dan self-approval; payroll occurrence/accuracy, cash; deactivate leavers, independent overtime approval, reconciliation bank.
+
+**c. Prosedur dan ADA. (20 poin)**
+
+Uji leaver processing dan approvals; match employee master dengan HR, bank accounts, timesheets; duplicate bank ID/late leavers, validate population, konfirmasi/inspect exceptions.
+
+**d. Apa langkah jika ditemukan pembayaran ghost 90 juta dan materiality 100? (15 poin)**
+
+Minta koreksi/recovery, evaluasi kualitatif fraud, kemungkinan meluas, override, komunikasi pihak tepat dan governance; revisi RMM, opini tergantung semua bukti.
+
+**Mengapa jawabannya demikian?** Selisih payroll 300 juta adalah sinyal, bukan nilai fraud. Uji leavers, lembur, dan rekening duplikat. Jika ghost payment ditemukan, nilai aspek kualitatif dan kemungkinan meluas.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2116,7 +2583,7 @@ d. Minta koreksi/recovery, evaluasi kualitatif fraud, kemungkinan meluas, overri
 
 ### K09 — Procurement kickback risk
 
-Komprehensif · 60 menit · 60 poin · SA240/315/330/550
+TM utama 14 · Komprehensif · 60 menit · 60 poin · SA240/315/330/550
 
 Pembelian: 60 transaksi approval sampel, 9 tidak ada; tolerable rate 5%; vendor bank account sama dengan pegawai, invoice tanpa receiving report.
 
@@ -2127,10 +2594,23 @@ d. Evaluasi jika manajemen terlibat, tetapi bukti belum final. (15 poin)
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 9/60=15% >5%; investigasi penyebab, sampling risk; tidak otomatis 15% salah saji uang.
-b. Purchase occurrence/accuracy dan cash misappropriation; conflict/related party disclosure, dual vendor approval/callback, three-way match, independent review.
-c. Uji vendor changes, approvals, matching; verify vendor ownership/bank, contract, receipt, price, payments; ADA duplicate bank accounts validated, investigate legit shared accounts.
-d. Skeptisisme, perluas override/unusual transactions, komunikasi tingkat governance yang tidak terlibat, legal/professional obligations, dokumentasi; jangan tuduh pidana tanpa bukti.
+**a. Hitung observed deviation dan evaluasi. (10 poin)**
+
+9/60=15% >5%; investigasi penyebab, sampling risk; tidak otomatis 15% salah saji uang.
+
+**b. Risiko dan kontrol. (15 poin)**
+
+Purchase occurrence/accuracy dan cash misappropriation; conflict/related party disclosure, dual vendor approval/callback, three-way match, independent review.
+
+**c. Rancang TOC dan substantive. (20 poin)**
+
+Uji vendor changes, approvals, matching; verify vendor ownership/bank, contract, receipt, price, payments; ADA duplicate bank accounts validated, investigate legit shared accounts.
+
+**d. Evaluasi jika manajemen terlibat, tetapi bukti belum final. (15 poin)**
+
+Skeptisisme, perluas override/unusual transactions, komunikasi tingkat governance yang tidak terlibat, legal/professional obligations, dokumentasi; jangan tuduh pidana tanpa bukti.
+
+**Mengapa jawabannya demikian?** Observed deviation 15% mengukur kegagalan approval, bukan kerugian uang. Rekening vendor sama dengan pegawai adalah red flag; verifikasi ownership dan transaksi sebelum kesimpulan.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2144,7 +2624,7 @@ d. Skeptisisme, perluas override/unusual transactions, komunikasi tingkat govern
 
 ### K10 — Legal provisions
 
-Komprehensif · 60 menit · 60 poin · SA501/540/450/705
+TM utama 6 · Komprehensif · 60 menit · 60 poin · SA501/540/450/705
 
 Gugatan legal counsel: kewajiban kini probable, estimasi terbaik 250 juta; belum tercatat. Salah saji lain 35 juta independen, searah laba; overall 50 juta.
 
@@ -2155,10 +2635,23 @@ d. Manajemen menolak, bukti cukup, misstatement material non-pervasive; bila buk
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 250+35=285 juta, 5,7x threshold; asumsi tidak overlap.
-b. Liability completeness/valuation dan disclosure; present obligation dari past event, probable outflow, reliable estimate terpenuhi sesuai fakta; legal register dan periodic review.
-c. Legal correspondence, minutes, legal expenses, direct lawyer communication sesuai SA501, evaluate estimate assumptions and subsequent events; uji legal register review, minta koreksi.
-d. Known qualified; limitation setelah alternatif qualified jika potential material non-pervasive, disclaimer jika pervasive; EOM bukan pengganti.
+**a. Hitung aggregate dan perbandingan. (10 poin)**
+
+250+35=285 juta, 5,7x threshold; asumsi tidak overlap.
+
+**b. Asersi, kriteria provisi, kontrol. (15 poin)**
+
+Liability completeness/valuation dan disclosure; present obligation dari past event, probable outflow, reliable estimate terpenuhi sesuai fakta; legal register dan periodic review.
+
+**c. Rancang evidence dan response. (20 poin)**
+
+Legal correspondence, minutes, legal expenses, direct lawyer communication sesuai SA501, evaluate estimate assumptions and subsequent events; uji legal register review, minta koreksi.
+
+**d. Manajemen menolak, bukti cukup, misstatement material non-pervasive; bila bukti legal tidak cukup bagaimana? (15 poin)**
+
+Known qualified; limitation setelah alternatif qualified jika potential material non-pervasive, disclaimer jika pervasive; EOM bukan pengganti.
+
+**Mengapa jawabannya demikian?** Kriteria provisi diberikan terpenuhi, sehingga hitung estimasi dan salah saji lain tanpa overlap. Jika bukti cukup dan material non-pervasive, qualified; bila bukti tidak cukup, gunakan jalur limitation.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2172,7 +2665,7 @@ d. Known qualified; limitation setelah alternatif qualified jika potential mater
 
 ### K11 — Fixed assets capitalization
 
-Komprehensif · 60 menit · 60 poin · SA315/500/450
+TM utama 5 · Komprehensif · 60 menit · 60 poin · SA315/500/450
 
 PPE: Rp120 juta repairs rutin dikapitalisasi awal tahun, disusutkan 10% garis lurus satu tahun; tidak ada residual. Aset lama dijual tapi masih di register.
 
@@ -2183,10 +2676,23 @@ d. Jika materiality 90 dan diketahui non-pervasive, koreksi ditolak? (15 poin)
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. Depreciation 12; net PPE over 108; expense net understated 108, profit over 108.
-b. Valuation/classification dan existence disposal; capex policy approval, register reconciliation dan disposal authorization.
-c. Uji capitalization approvals dan disposal update; invoices/description, inspect assets, recalc depreciation, sale contracts/receipts, trace disposal ke GL.
-d. 108>90; aggregate tanpa double-count, minta koreksi, qualified bila material non-pervasive dan bukti cukup; dokumentasikan.
+**a. Hitung net PPE dan profit misstatement dari repairs, abaikan pajak. (10 poin)**
+
+Depreciation 12; net PPE over 108; expense net understated 108, profit over 108.
+
+**b. Risiko dan kontrol. (15 poin)**
+
+Valuation/classification dan existence disposal; capex policy approval, register reconciliation dan disposal authorization.
+
+**c. TOC/substantive. (20 poin)**
+
+Uji capitalization approvals dan disposal update; invoices/description, inspect assets, recalc depreciation, sale contracts/receipts, trace disposal ke GL.
+
+**d. Jika materiality 90 dan diketahui non-pervasive, koreksi ditolak? (15 poin)**
+
+108>90; aggregate tanpa double-count, minta koreksi, qualified bila material non-pervasive dan bukti cukup; dokumentasikan.
+
+**Mengapa jawabannya demikian?** Repair 120 seharusnya beban; penyusutan 12 sudah dibukukan, sehingga selisih laba dan nilai PPE 108. Disposal adalah risiko berbeda; jangan menghitung nilai tanpa data.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2200,7 +2706,7 @@ d. 108>90; aggregate tanpa double-count, minta koreksi, qualified bila material 
 
 ### K12 — IT migration risk
 
-Komprehensif · 60 menit · 60 poin · SA315/330/500
+TM utama 15 · Komprehensif · 60 menit · 60 poin · SA315/330/500
 
 ERP migrasi: legacy receivables 2.500 juta, new ledger 2.420 juta; 80 juta unmapped. Admin vendor masih aktif, no signed migration reconciliation; AR target 5%, IR 80%, CR semula 50% lalu 90%.
 
@@ -2211,10 +2717,23 @@ d. Jika data hilang tetapi bukti alternatif cukup, apakah disclaimer otomatis? (
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. Gap 80 juta; DR 12,5% → 0,05/(0,8×0,9)=6,94%.
-b. Completeness/accuracy receivables, access/change risk; signed migration tie-out, exception handling, role removal, monitored privileged access.
-c. Read-only old/new exports, count/value/field reconciliation, mapping check, trace unmapped records, confirmations/subsequent receipts; test approved change, access logs, independent review.
-d. Tidak. Evaluasi known/potential misstatement setelah alternatif, residual dan pervasiveness. Revisi reliance dan dokumentasi; opini tergantung hasil.
+**a. Hitung gap dan DR sebelum/sesudah. (10 poin)**
+
+Gap 80 juta; DR 12,5% → 0,05/(0,8×0,9)=6,94%.
+
+**b. Petakan risiko dan ITGC. (15 poin)**
+
+Completeness/accuracy receivables, access/change risk; signed migration tie-out, exception handling, role removal, monitored privileged access.
+
+**c. Rancang CAAT dan substantive. (20 poin)**
+
+Read-only old/new exports, count/value/field reconciliation, mapping check, trace unmapped records, confirmations/subsequent receipts; test approved change, access logs, independent review.
+
+**d. Jika data hilang tetapi bukti alternatif cukup, apakah disclaimer otomatis? (15 poin)**
+
+Tidak. Evaluasi known/potential misstatement setelah alternatif, residual dan pervasiveness. Revisi reliance dan dokumentasi; opini tergantung hasil.
+
+**Mengapa jawabannya demikian?** Gap migrasi 80 perlu ditelusuri, bukan langsung dianggap salah saji. CR naik menurunkan allowable DR. Rekonsiliasi sumber dan konfirmasi independen dapat memberi bukti alternatif.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2228,7 +2747,7 @@ d. Tidak. Evaluasi known/potential misstatement setelah alternatif, residual dan
 
 ### K13 — Cash and bank reconciliation
 
-Komprehensif · 60 menit · 60 poin · SA500/505/330/450
+TM utama 10 · Komprehensif · 60 menit · 60 poin · SA500/505/330/450
 
 Bank statement 1.000 juta, deposit in transit 90, outstanding cheque 140; GL 990; bank charge 40 belum dibukukan. Cashier melakukan rekonsiliasi sendiri.
 
@@ -2239,10 +2758,23 @@ d. Jika cek outstanding 140 ternyata fiktif dan tidak pernah diterbitkan, apa ti
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. Bank 1.000+90−140=950; GL 990−40=950; catat bank charge 40.
-b. Cash existence/completeness/accuracy dan segregation weakness; independent reconciliation and review, bank access controls.
-c. Uji signed review/exception resolution; auditor-controlled bank confirmation, independently reperform reconciliation, subsequent clearance, trace unusual transfers, bank charge invoice.
-d. Investigasi asal rekonsiliasi dan ledger effects, jangan otomatis menambah 140 tanpa bukti; perluas kiting/override testing, koreksi sesuai fakta, komunikasi dan materiality evaluation.
+**a. Hitung adjusted balances. (10 poin)**
+
+Bank 1.000+90−140=950; GL 990−40=950; catat bank charge 40.
+
+**b. Risiko dan kontrol. (15 poin)**
+
+Cash existence/completeness/accuracy dan segregation weakness; independent reconciliation and review, bank access controls.
+
+**c. TOC dan substantive. (20 poin)**
+
+Uji signed review/exception resolution; auditor-controlled bank confirmation, independently reperform reconciliation, subsequent clearance, trace unusual transfers, bank charge invoice.
+
+**d. Jika cek outstanding 140 ternyata fiktif dan tidak pernah diterbitkan, apa tindakan? (15 poin)**
+
+Investigasi asal rekonsiliasi dan ledger effects, jangan otomatis menambah 140 tanpa bukti; perluas kiting/override testing, koreksi sesuai fakta, komunikasi dan materiality evaluation.
+
+**Mengapa jawabannya demikian?** Rekonsiliasi menjelaskan selisih timing dan transaksi belum dibukukan. Cek fiktif mengubah kualitas bukti; telusuri efek sebenarnya di ledger sebelum menentukan jurnal.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2256,7 +2788,7 @@ d. Investigasi asal rekonsiliasi dan ledger effects, jangan otomatis menambah 14
 
 ### K14 — Inventory consignment
 
-Komprehensif · 60 menit · 60 poin · SA315/501/500
+TM utama 5 · Komprehensif · 60 menit · 60 poin · SA315/501/500
 
 Retail inventory Rp1.200 juta termasuk barang konsinyasi milik supplier Rp200 juta, dan barang milik sendiri di pihak ketiga Rp150 juta belum tercatat; kedua item independen, cost basis diberikan.
 
@@ -2267,10 +2799,23 @@ d. Overall 100; net 50. Apakah pasti immaterial? (15 poin)
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. Over 200, under 150; gross 350, net over 50 juta. Jangan hanya net dalam evaluasi.
-b. Rights and obligations untuk consignment, completeness untuk offsite stock; ownership tags, third-party reconciliation, contract review.
-c. Uji reconciliation/contract review; inspect agreement, physically count/tag consigned goods, confirm offsite stock, alternative procedures if needed, reconcile final listing and GL.
-d. Tidak; evaluasi individual 200 dan 150, akun/presentation, nature dan agregat, tidak offset otomatis; minta koreksi, opini tergantung residual/pervasiveness.
+**a. Hitung gross dan net inventory misstatement. (10 poin)**
+
+Over 200, under 150; gross 350, net over 50 juta. Jangan hanya net dalam evaluasi.
+
+**b. Asersi dan kontrol. (15 poin)**
+
+Rights and obligations untuk consignment, completeness untuk offsite stock; ownership tags, third-party reconciliation, contract review.
+
+**c. TOC dan substantive. (20 poin)**
+
+Uji reconciliation/contract review; inspect agreement, physically count/tag consigned goods, confirm offsite stock, alternative procedures if needed, reconcile final listing and GL.
+
+**d. Overall 100; net 50. Apakah pasti immaterial? (15 poin)**
+
+Tidak; evaluasi individual 200 dan 150, akun/presentation, nature dan agregat, tidak offset otomatis; minta koreksi, opini tergantung residual/pervasiveness.
+
+**Mengapa jawabannya demikian?** Barang konsinyasi milik pemasok bukan aset entitas; barang sendiri di pihak ketiga harus dinilai untuk completeness. Gross 350 dan net 50 tidak boleh dipakai untuk mengabaikan masing-masing salah saji.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
@@ -2284,7 +2829,7 @@ d. Tidak; evaluasi individual 200 dan 150, akun/presentation, nature dan agregat
 
 ### K15 — Audit evidence limitation
 
-Komprehensif · 60 menit · 60 poin · SA500/501/705/230
+TM utama 6 · Komprehensif · 60 menit · 60 poin · SA500/501/705/230
 
 Distributor: kebakaran sebelum audit menghancurkan dokumen inventory. Saldo 45% total assets, materiality 70 juta; tidak bisa hadir count. Manajemen punya spreadsheet tak tervalidasi, supplier record dan subsequent sales sebagian.
 
@@ -2295,10 +2840,23 @@ d. Jika alternatif tidak cukup, potential effects material dan pervasive, opini?
 
 <details><summary>Model jawaban dan rubrik</summary>
 
-a. 900 juta; 900/70=12,86x. Angka sendiri tidak menetapkan pervasiveness.
-b. Existence, completeness, valuation/rights; FS-level potential jika pervasive. Spreadsheet reliability lemah; backup/control deficiency.
-c. Supplier confirmation/invoices, subsequent sales dan movement roll-back, insurance/physical remaining records, third-party storage records, validate completeness/accuracy spreadsheet. Dokumentasikan gaps dan contradictory evidence.
-d. Disclaimer, bukan adverse karena tidak ada bukti cukup untuk known misstatement; bila material non-pervasive qualified. EOM bukan pengganti. Catat alasan dan komunikasi.
+**a. Jika assets 2.000 juta, hitung nilai saldo dan rasio terhadap materiality. (10 poin)**
+
+900 juta; 900/70=12,86x. Angka sendiri tidak menetapkan pervasiveness.
+
+**b. Identifikasi risiko dan asersi. (15 poin)**
+
+Existence, completeness, valuation/rights; FS-level potential jika pervasive. Spreadsheet reliability lemah; backup/control deficiency.
+
+**c. Rancang alternatif dan evaluasi bukti. (20 poin)**
+
+Supplier confirmation/invoices, subsequent sales dan movement roll-back, insurance/physical remaining records, third-party storage records, validate completeness/accuracy spreadsheet. Dokumentasikan gaps dan contradictory evidence.
+
+**d. Jika alternatif tidak cukup, potential effects material dan pervasive, opini? (15 poin)**
+
+Disclaimer, bukan adverse karena tidak ada bukti cukup untuk known misstatement; bila material non-pervasive qualified. EOM bukan pengganti. Catat alasan dan komunikasi.
+
+**Mengapa jawabannya demikian?** Nilai inventory 900 juta jauh di atas threshold, tetapi masih harus mencoba prosedur alternatif. Jika tidak cukup dan dampak potensial pervasive, disclaimer, bukan adverse.
 
 **Rubrik:** a 10 (basis 3, langkah 4, hasil/interpretasi 3); b 15 (risiko 5, asersi 5, kontrol 5); c 20 (TOC/alternatif relevan 5, substantive 10, kualitas bukti 5); d 15 (evaluasi 5, keputusan bersyarat 5, dokumentasi/komunikasi 5). Sesuaikan subkriteria dengan pertanyaan; kredit parsial untuk alasan yang tepat.
 
