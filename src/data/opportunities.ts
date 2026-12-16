@@ -54,16 +54,15 @@ const foundation: Opportunity[] = [
     description: 'Analisis masalah bisnis dan susun rekomendasi strategis untuk kasus yang dibagikan pada babak penyisihan.',
     requirements: ['Periksa syarat prodi dan komposisi tim di booklet resmi sebelum membayar.'],
     preparation: ['Daftarkan tim melalui portal IAF dan ikuti petunjuk dalam booklet.', 'Analisis kasus penyisihan yang dibagikan panitia dan siapkan solusi untuk dinilai.'],
-    registration: { opens: '2026-11-04', closes: '2026-12-13', wave: 'Gelombang normal', url: 'https://iaf-febui.com/registration-bcc' },
+    registration: { opens: '2026-12-14', closes: '2026-12-19', wave: 'Perpanjangan gelombang normal', url: 'https://iaf-febui.com/registration-bcc' },
     timeline: [
       { label: 'Kasus penyisihan dibagikan', start: '2026-12-20' },
       { label: 'Pengumuman 15 besar', start: '2027-01-20' },
       { label: 'Babak utama', start: '2027-02-04', end: '2027-02-20' },
     ],
-    fee: 'Rp199.000 per tim pada gelombang normal',
     benefit: 'Panitia mengumumkan hadiah hingga USD 1.028.',
     furtherReading: { label: 'Booklet dan kontak panitia IAF', url: 'https://linktr.ee/iaffebui' },
-    source: 'https://id.linkedin.com/company/indonesia-accounting-fair-feb-ui', checked: '2026-12-03',
+    source: 'https://id.linkedin.com/company/indonesia-accounting-fair-feb-ui', checked: '2026-12-16',
   },
   {
     id: 'ibpc-adai-2027', kind: 'lomba',
@@ -90,7 +89,7 @@ const foundation: Opportunity[] = [
     description: 'Kompetisi akuntansi dengan penyisihan, penulisan esai, presentasi video, dan beberapa babak penilaian kasus.',
     requirements: ['Cek jumlah anggota tim dan persyaratan akademik di booklet penyelenggara.'],
     preparation: ['Daftarkan tim di portal IAF dan ikuti penyisihan.', 'Jika lolos, siapkan esai singkat dan video presentasi sesuai ketentuan.'],
-    registration: { opens: '2026-11-04', closes: '2026-12-13', wave: 'Gelombang normal', url: 'https://iaf-febui.com/registration-acc' },
+    registration: { opens: '2026-12-14', closes: '2026-12-19', wave: 'Perpanjangan gelombang normal', url: 'https://iaf-febui.com/registration-acc' },
     timeline: [
       { label: 'Penyisihan', start: '2026-12-21' },
       { label: 'Esai singkat dan video presentasi', start: '2027-01-03', end: '2027-01-14' },
@@ -99,7 +98,7 @@ const foundation: Opportunity[] = [
     ],
     benefit: 'Panitia mengumumkan hadiah hingga USD 1.028.',
     furtherReading: { label: 'Booklet dan kontak panitia IAF', url: 'https://linktr.ee/iaffebui' },
-    source: 'https://id.linkedin.com/company/indonesia-accounting-fair-feb-ui', checked: '2026-12-03',
+    source: 'https://id.linkedin.com/company/indonesia-accounting-fair-feb-ui', checked: '2026-12-16',
   },
   {
     id: 'mdj-2027', kind: 'beasiswa',
