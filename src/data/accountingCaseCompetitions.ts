@@ -39,9 +39,9 @@ export const accountingCaseCompetitions: Opportunity[] = [
     ],
     preparation: [
       'Siapkan KTM dan CV setiap anggota, serta bukti mengikuti akun panitia, mengunggah Instagram Story, dan membagikan poster ke satu grup per anggota. Formulir meminta satu tautan folder untuk seluruh dokumen.',
-      'Perhatikan tenggat penyisihan. Gelombang normal dan babak penyisihan sama-sama berakhir pada 19 Desember.',
+      'Pendaftaran tim baru ditutup pada 15 Desember 2026 pukul 22.00 WIB. Tenggat penyisihan untuk tim yang sudah terdaftar adalah 19 Desember 2026.',
     ],
-    registration: { opens: '2026-09-12', closes: '2026-12-19', url: 'https://www.mistfebui.com/registration-imcc' },
+    registration: { opens: '2026-09-12', closes: '2026-12-15', closesAt: '2026-12-15T22:00:00+07:00', url: 'https://www.mistfebui.com/registration-imcc' },
     timeline: [
       { label: 'Rilis kasus penyisihan', start: '2026-11-28' },
       { label: 'Batas penyisihan', start: '2026-12-19' },
@@ -52,7 +52,7 @@ export const accountingCaseCompetitions: Opportunity[] = [
     benefit: 'Panitia mengiklankan hadiah hingga USD 2.800++. Pembagian per peringkat tidak dirinci di laman pendaftaran.',
     source: 'https://www.mistfebui.com/registration-imcc',
     furtherReading: { label: 'Booklet resmi MIST FEB UI', url: 'https://heyzine.com/flip-book/9a953e117b.html' },
-    checked: '2026-12-03',
+    checked: '2026-12-18',
   },
   {
     id: 'sxc-ibcc-2026', kind: 'lomba', title: 'StudentsxCEOs International Business Case Competition 2026',
