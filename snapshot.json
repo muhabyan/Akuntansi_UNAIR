@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "checkedOn": "2026-12-18",
+  "checkedOn": "2026-12-19",
   "sources": [
     {
       "id": "feb-beasiswa",
       "status": "fresh",
-      "latestSuccess": "2026-12-18",
+      "latestSuccess": "2026-12-19",
       "items": [
         {
           "title": "INFORMASI PROGRAM BEASISWA ESTI",
@@ -42,7 +42,7 @@
     {
       "id": "hima-akuntansi",
       "status": "fresh",
-      "latestSuccess": "2026-12-18",
+      "latestSuccess": "2026-12-19",
       "items": [
         {
           "title": "Airlangga Accounting Competition(AAC) 2026 dan Teenage Accounting Competition (TAC)",
@@ -54,7 +54,7 @@
           "title": "Accounting Internal Competition (AIC) 2026",
           "url": "https://feb.unair.ac.id/agenda-ormawa/agenda-hima-s1-akuntansi/accounting-internal-competition-aic-2026/",
           "deadline": null,
-          "publishedOn": null
+          "publishedOn": "2026-09-16"
         }
       ]
     }
